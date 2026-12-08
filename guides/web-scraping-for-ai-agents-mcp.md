@@ -5,9 +5,9 @@ description: "Set up a web scraping MCP server for AI agents in Claude, Cursor o
 
 # Web scraping MCP server for AI agents: how to set one up
 
-An MCP (Model Context Protocol) server gives an AI agent such as Claude, Cursor or VS Code's agent mode a set of tools it can call. A web scraping MCP server adds tools that fetch pages or run scrapers and hand the results back to the model. The quickest hosted option is Apify's server at `https://mcp.apify.com`: add that URL to your client, sign in with OAuth (or send an Apify API token), and the agent can search the Apify Store, run any public Actor (Apify's name for a scraper) and read its results. Add `?tools=<owner>/<actor-name>` to the URL to give the agent one specific scraper as its own tool. This guide covers the setup for each client, the free alternatives, how to keep an agent from running up a bill, and three worked examples.
+An MCP (Model Context Protocol) server gives an AI agent such as Claude, Cursor or VS Code's agent mode a set of tools it can call. A web scraping MCP server adds tools that fetch pages or run scrapers and hand the results back to the model. The quickest hosted option is Apify's server at `https://mcp.apify.com`: add that URL to your client, sign in with OAuth (or send an Apify API token), and the agent can search the Apify Store, run any public Actor (Apify's name for a scraper) and read its results. Add `?tools=<owner>/<actor-name>` to the URL to give the agent one specific scraper as its own tool. This guide covers the setup for each client, the free alternatives, how to keep an agent from running up a bill, and a worked example.
 
-Disclosure: Data Gleaner, whose Actors are used in the worked examples, is us. The setup steps work the same with any Actor on the Apify Store, and the free options below need no Apify account.
+Disclosure: Data Gleaner, whose Actor is used in the worked example, is us. The setup steps work the same with any Actor on the Apify Store, and the free options below need no Apify account.
 
 ## Which kind of scraping server you need
 
@@ -21,7 +21,7 @@ Disclosure: Data Gleaner, whose Actors are used in the worked examples, is us. T
 
 Many AI clients already have a built-in web fetch or web search tool. If the agent only needs to read one article or one documentation page, try that first; you do not need an MCP server for it.
 
-A hosted platform earns its place when you want rows of data (every email on 200 company sites, every URL in a sitemap, 100 posts for a keyword) rather than one page of text. A scraper written for that site returns clean fields, so the model reads a small JSON result instead of parsing raw HTML, which saves tokens as well as time.
+A hosted platform earns its place when you want rows of data (every email on 200 company sites, 100 posts for a keyword) rather than one page of text. A scraper written for that site returns clean fields, so the model reads a small JSON result instead of parsing raw HTML, which saves tokens as well as time.
 
 ## Set up the Apify MCP server
 
@@ -103,7 +103,7 @@ https://mcp.apify.com?tools=datagleaner/website-contact-details-scraper
 Several at once, plus the tool categories you want, separated by commas. Once you pass `?tools=`, the default toolkit is no longer added, so list every category you still want (`actors` for search and `call-actor`):
 
 ```
-https://mcp.apify.com?tools=actors,storage,datagleaner/website-contact-details-scraper,datagleaner/sitemap-extractor,datagleaner/weibo-scraper
+https://mcp.apify.com?tools=actors,storage,datagleaner/website-contact-details-scraper
 ```
 
 The older parameter `?actors=` still works and means the same thing as `?tools=` for Actors (`?actors=apify/rag-web-browser` equals `?tools=apify/rag-web-browser`). The local server takes the same list as a flag: `npx @apify/actors-mcp-server --tools apify/rag-web-browser`.
@@ -123,15 +123,13 @@ Also note: the Apify MCP server allows up to 30 requests per second per user and
 
 ## Worked examples
 
-These three Actors are public on the Apify Store, charge per result, and stop at the maximum cost per run you set. Prices are the ones on the Store pages at the time of writing.
+This Actor is public on the Apify Store, charges per result, and stops at the maximum cost per run you set. The price is the one on its Store page at the time of writing.
 
 | Actor | What one result is | Price |
 |---|---|---|
-| [Company Contact Details & Website Email Finder](https://apify.com/datagleaner/website-contact-details-scraper) | One website where at least one email was found; every other site, including sites with only phones or social profiles, is free | US$2.00 per 1,000 ($0.002 each) |
-| [Sitemap URL Extractor](https://apify.com/datagleaner/sitemap-extractor) | One page URL found in the site's sitemaps | US$0.20 per 1,000 ($0.0002 each) |
-| [Weibo Scraper](https://apify.com/datagleaner/weibo-scraper) | One Weibo post from search or a user's timeline | US$3.00 per 1,000 ($0.003 each) |
+| [Company Contact Details & Website Email Finder](https://apify.com/datagleaner/website-contact-details-scraper) | One website where at least one email was found; every other site, including sites with only phones or social profiles, is free | US$5.00 per 1,000 ($0.002 each) |
 
-Preload all three with the URL from the previous section, then prompt the agent in plain language.
+Preload it with the URL from the previous section, then prompt the agent in plain language.
 
 ### 1. Contact details for a list of companies
 
@@ -150,42 +148,6 @@ The agent calls the contact details tool with an input like this:
 
 The Actor returns one item per website with `emails`, `phones` (normalized to E.164), `socials`, contact form pages and the company name, each value with the page it came from. Three sites cost at most US$0.006, and a site with no email costs nothing. It respects `robots.txt` by default (`respectRobotsTxt`). If you only need a handful of sites and no API, the free methods in [how to extract emails from a website](extract-emails-from-website-free) work without any account.
 
-### 2. Every URL in a website's sitemap
-
-Prompt:
-
-> List the blog post URLs on stripe.com from its sitemap, at most 200, and tell me which were modified most recently.
-
-Input the agent sends:
-
-```json
-{
-  "websites": ["stripe.com"],
-  "maxUrlsPerSite": 200,
-  "includeUrlPatterns": ["/blog/"]
-}
-```
-
-Each item has the page `url`, its `lastmod` and `priority` where the sitemap gives them, and the `sitemapUrl` it came from. `maxUrlsPerSite` is the cost cap: 200 URLs cost at most US$0.04. This is a good first step before handing pages to a fetch tool, because the agent learns what exists on a site without crawling it. For doing this by hand, see [how to find the sitemap of a website](find-sitemap-of-website).
-
-### 3. What Weibo says about a brand
-
-Prompt:
-
-> Get the 20 most recent Weibo posts mentioning 瑞幸 since 2026-10-01, translate them to English and summarize the main complaints.
-
-Input:
-
-```json
-{
-  "searchQueries": ["瑞幸"],
-  "maxItemsPerQuery": 20,
-  "sinceDate": "2026-10-01"
-}
-```
-
-Each post comes back with its text, `createdAt`, like, comment and repost counts, the author and the post `url`. Twenty posts cost at most US$0.06. Weibo itself serves only about 1,000 posts per keyword search, whatever limit you set. For the same data from a script, see [the Weibo API in Python](weibo-api-python).
-
 ## The same run without MCP
 
 If a workflow runs on a schedule rather than in a chat, call the Actor from code instead. Agents are good at deciding what to scrape; a script is cheaper and more predictable for the same job every day. With the `apify-client` package (`pip install apify-client`):
@@ -196,18 +158,18 @@ import os
 from apify_client import ApifyClient
 
 client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/sitemap-extractor").call(run_input={
+run = client.actor("datagleaner/website-contact-details-scraper").call(run_input={
     "websites": ["stripe.com"],
-    "maxUrlsPerSite": 10,
+    "maxPagesPerSite": 5,
 })
 if run is None:
     raise SystemExit("The Actor run did not start.")
 
 for item in client.dataset(run.default_dataset_id).iterate_items():
-    print(item["url"], item.get("lastmod"), item.get("priority"), item.get("sitemapUrl"))
+    print(item["website"], item["status"], [e["value"] for e in item.get("emails") or []])
 ```
 
-This run returns at most 10 URLs, so it costs at most US$0.002.
+This run covers one site, so it costs at most US$0.002.
 
 ## Caveats
 
@@ -232,7 +194,7 @@ Not if your client supports OAuth: give it the URL alone and sign in when the br
 
 ### How do I use the Apify MCP server in Claude Code?
 
-Run `claude mcp add --transport http apify https://mcp.apify.com`, then `/mcp` to sign in. To limit it to specific scrapers, use a URL such as `https://mcp.apify.com?tools=actors,storage,datagleaner/sitemap-extractor`.
+Run `claude mcp add --transport http apify https://mcp.apify.com`, then `/mcp` to sign in. To limit it to specific scrapers, use a URL such as `https://mcp.apify.com?tools=actors,storage,datagleaner/website-contact-details-scraper`.
 
 ### Which is better for an agent, a browser MCP or a scraper MCP?
 
@@ -273,7 +235,7 @@ Use a browser MCP when the task needs clicks, forms or a logged-in session on on
       "name": "How do I use the Apify MCP server in Claude Code?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Run claude mcp add --transport http apify https://mcp.apify.com, then /mcp to sign in. To limit it to specific scrapers, use a URL such as https://mcp.apify.com?tools=actors,storage,datagleaner/sitemap-extractor."
+        "text": "Run claude mcp add --transport http apify https://mcp.apify.com, then /mcp to sign in. To limit it to specific scrapers, use a URL such as https://mcp.apify.com?tools=actors,storage,datagleaner/website-contact-details-scraper."
       }
     },
     {
