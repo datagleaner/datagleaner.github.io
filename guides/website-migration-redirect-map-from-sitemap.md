@@ -7,7 +7,7 @@ description: "Build a 301 redirect map for a site migration from sitemap URLs: s
 
 To build a 301 redirect map from old sitemap URLs, save the complete list of URLs in the old site's sitemaps (with `lastmod`) before launch, save the same list from the new site after launch, put both in a spreadsheet, and match each old URL to a new one by its slug with `VLOOKUP`. Every old URL that finds no match is a page that has no redirect target yet. Export the matched pairs as a two-column CSV (old path, new URL) for your server or CDN, and decide the unmatched rows by hand. Below are a Python script for the snapshots, the Sheets formulas, a redirect test and the limits.
 
-Disclosure: Data Gleaner, mentioned near the end as one option for the snapshots, is us. Every other method on this page is free and needs no account.
+Every method on this page is free and needs no account.
 
 ## What a sitemap snapshot gives you, and what it does not
 
@@ -194,46 +194,6 @@ with open(sys.argv[2], newline="", encoding="utf-8") as f:
 ```
 
 Run it as `python check.py https://old.example.com redirects.csv` after removing the header row from the CSV. It does not follow redirects, so check chains separately, and a relative `Location` header shows as a mismatch.
-
-## One option for the snapshots: Data Gleaner Sitemap Extractor
-
-Data Gleaner is us. If you would rather not run and maintain the script, the [Sitemap URL Extractor](https://apify.com/datagleaner/sitemap-extractor) on the Apify Store does Steps 1 and 2 as a hosted job. Run it once on the old domain before launch and once on the new domain after.
-
-What it does, from its documentation:
-
-- Finds sitemaps through `robots.txt`, then `/sitemap.xml`, `/sitemap_index.xml`, `/sitemap-index.xml` and `/wp-sitemap.xml`. Follows sitemap indexes, reads `.xml.gz` files by content and plain-text sitemaps, and recovers what it can from broken XML.
-- Returns one row per URL with `url`, `lastmod`, `changefreq`, `priority`, `sitemapUrl`, `domain`, `imageCount`, `website` and `scrapedAt`. URLs are deduplicated per site. Fields the sitemap does not publish are `null`.
-- Costs US$0.20 per 1,000 URLs, charged only for URLs saved to the dataset. Nothing is charged for sites without a sitemap or for failed requests. `maxUrlsPerSite` (default 5,000) is also your cost cap per site, and the run stops at your maximum total charge. A site with 1,200 URLs costs US$0.24.
-- Skips a broken file or a down host, logs it and carries on, with a per-site summary in the `SUMMARY` record.
-- Has a `checkStatus` option that sends one request per URL and adds `status`, `finalUrl` and `checkError`, so you can find sitemap URLs that already redirect or return errors. When the sitemap has no `lastmod`, it fills it from the page's `Last-Modified` header and marks the row `lastmodSource: http-header`. The input description says this is slower, about 5 pages a second.
-- Has the same blind spot as the script: pages in no sitemap are not found, and sites behind bot protection may answer 403 to datacenter IPs. The `proxyConfiguration` and `requestDelaySeconds` fields are the documented workarounds.
-
-The snippet below saves the old-site snapshot as a CSV that imports into the `Old` tab. Set `maxUrlsPerSite` above the site's size, or the export stops at the cap.
-
-```python
-# pip install apify-client
-import csv
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/sitemap-extractor").call(run_input={
-    "websites": ["https://old.example.com"],
-    "maxUrlsPerSite": 100000,
-    "excludeUrlPatterns": ["\\.pdf$"],
-})
-if run is None:
-    raise SystemExit("The Actor run did not start.")
-
-with open("old-2026-10-09.csv", "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
-    w.writerow(["url", "lastmod", "sitemapUrl"])
-    for item in client.dataset(run.default_dataset_id).iterate_items():
-        w.writerow([item["url"], item["lastmod"] or "", item["sitemapUrl"]])
-```
-
-You can also export the dataset as CSV or Excel from the Apify Console without code. Run the same snippet with the new domain and `new-2026-10-20.csv` for the second snapshot. `excludeUrlPatterns` takes Python regular expressions, so check that a pattern does not drop pages you want to redirect.
 
 ## FAQ
 
