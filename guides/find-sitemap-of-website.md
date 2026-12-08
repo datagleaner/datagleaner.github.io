@@ -7,7 +7,7 @@ description: "How to find the sitemap of a website: check robots.txt, try sitema
 
 To find a website's sitemap, open `https://example.com/robots.txt` and look for a line that starts with `Sitemap:`. That line gives the exact sitemap URL. If there is no such line, add `/sitemap.xml` or `/sitemap_index.xml` to the domain, then try the default path for the site's CMS (WordPress uses `/wp-sitemap.xml`). If those fail, a Google search for `site:example.com filetype:xml` can show sitemap files Google has indexed. The sections below cover each method, what a sitemap index is, and how to do this for many sites at once.
 
-Disclosure: Data Gleaner, mentioned at the end as one option for bulk extraction, is us. Every other method on this page is free and needs no account.
+Every method on this page is free and needs no account.
 
 ## 1. Check robots.txt
 
@@ -168,41 +168,6 @@ Large sites split their sitemap into several files, because one sitemap file may
 
 To get every page URL, open each `<loc>` in the index. Those child files contain `<urlset>` with one `<url>` per page, sometimes with `<lastmod>`, `<changefreq>` and `<priority>`. Indexes can be nested, and child files are often gzipped (`.xml.gz`).
 
-## Extracting all sitemap URLs from many sites
-
-When you need the page URLs from dozens or thousands of sites (for an SEO audit, a migration inventory, competitor research or a crawler's seed list), the [Sitemap URL Extractor](https://apify.com/datagleaner/sitemap-extractor) on the Apify Store does the steps above as a hosted job. Disclosure: Data Gleaner is us.
-
-What it does, from its documentation:
-
-- Finds sitemaps through robots.txt `Sitemap:` lines, then falls back to `/sitemap.xml`, `/sitemap_index.xml`, `/sitemap-index.xml` and `/wp-sitemap.xml`.
-- Follows sitemap indexes (up to 6 levels), reads `.xml.gz` and plain-text sitemaps, and recovers what it can from broken XML.
-- Returns one row per page URL with `lastmod`, `changefreq`, `priority`, image count and the sitemap file it came from, exportable as JSON, CSV or Excel.
-- Skips sites with no sitemap and keeps going, with a per-site summary at the end.
-- Costs $0.20 per 1,000 URLs. Sites with no sitemap cost nothing, and `maxUrlsPerSite` caps the cost per site.
-
-It only reads sitemaps, it does not crawl links, so a page missing from every sitemap is not found. Some sites with bot protection refuse requests from datacenter IPs; for those, the Actor has an optional proxy setting.
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/sitemap-extractor").call(run_input={
-    "websites": ["stripe.com", "wordpress.org"],
-    "maxUrlsPerSite": 10,
-    "includeUrlPatterns": ["/blog/"],
-})
-if run is None:
-    raise SystemExit("The Actor run did not start.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    print(item["url"], item.get("lastmod"), item.get("sitemapUrl"))
-```
-
-`includeUrlPatterns` and `excludeUrlPatterns` take Python regular expressions, so you can keep only `/blog/` or drop PDF links.
-
 ## FAQ
 
 **How do I find the sitemap.xml of a website?**
@@ -218,12 +183,12 @@ No. A sitemap is optional. Small sites with good internal links often have none,
 Both generate one automatically at `/sitemap.xml`. On Shopify that file is an index that links to separate product, collection, page and blog sitemaps.
 
 **How do I get all the URLs of a website from its sitemap?**
-Open the sitemap, and if it is an index, open every child sitemap it lists, then collect each `<loc>` value. The Python script above does this for a few sites; for many sites a hosted extractor saves the maintenance.
+Open the sitemap, and if it is an index, open every child sitemap it lists, then collect each `<loc>` value. The Python script above does this for a few sites.
 
 ## Related guides
 
 - [Find emails from a list of websites](extract-emails-from-website-free): once you have a site's page list, pull the contact details published on it.
-- [Web scraping for AI agents with MCP](web-scraping-for-ai-agents-mcp): let Claude or Cursor run sitemap extraction as a tool.
+- [Web scraping for AI agents with MCP](web-scraping-for-ai-agents-mcp): let Claude or Cursor run scraping tools for you.
 
 <!-- jsonld:auto -->
 <script type="application/ld+json">
@@ -268,7 +233,7 @@ Open the sitemap, and if it is an index, open every child sitemap it lists, then
       "name": "How do I get all the URLs of a website from its sitemap?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Open the sitemap, and if it is an index, open every child sitemap it lists, then collect each <loc> value. The Python script above does this for a few sites; for many sites a hosted extractor saves the maintenance."
+        "text": "Open the sitemap, and if it is an index, open every child sitemap it lists, then collect each <loc> value. The Python script above does this for a few sites."
       }
     }
   ]
