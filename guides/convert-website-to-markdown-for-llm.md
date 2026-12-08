@@ -7,8 +7,6 @@ description: "Convert a website to Markdown for an LLM: llms.txt, Jina Reader, F
 
 To convert a website to Markdown for an LLM, first check whether the site already publishes an `llms.txt` or `llms-full.txt` file, which many documentation sites now do. If it does not, fetch each page and keep only its main content as Markdown: for one page, prefix the URL with `https://r.jina.ai/`; for code, use the free Python library `trafilatura` with `output_format="markdown"`; for a whole site, take the page list from its `sitemap.xml` and convert each URL in a loop. Hosted APIs such as Firecrawl do the fetching and conversion for you on a credit plan. Each option is below, with working code, prices, and what each one cannot do.
 
-Disclosure: Data Gleaner, one of the options near the end, is us. Every other method on this page is someone else's or free.
-
 ## Why Markdown and not raw HTML
 
 An LLM reads tokens, and raw HTML spends most of them on tags, scripts, class names, menus and footers that carry no meaning. Markdown keeps the parts that do carry meaning (headings, lists, tables, code blocks, links) in far fewer tokens, and its headings give you natural places to split a page into chunks for retrieval (RAG). The important step is not the format change itself but **main-content extraction**: a converter that turns the whole HTML document into Markdown still gives you the navigation bar and cookie banner, only in Markdown.
@@ -168,37 +166,6 @@ Some sites send an almost empty HTML page and build the text in the browser. `re
 - **Cap page length** if the Markdown goes straight into a prompt rather than a vector store, so one very long page does not crowd out the rest.
 - **Check a sample by eye.** Open five converted files before converting five thousand; extraction mistakes are easy to see and expensive to find later.
 
-## Option 5: Data Gleaner Actors on Apify (pay per result)
-
-Disclosure: Data Gleaner is us. We publish two small Actors on the Apify Store for the two steps above. You run them from the Apify console, the API, or as tools in an MCP client, and pay per result through your Apify account.
-
-- **Sitemap URL Extractor** ([apify.com/datagleaner/sitemap-extractor](https://apify.com/datagleaner/sitemap-extractor)) does step 1: give it domains, and it finds the sitemaps through robots.txt and common paths, follows sitemap indexes, reads `.xml.gz` and plain-text sitemaps, and returns one row per page URL with `lastmod`. `includeUrlPatterns` keeps one section, such as `/docs/`. It costs $0.20 per 1,000 URLs. It does not follow links, so it finds only pages the sitemap lists.
-- **Web to Markdown** (`web-to-markdown`) does step 2: give it URLs (or a search query), and it returns each page's main content as Markdown, with title, language and word count. It fetches over plain HTTP and starts a headless browser only for pages that come back empty. A `maxCharsPerPage` cap protects an LLM's context window. It costs $1 per 1,000 pages, and failed URLs are free. It is not listed on the Store yet; see [apify.com/datagleaner](https://apify.com/datagleaner) for when it is. <!-- TODO(store-link: web-to-markdown) -->
-
-Listing a docs section with the Sitemap URL Extractor from Python (`pip install apify-client`, then set `APIFY_TOKEN`). This run returns at most 200 URLs, so it costs at most $0.04:
-
-```python
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/sitemap-extractor").call(run_input={
-    "websites": ["https://docs.astral.sh/uv/sitemap.xml"],
-    "maxUrlsPerSite": 200,
-    "includeUrlPatterns": ["/uv/concepts/"],
-})
-if run is None:
-    raise SystemExit("The Actor run did not start.")
-
-urls = [item["url"] for item in client.dataset(run.default_dataset_id).iterate_items()]
-print(len(urls), "URLs")
-```
-
-Feed `urls` to the free trafilatura loop above, or to any converter on this page.
-
-Both Actors read public pages only and see what a logged-out visitor sees. Sites that refuse automated readers return an error item from Web to Markdown, free of charge; it does not solve CAPTCHAs.
-
 ## Which option to choose
 
 | Option | Cost | JavaScript pages | Finds a site's pages | Best for |
@@ -208,7 +175,6 @@ Both Actors read public pages only and see what a logged-out visitor sees. Sites
 | Firecrawl | Free 1,000 pages a month; Hobby $16-19 a month for 5,000 | Yes | Yes (crawl, map) | One vendor for crawl and convert |
 | trafilatura | Free | No (add Playwright) | No (add a sitemap reader) | Articles and docs in your own code |
 | markdownify | Free | No (add Playwright) | No | Full control over what is kept |
-| Data Gleaner Actors (us) | $0.20 per 1,000 URLs; $1 per 1,000 pages | Browser fallback | Sitemaps only | Pay-per-result runs from the API or an agent |
 
 ## Caveats
 
@@ -223,13 +189,13 @@ Both Actors read public pages only and see what a logged-out visitor sees. Sites
 Yes. `llms.txt` files, Jina Reader's free tier, Firecrawl's free 1,000 pages a month, and the Python libraries trafilatura and markdownify all cost nothing. For a large site, the Python route is the one with no usage limit, at the cost of writing and running the script yourself.
 
 **Is there a website to Markdown API?**
-Yes, several: Jina Reader (`r.jina.ai`), Firecrawl's `/v2/scrape` endpoint, and Apify Actors such as our Web to Markdown, which return one item per URL with a `markdown` field.
+Yes, several: Jina Reader (`r.jina.ai`), Firecrawl's `/v2/scrape` endpoint, and Apify Actors from other publishers, which return one item per URL with a `markdown` field.
 
 **How do I convert HTML to Markdown in Python?**
 Use `markdownify` to convert a piece of HTML you have selected, or `trafilatura.extract(html, output_format="markdown")` to extract the main content and convert it in one step. Both are shown above.
 
 **Can I convert a website to Markdown through MCP?**
-Yes. An MCP client such as Claude or Cursor can call a converter as a tool. Firecrawl publishes an MCP server, and any Apify Actor, including ours, can be added through Apify's hosted MCP server at `https://mcp.apify.com`.
+Yes. An MCP client such as Claude or Cursor can call a converter as a tool. Firecrawl publishes an MCP server, and any Apify Actor can be added through Apify's hosted MCP server at `https://mcp.apify.com`.
 
 **Should I give an LLM Markdown or plain text?**
 Markdown, in most cases. Headings, lists, tables and code blocks tell the model how the content is structured, at a small token cost over plain text. Plain text is fine for short prose with no structure.
@@ -258,7 +224,7 @@ Markdown, in most cases. Headings, lists, tables and code blocks tell the model 
       "name": "Is there a website to Markdown API?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, several: Jina Reader (r.jina.ai), Firecrawl's /v2/scrape endpoint, and Apify Actors such as our Web to Markdown, which return one item per URL with a markdown field."
+        "text": "Yes, several: Jina Reader (r.jina.ai), Firecrawl's /v2/scrape endpoint, and Apify Actors from other publishers, which return one item per URL with a markdown field."
       }
     },
     {
@@ -274,7 +240,7 @@ Markdown, in most cases. Headings, lists, tables and code blocks tell the model 
       "name": "Can I convert a website to Markdown through MCP?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. An MCP client such as Claude or Cursor can call a converter as a tool. Firecrawl publishes an MCP server, and any Apify Actor, including ours, can be added through Apify's hosted MCP server at https://mcp.apify.com."
+        "text": "Yes. An MCP client such as Claude or Cursor can call a converter as a tool. Firecrawl publishes an MCP server, and any Apify Actor can be added through Apify's hosted MCP server at https://mcp.apify.com."
       }
     },
     {
