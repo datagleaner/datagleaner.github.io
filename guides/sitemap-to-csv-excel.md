@@ -7,7 +7,7 @@ description: "Export sitemap URLs to Excel or CSV: a free Python script for site
 
 To export sitemap URLs to Excel, the quickest free route is a short script that downloads the sitemap, reads every `<loc>` (and `<lastmod>`) value and writes a CSV, which Excel opens directly. Excel can also read a sitemap itself through Power Query (Data, Get Data, From Other Sources, From Web). Both work for a plain sitemap. The harder cases are where simple methods break: sitemap index files that point to other sitemaps, compressed `.xml.gz` files, sites that only announce their sitemap in `robots.txt`, and lists of many domains. This guide covers those, plus a `lastmod` filter that turns the export into a content audit list.
 
-Disclosure: Data Gleaner, mentioned near the end as one option for bulk extraction, is us. Every other method on this page is free and needs no account.
+Every method on this page is free and needs no account.
 
 ## What a sitemap file contains
 
@@ -182,47 +182,6 @@ For a plain `.xml` address, drop the `Unzipped` step and pass `Source` to `Xml.T
 ## Free online converters
 
 Web tools that convert a sitemap to CSV, such as [xmlfiles.com](https://www.xmlfiles.com/tools/sitemap-to-csv/) and [365i.co.uk](https://www.365i.co.uk/tools/post-sitemap-to-csv/), let you paste one address and download a CSV; 365i also follows sitemap indexes and adds each page's title. They are the fastest answer for one site. Before relying on one, check whether it follows a sitemap index, whether it opens `.xml.gz`, and whether it caps the number of URLs. They take one address at a time, so many domains means many pastes.
-
-## Many domains at once, hosted
-
-When you have dozens or thousands of domains, or want a scheduled run without maintaining a script, the [Sitemap URL Extractor](https://apify.com/datagleaner/sitemap-extractor) on the Apify Store does the steps above as a hosted job. Disclosure: Data Gleaner is us.
-
-What it does, from its documentation:
-
-- Finds sitemaps through `robots.txt` `Sitemap:` lines, then falls back to `/sitemap.xml`, `/sitemap_index.xml`, `/sitemap-index.xml` and `/wp-sitemap.xml`.
-- Follows sitemap indexes, reads `.xml.gz` (detected by content) and plain-text sitemaps, and recovers what it can from broken XML.
-- Returns one row per page URL, deduplicated per site, with `lastmod`, `changefreq`, `priority`, image count, the sitemap file it came from and the domain, exportable as CSV, Excel or JSON from the run's dataset.
-- Has an optional `checkStatus` setting that requests each page and adds its HTTP status and final URL after redirects, which finds 404s and redirects listed in the sitemap. It fills a missing `lastmod` from the page's `Last-Modified` header when the server sends one. It is slower, about 5 pages a second.
-- Accepts website addresses, bare domains or a direct sitemap address, and skips sites with no sitemap and keeps going.
-- Has `includeUrlPatterns` and `excludeUrlPatterns` (regular expressions) to keep only, say, `/blog/` URLs.
-- Costs $0.20 per 1,000 URLs, paid only for URLs you receive. Sites with no sitemap cost nothing, and `maxUrlsPerSite` caps the cost per site (default 5,000). Example from its README: 20 sites at the default cap is up to $20.
-
-It only reads sitemaps and does not crawl links, so a page missing from every sitemap is not found. Some sites with bot protection refuse datacenter IPs; the Actor has an optional proxy setting for those. It has no built-in `lastmod` filter, so filter the export in Excel or in Python as below.
-
-```python
-# pip install apify-client
-import os
-from datetime import date, timedelta
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/sitemap-extractor").call(run_input={
-    "websites": ["stripe.com", "wordpress.org"],
-    "maxUrlsPerSite": 1000,
-    "includeUrlPatterns": ["/blog/"],
-})
-if run is None:
-    raise SystemExit("The Actor run did not start.")
-
-cutoff = (date.today() - timedelta(days=365)).isoformat()
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    lastmod = item.get("lastmod")
-    if lastmod and lastmod[:10] < cutoff:  # not updated in a year
-        print(item["domain"], item["url"], lastmod)
-```
-
-To skip code, run it in the Apify Console and use Export in the dataset view to download CSV or Excel.
 
 ## FAQ
 
