@@ -61,7 +61,6 @@ import requests
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 HEADERS = {"User-Agent": "sitemap-urls/1.0 (you@example.com)"}
 
-
 def fetch(url):
     """Download a sitemap and return its bytes, unpacking gzip if needed."""
     resp = requests.get(url, headers=HEADERS, timeout=30)
@@ -70,7 +69,6 @@ def fetch(url):
     if data[:2] == b"\x1f\x8b":  # gzip magic bytes, whatever the file is named
         data = gzip.decompress(data)
     return data
-
 
 def find_sitemaps(site):
     """Read the Sitemap: lines in robots.txt, falling back to /sitemap.xml."""
@@ -85,7 +83,6 @@ def find_sitemaps(site):
     except requests.RequestException:
         pass
     return found or [urljoin(root, "sitemap.xml")]
-
 
 def sitemap_urls(sitemap_url, seen=None, depth=0):
     """Yield every page URL in a sitemap, following sitemap indexes."""
@@ -114,7 +111,6 @@ def sitemap_urls(sitemap_url, seen=None, depth=0):
             loc = url.find(NS + "loc")
             if loc is not None and loc.text:
                 yield loc.text.strip()
-
 
 if __name__ == "__main__":
     site = sys.argv[1] if len(sys.argv) > 1 else "https://stripe.com"
@@ -177,39 +173,11 @@ with open("urls.csv", "w", newline="", encoding="utf-8") as f:
 | `pandas.read_xml` | A single, simple sitemap file | Free | Default parser needs `lxml`; pass the sitemap namespace; does not follow sitemap indexes |
 | Open the sitemap in a browser | A quick look at a small site | Free | Visit `/robots.txt` or `/sitemap.xml` and read the `<loc>` lines; impractical past a few hundred URLs |
 | Online sitemap URL extractors | No code, one site | Usually free | Paste a sitemap URL, copy the list; many cap the number of URLs or do not follow indexes |
-| [Sitemap URL Extractor](https://apify.com/datagleaner/sitemap-extractor) on Apify | Many sites, scheduled runs, CSV or API output | $0.20 per 1,000 URLs | Hosted; see below |
-
-### Sitemap URL Extractor for many sites
-
-Disclosure: Data Gleaner is us, and we built this Actor.
-
-A script is the right tool for one site. When you need the URLs of dozens or hundreds of sites, on a schedule, or from a no-code tool, [Sitemap URL Extractor](https://apify.com/datagleaner/sitemap-extractor) runs the same steps on Apify's servers. Give it a list of domains and it reads `robots.txt`, tries the common sitemap paths (`/sitemap.xml`, `/sitemap_index.xml`, `/sitemap-index.xml`, `/wp-sitemap.xml`), follows indexes, unpacks `.xml.gz`, reads plain-text sitemaps and recovers what it can from broken XML. It returns one row per URL with `lastmod`, `changefreq`, `priority`, image count and the sitemap the URL came from, exportable as JSON, CSV or Excel. A site without a sitemap or a failed request is logged and skipped, and the run carries on.
-
-It costs $0.20 per 1,000 URLs, and you pay only for URLs returned. `maxUrlsPerSite` (default 5,000) caps the cost per site; `includeUrlPatterns` and `excludeUrlPatterns` take regular expressions such as `/blog/` or `\.pdf$`.
-
-```python
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/sitemap-extractor").call(run_input={
-    "websites": ["stripe.com"],
-    "maxUrlsPerSite": 10,
-})
-if run is None:
-    raise SystemExit("The Actor run did not start.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    print(item["url"], item.get("lastmod"), item.get("priority"), item.get("sitemapUrl"))
-```
-
-Install the client with `pip install apify-client` and set `APIFY_TOKEN` to your Apify API token. This example returns at most 10 URLs, so it costs at most $0.002.
 
 ## Caveats
 
 - **A sitemap is not the whole site.** It lists only the pages the site owner chose to include. Pages left out of every sitemap need a link crawler instead.
-- **Some sites have no sitemap at all.** Then both the script and the hosted Actor return nothing for that site.
+- **Some sites have no sitemap at all.** Then the script returns nothing for that site.
 - **Very large sites.** News and e-commerce sites can list millions of URLs across thousands of child sitemaps. Filter by sitemap name (for example only `post-sitemap*.xml`) or cap the count before you start.
 - **Be polite.** Add a short `time.sleep()` between requests when you fetch many child sitemaps from one host, and set a `User-Agent` that says who you are. Sitemaps are published for crawlers, but respect the site's terms and `robots.txt` rules when you fetch the pages afterwards.
 - **Some hosts refuse requests from scripts or cloud servers** and answer 403. Check the site's terms, and ask the owner for an export if you need its data regularly.
@@ -230,7 +198,7 @@ Sitemap tags are in a namespace. Use `root.findall("sm:url/sm:loc", {"sm": "http
 Download it with `requests` and call `gzip.decompress()` on the bytes if they start with `1f 8b`, then parse as normal. Checking the bytes is safer than checking the extension, because some servers already decompress the file in transit.
 
 **Can I get all URLs from a sitemap without coding?**
-Yes. Open the sitemap in your browser for a small site, use an online sitemap URL extractor for one site, or run a hosted tool such as Sitemap URL Extractor for many sites and download the result as CSV.
+Yes. Open the sitemap in your browser for a small site, or use an online sitemap URL extractor and download the result as CSV.
 
 ## Related guides
 
@@ -282,7 +250,7 @@ Yes. Open the sitemap in your browser for a small site, use an online sitemap UR
       "name": "Can I get all URLs from a sitemap without coding?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Open the sitemap in your browser for a small site, use an online sitemap URL extractor for one site, or run a hosted tool such as Sitemap URL Extractor for many sites and download the result as CSV."
+        "text": "Yes. Open the sitemap in your browser for a small site, or use an online sitemap URL extractor and download the result as CSV."
       }
     }
   ]
