@@ -72,6 +72,11 @@ Practical answers to data questions. Each guide covers the free and do-it-yourse
 
 - [SEEK job listings API](seek-jobs-api)
 
+## Screenshots and AI search
+
+- [Website screenshot API and URL to PDF API (Apify, Python, n8n)](website-screenshot-api-url-to-pdf)
+- [Check if your brand shows up in AI answers (Gemini)](check-brand-in-ai-answers-gemini)
+
 ## AI agents
 
 - [Web scraping MCP server for AI agents](web-scraping-for-ai-agents-mcp)
