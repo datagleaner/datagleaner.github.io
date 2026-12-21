@@ -52,7 +52,6 @@ CREATOR = "{http://purl.org/dc/elements/1.1/}creator"
 session = requests.Session()
 session.headers["User-Agent"] = "medium-rss-reader/1.0 (contact: you@example.com)"
 
-
 def medium_feed(path):
     """path: '@handle', 'tag/python', or a publication slug such as 'better-programming'."""
     r = session.get(f"https://medium.com/feed/{path}", timeout=20)
@@ -69,7 +68,6 @@ def medium_feed(path):
             "has_full_text": full_html is not None,
             "text": BeautifulSoup(html, "html.parser").get_text("\n", strip=True),
         }
-
 
 for path in ["@netflixtechblog", "tag/python", "better-programming"]:
     for post in medium_feed(path):
@@ -139,29 +137,6 @@ What it does, from its documentation:
 - Costs $0.002 per article ($2 per 1,000) and $0.0005 per response. You pay only for items returned.
 
 The same tag query as above, run through it:
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/medium-scraper").call(
-    run_input={
-        "tags": ["machine-learning"],
-        "tagSort": "top",
-        "maxArticlesPerTag": 10,
-        "includeContent": False,
-    }
-)
-if run is None:
-    raise SystemExit("The run did not start.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    author = (item.get("author") or {}).get("name")
-    print(f'{item.get("title")} | {author} | {item.get("claps")} claps | {item.get("readingTimeMinutes")} min | {item.get("url")}')
-```
 
 That run returns up to 10 articles, so it costs at most $0.02. Set `includeContent` to `True` to add `contentText` and `contentMarkdown`; the price per article is the same.
 

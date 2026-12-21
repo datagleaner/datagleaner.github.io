@@ -46,7 +46,6 @@ HEADERS = {
     "Cookie": "SOCS=CAESEwgDEgk0ODE3Nzk3MjQaAmVuIAEaBgiAo_CmBg",
 }
 
-
 def cursor(offset):
     """Protobuf field 1 (varint) holding the result offset, base64 encoded."""
     n, out = offset, b""
@@ -56,7 +55,6 @@ def cursor(offset):
         if not n:
             break
     return base64.b64encode(b"\x08" + out).decode()
-
 
 def rpc(rpcid, args, source_path):
     inner = json.dumps(args, separators=(",", ":"), ensure_ascii=False)
@@ -73,10 +71,8 @@ def rpc(rpcid, args, source_path):
         raise RuntimeError(f"Google rejected the request: {row[5:] or 'unknown'}")
     return json.loads(row[2])
 
-
 def ymd(d):
     return [d.year, d.month, d.day]
-
 
 def at(x, *path):
     """Safe positional lookup: None when any step is missing."""
@@ -86,7 +82,6 @@ def at(x, *path):
         except (IndexError, KeyError, TypeError):
             return None
     return x
-
 
 def search(query, check_in, check_out, adults=2, currency="USD"):
     dates = [None, [None, [ymd(check_in), ymd(check_out), adults], None, None, None, [None, 0]]]
@@ -102,7 +97,6 @@ def search(query, check_in, check_out, adults=2, currency="USD"):
                 if rec and len(rec) > 20 and isinstance(rec[1], str) and isinstance(rec[20], str):
                     hotels.append(rec)
     return hotels
-
 
 def offers(entity_id, check_in, check_out, adults=2, currency="USD"):
     dates = [ymd(check_in), ymd(check_out), adults, None, 0]
@@ -120,7 +114,6 @@ def offers(entity_id, check_in, check_out, adults=2, currency="USD"):
                                 "totalPrice": round(total, 2) if isinstance(total, (int, float)) else None})
             break
     return sorted(out, key=lambda x: x["pricePerNight"])
-
 
 if __name__ == "__main__":
     check_in = date.today() + timedelta(days=30)
@@ -184,37 +177,7 @@ Store each row with the dates, adults, currency, market and the time you ran it,
 
 ## A hosted option with no proxy and no code to maintain
 
-Disclosure: Google Hotels Scraper is ours (Data Gleaner).
-
-[Google Hotels Scraper](https://apify.com/datagleaner/google-hotels-scraper) is an Apify Actor that does what the script above does as a hosted job. You give it places or hotel URLs and dates, and it returns one flat JSON record per hotel through the Apify API, with the lowest price for your dates, every booking site's per-night and total price with its link, rating, review count, star class, highlight amenities and coordinates, plus the address, website and check-in times when details are on. It calls Google Travel over plain HTTP, with no browser, no login and no Google account, and its proxy setting is off by default because Google answered datacenter IPs in our testing. If blocks start at high volume, you can switch the proxy setting on.
-
 It costs **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels pushed to the dataset, with no monthly plan. A 10-hotel test run costs $0.03, and 5 cities at 100 hotels each is $1.50. You need a free Apify account and its API token.
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/google-hotels-scraper").call(run_input={
-    "locations": ["Lisbon"],
-    "checkIn": "2026-11-10",
-    "checkOut": "2026-11-12",
-    "adults": 2,
-    "currency": "USD",
-    "maxHotelsPerLocation": 10,
-    "includeDetails": True,
-    "countryCode": "us",
-})
-if run is None:
-    raise SystemExit("[ERROR] The Actor run did not return.")
-
-for hotel in client.dataset(run.default_dataset_id).iterate_items():
-    print(hotel["name"], hotel.get("rating"), hotel.get("lowestPrice"), hotel.get("currency"))
-    for offer in hotel.get("offers", []):
-        print("   ", offer["provider"], offer["pricePerNight"], offer["totalPrice"])
-```
 
 The input fields are `locations` (free text such as `Paris 8e` or `hostels in Berlin`), `hotelUrls` (Google Hotels hotel URLs or an `entityId` from an earlier run), `checkIn` and `checkOut` (`YYYY-MM-DD`), `adults` (1 to 8), `currency`, `maxHotelsPerLocation` (default 20, up to 1,000), `includeDetails` (default on; off gives a faster list with only the lowest price), `minRating`, `hotelClass`, `minPrice`, `maxPrice`, `sortBy` (`lowestPrice`, `highestRating` or `mostReviewed`, which ranks a wider pool of the area's hotels rather than only the first page), `language`, `countryCode`, `requestDelaySecs` and `proxyConfiguration`. Filters are applied before the details request, and hotels skipped by a filter are not charged.
 

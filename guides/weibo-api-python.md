@@ -101,27 +101,6 @@ To get a login cookie, sign in to weibo.com in Chrome, open DevTools, and copy t
 
 ## Route 3: a hosted Weibo API (pay per result)
 
-Disclosure: Data Gleaner is us. Our [Weibo Scraper](https://apify.com/datagleaner/weibo-scraper) on the Apify Store wraps route 2's guest session in a maintained API. You send keywords, user IDs or post links and get clean JSON back: full text with the HTML removed (long posts expanded), ISO 8601 timestamps, like, repost and comment counts, images, video, the poster's region and the author. It needs no Weibo account, cookie or developer app, only an Apify account. It costs **$3 per 1,000 posts** ($0.003 per post), and you pay only for posts saved.
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/weibo-scraper").call(
-    run_input={"searchQueries": ["瑞幸"], "maxItemsPerQuery": 10}
-)
-if run is None:
-    raise SystemExit("The run did not return; check it in the Apify Console.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    author = (item.get("author") or {}).get("screenName")
-    text = (item.get("text") or "").replace("\n", " ")[:80]
-    print(f'{item.get("createdAt")}  likes={item.get("likesCount")}  @{author}  {text}')
-```
-
 That run fetches at most 10 posts, so about $0.03. Other inputs: `userIds` (numeric IDs or profile URLs), `postUrls` for single posts, `sinceDate` and `untilDate` to set a date range, `includeUserProfile` to add follower counts and bios, `includeComments` for top-level comments ($2 per 1,000 comments), `hotSearch` for the current 微博热搜 board ($2 per 1,000 rows), and `requestDelaySeconds` to slow the pace.
 
 It does not remove Weibo's own limits: keyword search still stops at about 1,000 posts per keyword (setting `sinceDate` and `untilDate` lets you run the same keyword over several older date ranges, each up to that cap), user timelines return only the latest page (about 10 posts), and follower lists are not included.

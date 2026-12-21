@@ -55,11 +55,9 @@ URLS = [
 session = requests.Session()
 session.headers["User-Agent"] = "Mozilla/5.0 (research script; contact: you@example.com)"
 
-
 def text_of(soup, selector):
     el = soup.select_one(selector)
     return el.get_text(strip=True) if el else None
-
 
 for url in URLS:
     html = session.get(url, timeout=20).text
@@ -121,26 +119,6 @@ Its limits are the ones described above, because it uses the same public sources
 - Account lookup is best effort: it keeps search results from an account with that name, so it cannot download an account's full history. Give links for full coverage.
 - Read and like counts are not in the output, because anonymous pages do not show them.
 - Deleted, restricted and some video or image-only posts have no body and are skipped.
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/wechat-articles").call(run_input={
-    "searchKeywords": ["新能源汽车"],
-    "maxArticles": 5,
-    "includeContent": ["markdown"],
-})
-if run is None:
-    raise SystemExit("Run did not start")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    print(item.get("publishedAt"), "|", item.get("accountName"), "|", item.get("title"))
-    print("  ", item.get("url"))
-```
 
 This run fetches at most 5 articles, about $0.025. To export specific articles, use `"articleUrls": ["https://mp.weixin.qq.com/s/..."]` instead of `searchKeywords`.
 

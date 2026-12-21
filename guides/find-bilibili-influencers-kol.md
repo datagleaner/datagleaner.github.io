@@ -114,8 +114,6 @@ Views do not tell you who is watching. Comments do, in two ways: what viewers sa
 
 ## Option: Data Gleaner Bilibili Scraper
 
-If you want this for many keywords, on a schedule, or with coins and comments included, the [Bilibili Scraper](https://apify.com/datagleaner/bilibili-scraper) on the Apify Store returns the same search as structured data without the signing code.
-
 What it does, from its documentation:
 
 - Searches videos by keyword (`searchKeywords`), ordered by relevance, most views, newest, most danmaku, most favourites or most comments (`searchOrder`: `totalrank`, `click`, `pubdate`, `dm`, `stow`, `scores`), up to 1,000 videos per keyword (`maxItems`).
@@ -124,39 +122,6 @@ What it does, from its documentation:
 - Can also fetch comments for every video (`includeComments`, `maxCommentsPerVideo`, `commentSort`), each with its text, likes and `ipLocation`.
 - Costs US$8 per 1,000 videos and US$2 per 1,000 comments, charged only for items delivered. For example, 300 videos is US$2.40, and 30 videos with the roughly 4 top comments an anonymous request returns is about US$0.24 more.
 - Uses plain HTTP, no browser, and needs no login. It does not include an uploader's own video list, so the posting-frequency limit above applies here too.
-
-```python
-# pip install apify-client pandas
-import os
-
-import pandas as pd
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/bilibili-scraper").call(run_input={
-    "searchKeywords": ["露营装备", "露营"],
-    "searchOrder": "click",
-    "maxItems": 100,
-    "enrichSearchResults": True,
-})
-if run is None:
-    raise SystemExit("The Actor run did not start.")
-
-rows = []
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    if item.get("type") != "video":
-        continue
-    st = item["stats"]
-    rows.append({"mid": item["owner"]["mid"], "uploader": item["owner"]["name"],
-                 "views": st["views"] or 0, "favorites": st["favorites"] or 0,
-                 "coins": st["coins"] or 0, "published": item["publishedAt"]})
-
-g = pd.DataFrame(rows).groupby(["mid", "uploader"]).agg(
-    videos=("views", "count"), total_views=("views", "sum"),
-    favorites=("favorites", "sum"), coins=("coins", "sum"), last=("published", "max"))
-g["coins_per_1k_views"] = (g["coins"] / g["total_views"] * 1000).round(1)
-g.sort_values("total_views", ascending=False).to_csv("kol_shortlist.csv", encoding="utf-8-sig")
-```
 
 Add `"includeComments": True` and `"maxCommentsPerVideo": 20` to `run_input` to read comments in the same run, or pass the BV ids of your shortlisted videos in `videoUrls` for a second, comments-only pass. You can also export the dataset as CSV or Excel from the Apify Console instead of writing code.
 

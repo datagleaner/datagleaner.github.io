@@ -38,10 +38,6 @@ The prices on Google Hotels come from internal calls that you can make with plai
 
 ## Option 4: the Data Gleaner Google Hotels Scraper
 
-Disclosure: Google Hotels Scraper is ours (Data Gleaner).
-
-[Google Hotels Scraper](https://apify.com/datagleaner/google-hotels-scraper) is an Apify Actor. In its detail mode you give it `hotelUrls`, which are Google Hotels hotel page URLs or the bare `entityId` from earlier results, together with `checkIn`, `checkOut` and `adults`. It returns the full record for each hotel and your dates: `lowestPrice`, and an `offers` list with each booking site's `provider`, `pricePerNight`, `totalPrice` and `link`. It reads Google Travel over plain HTTP, with no browser, no login and no Google account.
-
 From its documentation:
 
 - **Price:** pay per result, **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels pushed to the dataset. A 10-hotel test run costs $0.03.
@@ -69,64 +65,6 @@ Search each hotel by name on Google Hotels, open its page and copy the address f
 ### Step 2: the daily script
 
 This script runs the Actor once per stay date for your hotel list and appends one row per hotel and booking site to `rates.csv`. It uses the input fields `hotelUrls`, `checkIn`, `checkOut`, `adults`, `currency`, `countryCode` and `includeDetails`. Set `APIFY_TOKEN` in your environment (you need a free Apify account for the token), fill in the `entityId` values, and keep your own hotel first.
-
-```python
-# pip install apify-client
-import csv
-import os
-from datetime import date, timedelta
-from pathlib import Path
-
-from apify_client import ApifyClient
-
-# Bare entityIds (the part after /entity/ in the Google Hotels URL). Your hotel first.
-MY_ID = "ChYOUR_HOTEL_ENTITY_ID"
-COMPSET = ["ChCOMPETITOR_1_ENTITY_ID", "ChCOMPETITOR_2_ENTITY_ID", "ChCOMPETITOR_3_ENTITY_ID"]
-HOTELS = [MY_ID] + COMPSET
-
-STAY_DATES = [date(2026, 11, 13), date(2026, 11, 20), date(2026, 12, 24)]  # check-in nights
-NIGHTS = 1
-OUT = Path("rates.csv")
-FIELDS = ["scraped_on", "stay_date", "hotel", "entity_id", "is_mine",
-          "provider", "price_per_night", "currency"]
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-today = date.today().isoformat()
-rows = []
-
-for stay in STAY_DATES:
-    if stay < date.today():
-        continue  # past nights cannot be shopped
-    run = client.actor("datagleaner/google-hotels-scraper").call(run_input={
-        "hotelUrls": HOTELS,
-        "checkIn": stay.isoformat(),
-        "checkOut": (stay + timedelta(days=NIGHTS)).isoformat(),
-        "adults": 2,
-        "currency": "USD",
-        "countryCode": "us",
-        "includeDetails": True,
-    })
-    if run is None:
-        print(f"[ERROR] No run returned for {stay}")
-        continue
-    for hotel in client.dataset(run.default_dataset_id).iterate_items():
-        mine = hotel["entityId"] == MY_ID
-        offers = hotel.get("offers") or []
-        currency = hotel.get("currency") or ""
-        if not offers:  # sold out or no price: keep a row so gaps stay visible
-            rows.append([today, stay, hotel["name"], hotel["entityId"], mine, "", "", currency])
-        for o in offers:
-            rows.append([today, stay, hotel["name"], hotel["entityId"], mine,
-                         o["provider"], o["pricePerNight"], currency])
-
-new_file = not OUT.exists()
-with OUT.open("a", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
-    if new_file:
-        w.writerow(FIELDS)
-    w.writerows(rows)
-print(f"[OK] {len(rows)} rows appended to {OUT}")
-```
 
 `NIGHTS = 1` is a choice: use the length of stay your guests usually book, and keep it the same every day. If you prefer no code for the collection step, open the Actor in the Apify Console, paste the hotel URLs into the "Hotel URLs or entity IDs" input, set the dates, and export the dataset as CSV or Excel.
 

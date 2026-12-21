@@ -99,8 +99,6 @@ This only sees the channel description. It misses addresses written as `name (at
 
 ### YouTube Channel Email & Influencer Contacts Finder
 
-Disclosure: Data Gleaner is us. Our [YouTube Channel Email & Influencer Contacts Finder](https://apify.com/datagleaner/youtube-channel-contacts) is on the Apify Store at $0.015 per channel with an email found; channels without one are free.
-
 It does steps 2 and 3 above for each channel:
 
 - Takes channel URLs, `@handles` or `UC...` channel IDs, or a keyword such as `fitness coach` to find channels through YouTube search (up to 500 per keyword).
@@ -114,33 +112,6 @@ It does **not** reveal the address behind the "View email address" button and ne
 **Price:** $0.015 per channel where at least one public email was found. Channels with no email, and channels that could not be read, are free.
 
 Once it is listed, you call it like this:
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/youtube-channel-contacts").call(run_input={
-    "channels": ["@mkbhd", "@aliabdaal"],
-    "searchKeywords": ["fitness coach"],
-    "maxChannelsPerKeyword": 5,
-    "followLinks": True,
-    "onlyWithEmail": False,
-})
-if run is None:
-    raise SystemExit("The run did not return.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    if item.get("status") != "ok":
-        print("error:", item.get("input"), item.get("error"))
-        continue
-    emails = [f'{e["email"]} ({e["source"]})' for e in item.get("emails", [])]
-    print(f'{item.get("title")} ({item.get("handle")}), {item.get("subscribers")} subscribers')
-    print("  emails:", ", ".join(emails) or "-")
-    print("  button:", "yes" if item.get("hasBusinessEmailButton") else "no")
-```
 
 This run covers 2 named channels plus at most 5 from the keyword, so it costs at most 7 x $0.015 = $0.105.
 

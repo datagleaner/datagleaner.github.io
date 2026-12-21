@@ -55,7 +55,6 @@ SAMPLE = [{
     ],
 }]
 
-
 def parity_row(hotel):
     offers = [o for o in hotel.get("offers") or [] if o.get("pricePerNight") is not None]
     if not offers:
@@ -74,7 +73,6 @@ def parity_row(hotel):
         "spread_pct": round(100 * spread / cheapest["pricePerNight"], 1),
         "currency": hotel.get("currency", ""),
     }
-
 
 if len(sys.argv) > 1:
     with open(sys.argv[1], encoding="utf-8") as f:
@@ -115,8 +113,6 @@ The [track hotel prices guide](track-hotel-prices-google-hotels) covers the do-i
 
 Disclosure: Data Gleaner is us.
 
-The [Google Hotels Scraper](https://apify.com/datagleaner/google-hotels-scraper) is an Apify Actor (Apify's name for a hosted scraper) that reads Google Hotels results for the places or hotels and dates you give it. It returns one JSON record per hotel with the lowest price for your dates and every booking site's per-night price, total price and link, such as Booking.com, Agoda, Trip.com and Hostelworld where Google lists them. It works over plain HTTP, with no browser and no Google account.
-
 Pricing: **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels written to the dataset, with no monthly plan. A 10-hotel test run costs $0.03, and 5 cities at 100 hotels each costs $1.50. You need an Apify account and your API token.
 
 Input fields used for comparison:
@@ -132,37 +128,6 @@ Input fields used for comparison:
 
 This script runs the Actor, then applies the same cheapest-provider and spread logic to the results:
 
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/google-hotels-scraper").call(run_input={
-    "locations": ["Shinjuku, Tokyo"],
-    "checkIn": "2026-11-10",
-    "checkOut": "2026-11-12",
-    "adults": 2,
-    "currency": "USD",
-    "countryCode": "us",
-    "maxHotelsPerLocation": 10,
-    "includeDetails": True,
-})
-if run is None:
-    raise SystemExit("The Actor run did not start.")
-
-for hotel in client.dataset(run.default_dataset_id).iterate_items():
-    offers = [o for o in hotel.get("offers") or [] if o.get("pricePerNight") is not None]
-    if not offers:
-        print(hotel["name"], "- no prices for these dates")
-        continue
-    offers.sort(key=lambda o: o["pricePerNight"])
-    low, high = offers[0], offers[-1]
-    print(f"{hotel['name']}: cheapest {low['provider']} {low['pricePerNight']} {hotel['currency']}, "
-          f"{len(offers)} providers, spread {round(high['pricePerNight'] - low['pricePerNight'], 2)}")
-```
-
 Move the dates to a future stay: check-in must be today or later, with check-out after check-in. A hotel with no availability on your dates still comes back, with `lowestPrice: null` and empty `offers`, and the script above reports it as having no prices. To track parity over time, schedule the same run daily; every record carries `scrapedAt`.
 
 Limits worth knowing before you rely on it:
@@ -175,21 +140,7 @@ Limits worth knowing before you rely on it:
 
 ## Call it from an AI agent or MCP client
 
-Claude, Cursor and other MCP clients can call the Actor through Apify's hosted MCP server at `https://mcp.apify.com`. Adding `?tools=datagleaner/google-hotels-scraper` preloads it as a ready tool. In Claude Code:
-
-```bash
-claude mcp add --transport http apify "https://mcp.apify.com?tools=datagleaner/google-hotels-scraper"
-```
-
 Run `/mcp` inside Claude Code to finish the browser sign-in. For clients that read an `mcpServers` config:
-
-```json
-{
-  "mcpServers": {
-    "apify": { "url": "https://mcp.apify.com?tools=datagleaner/google-hotels-scraper" }
-  }
-}
-```
 
 Then ask in plain language:
 

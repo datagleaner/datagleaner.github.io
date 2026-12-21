@@ -43,7 +43,6 @@ import re
 
 import requests
 
-
 def to_int(v):
     # Weibo sends very large counts as text such as "100万+" (万 = 10,000).
     if isinstance(v, int):
@@ -91,38 +90,10 @@ Limits: a visitor without a login gets about 10 posts and no page 2, the endpoin
 
 The cheap way to monitor is to run the same keyword list every day and ask only for what is new. The `sinceDate` field skips older posts, and the run stops once a page holds nothing newer, so you pay only for fresh posts.
 
-Data Gleaner's [Weibo Scraper](https://apify.com/datagleaner/weibo-scraper) is a hosted Apify Actor that does this without a Weibo login, cookie or browser. Facts from its listing:
-
 - It takes keywords in `searchQueries` (Chinese or English) and returns public posts newest first, up to about 1,000 per keyword.
 - Each post has the full text with HTML removed, an ISO 8601 timestamp, `likesCount`, `repostsCount`, `commentsCount`, images, video, the poster's `region`, the sending client in `source`, the `author` and the original post when it is a repost.
 - It costs $3 per 1,000 posts ($0.003 each), charged only for posts saved to the dataset, with platform usage included. You can set a maximum total charge and the run stops when it is reached.
 - Keyword search does not carry the author's follower count, bio or verified reason, so those are `null` unless you turn on `includeUserProfile`, which makes runs slower. Posts found through `userIds` include them.
-
-```python
-# pip install apify-client
-import os
-from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-
-KEYWORDS = ["瑞幸", "瑞幸咖啡", "luckin coffee", "生椰拿铁"]  # replace with your list
-# Weibo dates are Beijing dates, so "yesterday" is computed in Beijing time.
-since = (datetime.now(ZoneInfo("Asia/Shanghai")).date() - timedelta(days=1)).isoformat()
-
-run = client.actor("datagleaner/weibo-scraper").call(run_input={
-    "searchQueries": KEYWORDS,
-    "maxItemsPerQuery": 200,
-    "sinceDate": since,
-})
-if run is None:
-    raise SystemExit("The Actor run did not return; check it in the Apify Console.")
-
-posts = list(client.dataset(run.default_dataset_id).iterate_items())
-print(len(posts), "posts since", since)
-```
 
 Schedule it with cron, GitHub Actions or Apify's own scheduler. Two points on correctness: Weibo shows time in Beijing time (`+08:00`), so a date without a timezone is read as a Beijing date; and starting each daily run from yesterday overlaps the previous run by a day, so keep the `id`s you have already stored and drop repeats. Within one run the Actor already returns each post once, even when several keywords match it. Weibo can also throttle guest access, so a run may return fewer posts than you asked for; the run log says why, and raising `requestDelaySeconds` or enabling a proxy helps.
 
@@ -140,11 +111,9 @@ for p in posts:
         seen.add(p["id"])
         unique.append(p)
 
-
 def score(p):
     # Reposts spread a post, comments show a reaction, likes are the weakest signal.
     return p["repostsCount"] * 3 + p["commentsCount"] * 2 + p["likesCount"]
-
 
 ranked = sorted(unique, key=score, reverse=True)
 shortlist = ranked[:20]
@@ -183,7 +152,6 @@ Posts:
 {posts}
 """
 
-
 def label(batch, brand="Luckin Coffee"):
     items = [{"id": p["id"], "text": p["text"][:500]} for p in batch]
     msg = llm.messages.create(
@@ -193,7 +161,6 @@ def label(batch, brand="Luckin Coffee"):
             brand=brand, posts=json.dumps(items, ensure_ascii=False))}],
     )
     return json.loads(msg.content[0].text)
-
 
 labels = []
 for i in range(0, len(shortlist), 10):

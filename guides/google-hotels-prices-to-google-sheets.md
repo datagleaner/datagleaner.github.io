@@ -27,51 +27,6 @@ Apps Script is built into Google Sheets (Extensions, then Apps Script). Its `Url
 4. Run `appendPrices` once by hand and approve the permissions Google asks for. Check that rows appear.
 5. Run `createDailyTrigger` once. From then on the function runs every day at a random minute between 06:00 and 07:00 in the script's time zone.
 
-```javascript
-const INPUT = {
-  locations: ["Lisbon"],
-  checkIn: "2026-11-10",     // fixed dates, not "30 days from today"
-  checkOut: "2026-11-12",
-  adults: 2,
-  currency: "USD",
-  maxHotelsPerLocation: 20,
-  includeDetails: true,
-  countryCode: "us",
-};
-
-function appendPrices() {
-  const token = PropertiesService.getScriptProperties().getProperty("APIFY_TOKEN");
-  const url = "https://api.apify.com/v2/acts/datagleaner~google-hotels-scraper/run-sync-get-dataset-items";
-  const res = UrlFetchApp.fetch(url, {
-    method: "post",
-    contentType: "application/json",
-    headers: { Authorization: "Bearer " + token },
-    payload: JSON.stringify(INPUT),
-    muteHttpExceptions: true,
-  });
-  if (res.getResponseCode() >= 300) {
-    throw new Error("Apify returned " + res.getResponseCode() + ": " + res.getContentText().slice(0, 300));
-  }
-  const hotels = JSON.parse(res.getContentText());
-  const now = new Date();
-  const rows = hotels.map(function (h) {
-    return [
-      now, h.name, h.checkIn, h.checkOut, h.currency,
-      h.lowestPrice == null ? "" : h.lowestPrice,
-      h.cheapestProvider || "",
-      h.rating == null ? "" : h.rating,
-    ];
-  });
-  if (!rows.length) return;
-  const sheet = SpreadsheetApp.getActive().getSheetByName("Data");
-  sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
-}
-
-function createDailyTrigger() {
-  ScriptApp.newTrigger("appendPrices").timeBased().everyDays(1).atHour(6).create();
-}
-```
-
 This script was checked against a sample Actor response, not a live sheet, so test it with one hotel first (`maxHotelsPerLocation: 1`) and read the row it writes before you leave it on a trigger. Apps Script stops any single execution after 6 minutes, which is longer than Apify's 300-second synchronous limit, so the Apify limit is the one you hit first.
 
 Things to know: the token is a password, so keep it in script properties and not in a cell. After the check-in date passes, Google no longer prices that stay and the run fails, so change the dates for the next trip or start a new tab. Hotels without availability come back with an empty price, which the script writes as an empty cell, leaving a gap in the chart instead of a zero.
@@ -79,10 +34,6 @@ Things to know: the token is a password, so keep it in script properties and not
 ## Method 2: IMPORTDATA for a quick snapshot
 
 `IMPORTDATA(url)` imports a `.csv` or `.tsv` file from a URL into a sheet, according to Google's documentation, and the URL can sit in a cell. Apify can return a dataset as CSV with `format=csv`, and a `fields` list keeps only the columns you ask for. Apify also has a shortcut to the dataset of an Actor's most recent run, so the URL does not change from day to day:
-
-```
-https://api.apify.com/v2/actors/datagleaner~google-hotels-scraper/runs/last/dataset/items?format=csv&fields=name,checkIn,checkOut,currency,lowestPrice,cheapestProvider,rating,scrapedAt&clean=1&status=SUCCEEDED&token=YOUR_APIFY_TOKEN
-```
 
 Put that URL in a cell, for example `A1`, and in `A3` write `=IMPORTDATA(A1)`. Schedule the Actor in Apify (see Method 3) so a fresh run exists, and the sheet shows the latest hotels.
 
@@ -121,36 +72,11 @@ A hotel name with an apostrophe breaks the query string above. Adjust the column
 
 ## The Data Gleaner Actor
 
-[Google Hotels Scraper](https://apify.com/datagleaner/google-hotels-scraper) is our Apify Actor. It reads Google Hotels over plain HTTP, with no browser, login or Google account, and returns one record per hotel: the lowest price for your dates, the cheapest booking site (`cheapestProvider`), every booking site's per-night and total price with a link, rating, review count, star class, coordinates and a `scrapedAt` timestamp. Its proxy setting is off by default.
-
 It costs **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels pushed to the dataset. Tracking 20 hotels once a day for 30 days is 600 hotels, or $1.80. A 10-hotel test run costs $0.03. You also need a free Apify account and its API token.
 
 The input fields are `locations`, `hotelUrls`, `checkIn` and `checkOut` (`YYYY-MM-DD`), `adults` (1 to 8), `currency`, `maxHotelsPerLocation` (default 20), `includeDetails` (default on, and needed for provider offers), `minRating`, `hotelClass`, `minPrice`, `maxPrice`, `sortBy`, `language`, `countryCode`, `requestDelaySecs` and `proxyConfiguration`. To track specific hotels instead of a city, put their Google Hotels URLs or `entityId` values in `hotelUrls`.
 
 If you prefer to fetch the data from Python and write the sheet yourself:
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/google-hotels-scraper").call(run_input={
-    "locations": ["Lisbon"],
-    "checkIn": "2026-11-10",
-    "checkOut": "2026-11-12",
-    "adults": 2,
-    "currency": "USD",
-    "maxHotelsPerLocation": 20,
-    "includeDetails": True,
-})
-if run is None:
-    raise SystemExit("[ERROR] The Actor run did not return.")
-
-for hotel in client.dataset(run.default_dataset_id).iterate_items():
-    print(hotel["scrapedAt"], hotel["name"], hotel.get("lowestPrice"), hotel.get("currency"), hotel.get("cheapestProvider"))
-```
 
 Limits: Google lists around 500 distinct hotels per query at most, prices differ by market (set `countryCode`), dates must be today or later, and at very high volume Google may start refusing requests, in which case you can enable `proxyConfiguration`. Reviews and room types are not included.
 

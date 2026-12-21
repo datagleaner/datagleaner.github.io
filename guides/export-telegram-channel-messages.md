@@ -97,34 +97,12 @@ This is enough to read or copy a few dozen recent posts by hand, or to save the 
 
 If you need messages from many public channels, on a schedule, without signing in and without maintaining your own parser, a hosted scraper that reads the same public preview is the low-effort route. Several exist on the Apify Store, each billed per result.
 
-Disclosure: Data Gleaner Telegram Channel Scraper is us. It reads `t.me/s/<channel>` for each channel you give it and returns one row per message with the date, text (plain and HTML), views, reactions, media links, forwards, replies, polls, links, hashtags and mentions, plus one info row per channel with its title, description and subscriber count. It needs no Telegram account, API key or phone number. You can export the result as JSON, CSV or Excel, or read it through the API, and `onlyNewerThan` (for example `1 day`) limits each run to new posts for a scheduled feed.
-
 Pricing is $0.50 per 1,000 messages ($0.0005 each) and $0.001 per channel info row. For example, 10 channels with 500 messages each and channel info on comes to 5,000 x $0.0005 + 10 x $0.001 = $2.51.
 
 **Telegram Channel Scraper is coming to the Apify Store.** Until it is listed, see [apify.com/datagleaner](https://apify.com/datagleaner) for our public Actors.
 <!-- TODO(store-link: telegram-channel-scraper) -->
 
 Once it is live, this Python script prints the latest posts of a channel (install with `pip install apify-client` and set `APIFY_TOKEN`; this run returns at most 10 messages and 1 channel row, so it costs at most $0.006):
-
-```python
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/telegram-channel-scraper").call(run_input={
-    "channels": ["durov"],
-    "maxMessagesPerChannel": 10,
-})
-if run is None:
-    raise SystemExit("The Actor run did not start.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    if item["type"] == "channel":
-        print("Channel:", item.get("title"), "-", item.get("subscribers"), "subscribers")
-    else:
-        print(item["url"], item.get("date"), item.get("views"), (item.get("text") or "")[:80])
-```
 
 It shares the preview's limits: public channels with the preview on only, no private channels or groups, no member lists, no comments from a linked discussion group, rounded counts, and some documents and large videos come back without a media URL because the preview does not include them. If you are a member of a private channel, use Telegram Desktop or Telethon instead.
 

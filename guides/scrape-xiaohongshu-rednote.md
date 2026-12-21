@@ -106,8 +106,6 @@ Hosted scrapers run on someone else's servers and return JSON, CSV or Excel thro
 
 ### Our Xiaohongshu (RedNote) Scraper
 
-Disclosure: Data Gleaner is us. Our **Xiaohongshu (RedNote) Scraper** (`xiaohongshu-rednote-scraper`) is coming to the Apify Store. Until it is listed, see [apify.com/datagleaner](https://apify.com/datagleaner). <!-- TODO(store-link: xiaohongshu-rednote-scraper) -->
-
 It reads only public pages, with no Xiaohongshu account, login or cookies:
 
 - **Note links** (with `xsec_token`): title, full text, tags, image URLs, video length, like, collect, comment and share counts, and publish time.
@@ -117,33 +115,6 @@ It reads only public pages, with no Xiaohongshu account, login or cookies:
 Counts like "1.7万" come back as numbers. The price is **$0.003 per note**, and each profile record also counts as one note, so 1,000 feed notes cost $3.00. It waits 3 seconds between requests by default, so expanding 100 feed notes into full notes takes about 5 minutes.
 
 What it does not do: keyword search, comments, or expanding a profile's notes into full notes. If Xiaohongshu puts up a login wall during a run, the run stops with a message and keeps what it already saved.
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/xiaohongshu-rednote-scraper").call(
-    run_input={
-        "noteUrls": [],
-        "profileUrls": ["https://www.xiaohongshu.com/user/profile/69129eb000000000370059f0"],
-        "feedChannels": ["food"],
-        "maxItems": 20,
-        "fetchNoteDetails": False,
-    }
-)
-if run is None:
-    raise SystemExit("The run did not start.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    if item.get("recordType") == "profile":
-        print("PROFILE", item.get("nickname"), item.get("followers"), item.get("url"))
-    else:
-        author = (item.get("author") or {}).get("nickname")
-        print(item.get("title"), "|", author, "| likes:", item.get("likes"), "|", item.get("url"))
-```
 
 ## Which route to use
 

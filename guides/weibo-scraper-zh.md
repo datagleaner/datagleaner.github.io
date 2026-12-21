@@ -107,32 +107,7 @@ for page in range(1, 4):
 
 如果你只需要按关键词或用户拿公开帖子，不想维护 Cookie 和代码，可以用托管服务。Apify Store 上有多个微博爬虫，下面介绍我们的这一个。
 
-说明：Data Gleaner 就是我们。[Weibo Scraper](https://apify.com/datagleaner/weibo-scraper) 运行在 Apify 上，用任何首次访问者都会拿到的匿名访客会话请求公开数据，不需要微博账号、Cookie 或浏览器。可以按关键词、用户或单条帖子链接抓取，并可选附带每条帖子的一级评论（按热度排序，含前几条回复）和当前微博热搜榜。每条帖子输出正文（已去 HTML）、ISO 8601 时间（北京时间 +08:00）、转发/评论/点赞数、图片、视频、发布地区、来源客户端、作者信息和被转发的原微博，长微博会自动补全全文。可导出 JSON、CSV 或 Excel。
-
 价格是按条计费：帖子每 1,000 条 3 美元（每条 0.003 美元）；开启评论时，评论每 1,000 条 2 美元；开启热搜时，热搜每 1,000 条 2 美元。只为实际保存的数据付费，达到你设置的最大花费后自动停止。
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/weibo-scraper").call(
-    run_input={
-        "searchQueries": ["瑞幸"],
-        "maxItemsPerQuery": 10,
-        "sinceDate": "2026-10-01",
-    }
-)
-if run is None:
-    raise SystemExit("运行没有返回，请在 Apify Console 查看")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    author = (item.get("author") or {}).get("screenName")
-    text = (item.get("text") or "").replace("\n", " ")[:80]
-    print(item.get("createdAt"), item.get("likesCount"), author, text)
-```
 
 这次运行最多 10 条，约 0.03 美元。主要输入参数：
 

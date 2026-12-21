@@ -93,8 +93,6 @@ Limits of this approach: you write and maintain the parsing, a day with no filin
 
 ## Method 3: an API that returns filtered rows
 
-If you want the filtering done for you, the [Form D Funding Leads](https://apify.com/datagleaner/form-d-funding-leads) Actor on the Apify Store runs EDGAR full-text searches for your keywords, states, industries or company names, reads each filing's XML, and returns one row per filing. It drops funds and amendments by default, matches sector words such as `software` or `fintech` against the Form D industry groups as well as the text, and can keep only raises above an amount. The same engine runs behind the three example tasks below.
-
 Price: US$0.01 per filing that names an executive or director. A filing with no named person or usable phone, and any error row, is free. Ten qualified filings cost US$0.10.
 
 Input for software and fintech companies in Texas and California that sold at least US$1 million in the last 14 days:
@@ -112,10 +110,6 @@ Input for software and fintech companies in Texas and California that sold at le
 Each row has the company, CIK, phone, address, industry group, offering and sold amounts, number of investors, date of first sale, exemptions, the executives (name, relationship, title, city), the signer, and links to the filing and its XML. Fields a filing leaves blank are empty, never invented.
 
 Run one of the public example tasks without writing any input:
-
-- [Software startups that just raised money (SEC Form D)](https://apify.com/datagleaner/form-d-funding-leads/newly-funded-software-startups-this-week)
-- [Biotech companies that just raised capital (Form D leads)](https://apify.com/datagleaner/form-d-funding-leads/biotech-funding-rounds-form-d-leads)
-- [Texas companies that raised over 1 million USD (Form D)](https://apify.com/datagleaner/form-d-funding-leads/texas-companies-raising-over-1m-form-d)
 
 ## Which method to use
 

@@ -8,8 +8,6 @@ lang: zh-CN
 
 B站弹幕爬取最简单的办法是两步：先用视频的 BV 号调用 `api.bilibili.com/x/player/pagelist` 拿到每个分P的 `cid`，再下载 `https://comment.bilibili.com/{cid}.xml`，这个 XML 文件里就是该分P的弹幕，每条带出现时间、颜色、发送时间和发送者哈希。不需要登录，也不需要 API Key，几十行 Python 就能存成 CSV，或用 danmaku2ass 转成 ASS 字幕。要注意的是，这个 XML 只包含最近的一批弹幕（一般几千条），不是热门视频的全部历史弹幕；评论则不同，未登录时 B站只返回约 3 条热门评论。下面逐一说明每种方法、代码和限制。
 
-Disclosure: 文末提到的 Bilibili Scraper 是我们（Data Gleaner）做的。前面的方法全部免费，不依赖我们的产品。
-
 ## 先弄清三个 ID：BV 号、aid 和 cid
 
 - **BV 号**（如 `BV1xx411c7mD`）：视频链接里那一串，对应整个视频。
@@ -145,10 +143,6 @@ asyncio.run(main())
 
 ## 方法四：托管的 Bilibili Scraper（按条付费）
 
-Disclosure: Bilibili Scraper 是我们做的。
-
-如果你需要定期、批量地抓取（比如几百个视频的弹幕加评论），又不想自己维护签名、翻页、重试和分P处理，可以用 Apify Store 上的 [Bilibili Scraper](https://apify.com/datagleaner/bilibili-scraper)。它按关键词搜索视频，或接受视频链接、BV 号、av 号，返回视频数据（播放、点赞、投币、收藏、标签、UP 主），可选抓取评论（含 IP 属地）、楼中楼回复和弹幕。结果可导出 JSON、CSV 或 Excel。
-
 它读取的弹幕来源就是上面的公开 XML，所以同样只有最近的一批弹幕，不含历史弹幕。评论同样受登录限制：不提供 `sessionCookie` 时每个视频约 3 到 4 条；填入你自己账号的 `SESSDATA` 才能拿到完整列表（这一路径我们自己还没有完整验证）。
 
 价格按实际返回的条数计：
@@ -162,24 +156,6 @@ Disclosure: Bilibili Scraper 是我们做的。
 例如 20 个视频、每个最多 1000 条弹幕：20 x $0.008 + 20,000 x $0.0005 = $10.16。
 
 用 Python 调用（抓指定视频的弹幕）：
-
-```python
-# pip install apify-client
-import os
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/bilibili-scraper").call(
-    run_input={
-        "videoUrls": ["BV1xx411c7mD"],
-        "includeDanmaku": True,
-        "maxDanmakuPerVideo": 1000,
-    }
-)
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    if item.get("type") == "danmaku":
-        print(item["timeInVideoSeconds"], item["text"])
-```
 
 结果数据集里视频、评论、弹幕三类记录用 `type` 字段区分。每条弹幕带 `bvid`、`cid`、`part`、`timeInVideoSeconds`、`mode`、`fontSize`、`color`、`sentAt`、`senderHash` 和 `text`。按关键词批量抓时，把 `videoUrls` 换成 `searchKeywords`（如 `["露营装备"]`），用 `searchOrder: "dm"` 可以按弹幕数排序。它不下载视频文件，也不抓 UP 主的视频列表。
 

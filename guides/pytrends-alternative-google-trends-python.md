@@ -108,8 +108,6 @@ If the anchor has zero interest in a group, that group cannot be rescaled. Also 
 
 ## Our option: Google Trends Scraper on Apify
 
-Disclosure: Data Gleaner is us. Our Google Trends Scraper is an Actor on the Apify Store that does the batching, rescaling and 429 handling above for you. It is not public on the Store yet; when it is listed it will be at [apify.com/datagleaner](https://apify.com/datagleaner). <!-- TODO(store-link: google-trends-scraper) -->
-
 What it does, from its README:
 
 - Takes any number of `searchTerms`, splits them into groups of up to 5 that share the first term as anchor, and rescales every group to the first group's scale. The unscaled number is kept in `rawValue`.
@@ -119,27 +117,6 @@ What it does, from its README:
 - Needs no Google account or Google API key, only an Apify account.
 
 Pricing is $1 per 1,000 results, where a result is one dataset item per term, location and output type. For example, 40 terms in 2 countries with interest over time and related queries is 160 results, about $0.16. Speed is still bounded by Google's rate limits: in testing, a 40-term, 2-country, 3-output batch (264 requests) took about 14 minutes.
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/google-trends-scraper").call(run_input={
-    "mode": "search",
-    "searchTerms": ["python", "javascript", "rust", "go", "kotlin"],
-    "geo": ["US"],
-    "timeRange": "today 12-m",
-    "outputs": ["interestOverTime"],
-})
-if run is None:
-    raise SystemExit("[ERROR] The Actor run did not return.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    print(item.get("searchTerm"), item.get("average"), item.get("peakValue"), item.get("peakDate"))
-```
 
 This input returns 5 results (one timeline per term), about $0.005.
 

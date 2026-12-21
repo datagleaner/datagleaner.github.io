@@ -49,77 +49,6 @@ A spreadsheet stops being practical past a few dates. Our guide [How to scrape G
 
 This script takes one hotel, runs the price lookup for each check-in date in a range, finds your direct offer by a piece of text in its provider name, and compares every other provider with it. It takes each provider's lowest price per date, since Google can list one provider twice. It prints a Markdown report grouped by OTA, with the number of dates undercut, the average gap, the worst gap and a table of the dates. It uses the hosted lookup described below, so it needs `pip install apify-client` and an `APIFY_TOKEN`; to use another source, keep the comparison part and replace the lookup.
 
-```python
-# pip install apify-client
-import os
-import sys
-from collections import defaultdict
-from datetime import date, timedelta
-
-from apify_client import ApifyClient
-
-HOTEL = sys.argv[1]                        # entityId or Google Hotels hotel URL
-DIRECT = sys.argv[2].lower()               # text in YOUR provider name, e.g. "tsubahotel"
-START = date.fromisoformat(sys.argv[3])    # first check-in date
-DAYS = int(sys.argv[4])                    # how many check-in dates to test
-NIGHTS = 1
-THRESHOLD = 0.02                           # flag OTAs more than 2% below direct
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-rows, checked = [], 0
-for i in range(DAYS):
-    d_in = START + timedelta(days=i)
-    run = client.actor("datagleaner/google-hotels-scraper").call(run_input={
-        "hotelUrls": [HOTEL],
-        "checkIn": d_in.isoformat(),
-        "checkOut": (d_in + timedelta(days=NIGHTS)).isoformat(),
-        "adults": 2,
-        "currency": "USD",
-        "countryCode": "us",
-        "includeDetails": True,
-    })
-    if run is None:
-        print(f"[WARN] no run for {d_in}", file=sys.stderr)
-        continue
-    for hotel in client.dataset(run.default_dataset_id).iterate_items():
-        # lowest price per provider: Google can list one provider twice (a sponsored and a regular row)
-        best = {}
-        for o in hotel.get("offers") or []:
-            if o.get("pricePerNight"):
-                best[o["provider"]] = min(o["pricePerNight"], best.get(o["provider"], float("inf")))
-        direct = [p for name, p in best.items() if DIRECT in name.lower()]
-        if not direct:
-            print(f"[WARN] {d_in}: no direct offer; providers: {list(best)}", file=sys.stderr)
-            continue
-        checked += 1
-        base = min(direct)
-        for name, p in best.items():
-            if DIRECT in name.lower():
-                continue
-            gap = (base - p) / base
-            if gap > THRESHOLD:
-                rows.append((d_in.isoformat(), name, base, p, gap))
-
-by_ota = defaultdict(list)
-for r in rows:
-    by_ota[r[1]].append(r)
-
-print("# Rate parity report\n")
-print(f"Hotel: {HOTEL} | dates with a direct rate: {checked} of {DAYS} | threshold: {THRESHOLD:.0%}\n")
-if checked == 0:
-    print("Direct rate not found on any date, so parity was not checked.")
-elif not rows:
-    print("No OTA undercut the direct rate by more than the threshold.")
-for ota, rs in sorted(by_ota.items(), key=lambda kv: -len(kv[1])):
-    worst = max(rs, key=lambda r: r[4])
-    avg = sum(r[4] for r in rs) / len(rs)
-    print(f"## {ota}: undercut on {len(rs)} of {checked} dates, average {avg:.1%}, worst {worst[4]:.1%} on {worst[0]}")
-    print("| Check-in | Direct | OTA | Gap |\n|---|---|---|---|")
-    for r in sorted(rs):
-        print(f"| {r[0]} | {r[2]:.2f} | {r[3]:.2f} | {r[4]:.1%} |")
-    print()
-```
-
 Run it as `python parity.py <entityId> <text-in-your-provider-name> 2026-11-10 30 > report.md`. The first run is the one to read closely. If it warns "no direct offer" (on the terminal, not in the report file) for every date and the report says the direct rate was not found, your official site is not in the provider list for that market, or its name does not contain the text you gave, and the printed provider names tell you which. Fix that before you trust a clean report, because a report that cannot see your direct rate says nothing about parity.
 
 To get a weekly report, run the same command on a schedule, for example with cron or a scheduled workflow, over the next 30 to 60 check-in dates, and save each output with the run date. Comparing two weeks shows whether a gap is new, repeated or fixed.
@@ -138,37 +67,9 @@ The OTA may have a reason for a lower price, such as a package or a different ca
 
 ## Option 4: Data Gleaner Google Hotels Scraper
 
-Disclosure: Google Hotels Scraper is ours (Data Gleaner).
-
-[Google Hotels Scraper](https://apify.com/datagleaner/google-hotels-scraper) is an Apify Actor that returns one flat JSON record per hotel from Google Hotels, with the lowest price for your dates and each booking site's per-night and total price with its link. For parity work, the useful fields are `offers` (a list with `provider`, `pricePerNight`, `totalPrice` and `link`), `website`, `lowestPrice`, `currency` and `pricesForDates`, which confirms Google priced the exact dates you asked for. It calls Google Travel over plain HTTP with no browser, no login and no Google account.
-
 It costs **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels pushed to the dataset, with no monthly plan. A parity check is one hotel per date, so checking one hotel for 30 check-in dates is 30 records, or $0.09. You need a free Apify account and its API token.
 
 The input fields you need are `hotelUrls` (Google Hotels hotel page URLs or the bare `entityId` from an earlier result), `checkIn` and `checkOut` (`YYYY-MM-DD`), `adults` (1 to 8), `currency`, `countryCode` (the Google market, default `us`), `language` and `includeDetails` (default on, and required here: it adds the per-provider offers). To find your hotel's `entityId` the first time, search with `locations` set to your hotel's name or city, take the matching record's `entityId`, and use it in `hotelUrls` afterwards. This is the short version of the call used in the script above:
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/google-hotels-scraper").call(run_input={
-    "hotelUrls": ["ChkI8bPIkrOozLonGg0vZy8xMWNseWdzeDVmEAE"],
-    "checkIn": "2026-11-10",
-    "checkOut": "2026-11-11",
-    "adults": 2,
-    "currency": "USD",
-    "countryCode": "us",
-    "includeDetails": True,
-})
-if run is None:
-    raise SystemExit("[ERROR] The Actor run did not return.")
-
-for hotel in client.dataset(run.default_dataset_id).iterate_items():
-    for offer in hotel.get("offers", []):
-        print(offer["provider"], offer["pricePerNight"], offer["totalPrice"])
-```
 
 Its limits are the limits of the source. It sees what Google lists for that hotel in that market on that day, so your official site shows up only if Google lists it; the Actor does not know which provider is "you", which is why the script matches on the provider name. A hotel with no availability on the dates still comes back, with `lowestPrice: null` and empty `offers`. Prices are for the dates, guests, currency and market you set. The Actor's proxy setting is off by default because Google answered datacenter IPs in our testing, and you can turn it on if blocks start at high volume. It reads Google's price list only: it does not see your channel manager, the rate plans behind each price, taxes shown after a click-through or member-only rates.
 

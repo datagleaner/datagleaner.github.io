@@ -63,8 +63,6 @@ Whatever tool you use, the method is the same:
 
 ### Using Data Gleaner's Google Hotels Scraper
 
-Disclosure: Data Gleaner is us. [Google Hotels Scraper](https://apify.com/datagleaner/google-hotels-scraper) is an Actor on the Apify Store that does the collection step. You give it places (`Tokyo`, `Paris 8e`) or Google Hotels hotel URLs, plus your dates, guests, currency and market, and it returns one JSON record per hotel with:
-
 - `lowestPrice` (per night) and `totalPriceDisplay` (whole stay), in your currency
 - `offers`: each booking site Google lists, with `provider`, `pricePerNight`, `totalPrice` and a link
 - `entityId`, a stable Google Hotels ID to join runs on
@@ -78,32 +76,6 @@ It costs **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels w
 ### Python: one tracking run
 
 `pip install apify-client`, set the `APIFY_TOKEN` environment variable, and run. This tracks 20 hotels in Lisbon for a fixed weekend and prints each hotel's cheapest rate. Change the dates to your own; they must be in the future.
-
-```python
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/google-hotels-scraper").call(run_input={
-    "locations": ["Lisbon"],
-    "checkIn": "2026-12-18",
-    "checkOut": "2026-12-20",
-    "adults": 2,
-    "currency": "EUR",
-    "countryCode": "pt",
-    "maxHotelsPerLocation": 20,
-    "includeDetails": True,
-})
-if run is None:
-    raise SystemExit("[ERROR] The Actor run did not return.")
-
-for hotel in client.dataset(run.default_dataset_id).iterate_items():
-    offers = hotel.get("offers") or []
-    providers = ", ".join(f'{o.get("provider")} {o.get("pricePerNight")}' for o in offers[:3])
-    print(f'{hotel.get("entityId")} | {hotel.get("name")} | '
-          f'{hotel.get("lowestPrice")} {hotel.get("currency")}/night | {providers}')
-```
 
 That run returns at most 20 hotels, about $0.06. To watch specific hotels instead of a whole city, put their Google Hotels URLs or the `entityId` values from a previous run in `hotelUrls` and drop `locations`.
 

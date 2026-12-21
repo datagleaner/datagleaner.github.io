@@ -8,8 +8,6 @@ lang: zh-CN
 
 B站视频数据爬取的做法是：先请求 `api.bilibili.com/x/web-interface/wbi/search/type` 这个带 wbi 签名的搜索接口，用 `keyword` 传关键词，用 `order=click` 按播放量排序（`order=pubdate` 是按最新发布），每页返回 20 条视频；搜索结果里有播放量、点赞、收藏和弹幕数，但没有投币数，所以要对每个 BV 号再请求一次同样带签名的 `x/web-interface/wbi/view` 接口，从 `data.stat` 里读到 `coin`。不需要登录，不需要 Cookie，用 `requests` 写七十来行 Python 就能把结果存成 CSV。下面是可以直接运行的完整代码、字段含义和这条路线的限制。
 
-Disclosure: 文末提到的 Bilibili Scraper 是我们（Data Gleaner）做的托管方案。前面的方法全部免费，不依赖我们的产品。
-
 网上搜得到的 B站爬虫教程大多是几年前的 CSDN、博客园文章，代码里的接口已经失效，有的作者自己也在文中注明内容已不再有效，并提醒 B站会封 IP。原因主要有两个：搜索接口在 2023 年之后要求 wbi 签名，没有签名的老写法现在拿不到数据；而且搜索结果不含投币数，老教程也没讲怎么补。如果你要抓的是弹幕，请看[弹幕爬取教程](bilibili-danmaku-scraper-zh)，本文只讲视频搜索和视频数据。
 
 ## 先弄清三件事
@@ -47,7 +45,6 @@ MIXIN = [46, 47, 18, 2, 53, 8, 23, 32, 15, 50, 10, 31, 58, 3, 45, 35, 27, 43, 5,
 s = requests.Session()
 s.headers.update({"User-Agent": "Mozilla/5.0", "Referer": "https://www.bilibili.com/"})
 
-
 def wbi_key():
     # nav 未登录时 code 是 -101，但 wbi_img 仍然存在
     img = s.get(f"{API}/x/web-interface/nav", timeout=15).json()["data"]["wbi_img"]
@@ -55,13 +52,11 @@ def wbi_key():
     raw = stem(img["img_url"]) + stem(img["sub_url"])
     return "".join(raw[i] for i in MIXIN)[:32]
 
-
 def sign(params, key):
     p = dict(params, wts=int(time.time()))
     p = {k: re.sub(r"[!'()*]", "", str(v)) for k, v in sorted(p.items())}
     p["w_rid"] = hashlib.md5((urllib.parse.urlencode(p) + key).encode()).hexdigest()
     return p
-
 
 def search(keyword, key, order="click", pages=1):
     out = []
@@ -78,11 +73,9 @@ def search(keyword, key, order="click", pages=1):
         time.sleep(2)
     return out
 
-
 def view_stat(bvid, key):
     r = s.get(f"{API}/x/web-interface/wbi/view", timeout=15, params=sign({"bvid": bvid}, key)).json()
     return r["data"]["stat"] if r.get("code") == 0 else None
-
 
 key = wbi_key()
 hits = search(KEYWORD, key, ORDER, PAGES)
@@ -136,8 +129,6 @@ if rows:
 
 ## 方法三：托管的 Bilibili Scraper（无需 Cookie）
 
-如果不想自己维护签名、重试和限流处理，或者要一次抓很多关键词，可以用 Apify Store 上的 [Bilibili Scraper](https://apify.com/datagleaner/bilibili-scraper) 跑成托管任务。Disclosure: Data Gleaner 是我们。
-
 根据它的文档：
 
 - 按关键词搜索视频，`searchOrder` 可选 `totalrank`（综合）、`click`（最多播放）、`pubdate`（最新）、`dm`（最多弹幕）、`stow`（最多收藏）和 `scores`（最多评论）；`maxItems` 设置每个关键词抓多少条，上限 1,000，默认 30。
@@ -147,27 +138,6 @@ if rows:
 - 计费按事件：视频每 1,000 条 8 美元（每条 0.008 美元），评论每 1,000 条 2 美元，弹幕每 1,000 条 0.50 美元。只为实际交付的数据付费，达到你设的最高费用时会正常停止。文档里的例子：5 个视频的搜索花费 0.04 美元。
 
 下面的例子按播放量排序抓 50 个视频，并补全投币数：
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/bilibili-scraper").call(run_input={
-    "searchKeywords": ["露营装备"],
-    "searchOrder": "click",
-    "maxItems": 50,
-    "enrichSearchResults": True,
-})
-if run is None:
-    raise SystemExit("The Actor run did not start.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    s = item["stats"]
-    print(s["views"], s["likes"], s["coins"], item["title"], item["url"])
-```
 
 每个视频记录里 `stats` 包含 `views`、`danmaku`、`comments`、`likes`、`coins`、`favorites` 和 `shares`，另有 `bvid`、`title`、`tags`、`category`、`durationSec`、`publishedAt` 和 `owner`。不开 `enrichSearchResults` 时，`coins` 和 `shares` 是 `null`。
 

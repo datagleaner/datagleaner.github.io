@@ -59,27 +59,9 @@ It is fine for looking at a few competitors. It does not scale: there is no expo
 
 Several services read the public website and return the results as JSON, which is what most people searching for an "API" end up using. SerpApi and SearchApi both offer a Google Ads Transparency Center engine billed per search on their own plans. On the Apify Store, Actors do the same and bill per result.
 
-Disclosure: Data Gleaner is us. Our **Google Ads Transparency Scraper** takes advertiser IDs, domains or company names and returns one row per ad: advertiser ID and name, creative ID, format (text, image or video), first and last shown dates, creative image URLs or a preview URL, the landing domain for domain searches, and the ad's Transparency Center link. With `includeDetails` on, it also fetches every creative variant and the regions where each ad ran, at one extra request per ad and no extra charge. Filters cover region (two-letter country code or `anywhere`), start and end date, and format. It needs no Google account. It costs $1.50 per 1,000 ads, so a test run capped at 10 ads is about $0.015, and you can set a maximum charge on any run.
-
 It is not on the Apify Store yet. Until it is, see [apify.com/datagleaner](https://apify.com/datagleaner) for our listed Actors. <!-- TODO(store-link: google-ads-transparency-scraper) -->
 
 Once it is listed, a run from Python looks like this:
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/google-ads-transparency-scraper").call(
-    run_input={"domains": ["nike.com"], "region": "US", "maxAdsPerAdvertiser": 10}
-)
-if run is None:
-    raise SystemExit("The run did not start.")
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    print(item.get("advertiserName"), "|", item.get("format"), "|", item.get("lastShown"), "|", item.get("adUrl"))
-```
 
 Other input fields: `advertiserIds` (the `AR...` IDs), `searchTerms` (company names, resolved to the best-matching advertisers, `maxAdvertisersPerTerm` up to 10), `startDate` and `endDate` (YYYY-MM-DD), `format` (`any`, `text`, `image`, `video`) and `includeDetails`. It can also run from an AI agent through Apify's MCP server; see [web scraping for AI agents over MCP](web-scraping-for-ai-agents-mcp).
 

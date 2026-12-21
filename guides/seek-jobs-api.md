@@ -46,8 +46,6 @@ SEEK's search pages are public, so you can write a script that runs a search and
 
 Several SEEK scrapers are listed on the Apify Store, each billed per result through your Apify account. You send a search and get back JSON or CSV, without writing or maintaining the scraper. Compare them on price per job, whether the full description is included at that price, and which filters they accept.
 
-Disclosure: SEEK Jobs Scraper is ours (Data Gleaner).
-
 **SEEK Jobs Scraper** (`seek-jobs-scraper`) searches seek.com.au or seek.co.nz by keyword and location, or takes SEEK search URLs you paste in. It can filter by category, work type, on-site/hybrid/remote, salary range and date listed, and returns one record per job with the full description, plus the applicant count and any emails or phone numbers written into the ad when SEEK shows them. It runs over plain HTTP, with no browser and no SEEK account. It costs **$0.80 per 1,000 jobs** ($0.0008 per job), full descriptions included, billed only for jobs returned. It is not listed on the Apify Store yet; it will appear on the [Data Gleaner Apify page](https://apify.com/datagleaner).
 <!-- TODO(store-link: seek-jobs-scraper) -->
 
@@ -56,27 +54,6 @@ Once it is listed, this is how you would call it from Python:
 ```bash
 pip install apify-client
 export APIFY_TOKEN=your_apify_token
-```
-
-```python
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/seek-jobs-scraper").call(run_input={
-    "keywords": ["data analyst"],
-    "country": "AU",
-    "location": "All Sydney NSW",
-    "dateRange": "7",
-    "maxJobsPerSearch": 10,
-})
-if run is None:
-    raise SystemExit("The Actor run did not return.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    print(f'{item.get("title")} | {item.get("companyName")} | '
-          f'{item.get("salaryLabel")} | {item.get("location")} | {item.get("url")}')
 ```
 
 Ten jobs cost under one cent. The main input fields are:

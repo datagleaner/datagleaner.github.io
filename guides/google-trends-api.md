@@ -76,8 +76,6 @@ It is billed per search from a monthly plan: a free tier of 250 searches a month
 
 ### Google Trends Scraper on Apify (ours)
 
-Disclosure: Data Gleaner is us. Our Google Trends Scraper is an Actor on the Apify Store that you call over the Apify API, from Python or Node.js, or from an AI agent. It needs an Apify account and token, not a Google account or Google API key. It is not public on the Store yet; when it is, it will be listed at [apify.com/datagleaner](https://apify.com/datagleaner). <!-- TODO(store-link: google-trends-scraper) -->
-
 What it returns, one dataset item per term, location and output:
 
 - Interest over time, interest by region (country, region, city or DMA), related queries (top and rising), and Trending Now for a country (4, 24, 48 or 168-hour window). Related topics are in beta and often come back empty, because Google withholds them from automated requests; empty results are not charged.
@@ -88,27 +86,6 @@ What it returns, one dataset item per term, location and output:
 It reads the same public Trends data as the website, so the numbers are the website's relative index, not the official API's consistently scaled values. It paces requests and backs off on HTTP 429; in our test a 40-term, 2-country batch with three outputs took about 14 minutes.
 
 Pricing is $1 per 1,000 results, charged per dataset item. For example, 40 terms in 2 countries with interest over time and related queries is 160 results, about $0.16. You can cap the charge for any run.
-
-```python
-# pip install apify-client
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/google-trends-scraper").call(run_input={
-    "mode": "search",
-    "searchTerms": ["python", "javascript", "rust", "go", "kotlin"],
-    "geo": ["US"],
-    "timeRange": "today 12-m",
-    "outputs": ["interestOverTime"],
-})
-if run is None:
-    raise SystemExit("[ERROR] The Actor run did not return.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    print(item.get("searchTerm"), item.get("average"), item.get("peakValue"), item.get("peakDate"))
-```
 
 This returns 5 results, under $0.01. Add `"interestByRegion"`, `"relatedQueries"` or `"relatedTopics"` to `outputs` for the other data, or set `"mode": "trendingNow"` for the trending list.
 

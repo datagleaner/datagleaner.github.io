@@ -46,8 +46,6 @@ Disclosure: Data Gleaner is us. We publish these Actors on the Apify Store, pric
 
 | Actor | What it returns | Price | Store page |
 |---|---|---|---|
-| Weibo Scraper (`weibo-scraper`) | Public posts by keyword or user: full text, timestamp, like / repost / comment counts, images, video, poster's region, author. Optional author profiles (followers, bio, verification). | $0.003 per post ($3 per 1,000) | [apify.com/datagleaner/weibo-scraper](https://apify.com/datagleaner/weibo-scraper) |
-| Bilibili Scraper (`bilibili-scraper`) | Videos by keyword or link with views, likes, coins, favorites, tags and uploader; comments and replies with IP location; danmaku with time in video. | $0.008 per video, $0.002 per comment, $0.0005 per danmaku | [apify.com/datagleaner/bilibili-scraper](https://apify.com/datagleaner/bilibili-scraper) |
 | Xiaohongshu (RedNote) Scraper (`xiaohongshu-rednote-scraper`) | Full notes from note links, the recommended feed and ten trending category feeds (such as food, fashion and beauty), and profiles with followers, likes and up to about 30 newest notes. | $0.003 per note or profile | Coming soon: [apify.com/datagleaner](https://apify.com/datagleaner) <!-- TODO(store-link: xiaohongshu-rednote-scraper) --> |
 | WeChat Articles Scraper (`wechat-articles`) | Public Official Account articles from links or keyword search: title, account, publish time, full text, Markdown, images. | $0.005 per article ($5 per 1,000) | Coming soon: [apify.com/datagleaner](https://apify.com/datagleaner) <!-- TODO(store-link: wechat-articles) --> |
 | China Brand Report (`china-brand-report`) | One English social-listening report on a brand from Weibo and Bilibili: volume over time, sentiment, translated top posts and videos, hashtags, top accounts, plus a CSV of every post. | $4.99 per report | Coming soon: [apify.com/datagleaner](https://apify.com/datagleaner) <!-- TODO(store-link: china-brand-report) --> |
@@ -77,48 +75,13 @@ pip install apify-client
 export APIFY_TOKEN=your_token_here
 ```
 
-```python
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/weibo-scraper").call(
-    run_input={"searchQueries": ["瑞幸"], "maxItemsPerQuery": 10}
-)
-if run is None:
-    raise SystemExit("The run did not return; check it in the Apify Console.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    author = (item.get("author") or {}).get("screenName")
-    text = (item.get("text") or "").replace("\n", " ")[:80]
-    print(f'{item.get("createdAt")}  likes={item.get("likesCount")}  @{author}  {text}')
-    print(f'    {item.get("url")}')
-```
-
 This fetches at most 10 posts, about $0.03. Chinese keywords return far more posts than English ones. To keep a daily feed, add `"sinceDate": "2026-10-01"` and run it on a schedule, deduplicating on `id`.
 
 The same pattern works for Bilibili; only the input changes:
 
-```python
-run = client.actor("datagleaner/bilibili-scraper").call(
-    run_input={"searchKeywords": ["露营装备"], "searchOrder": "click", "maxItems": 5,
-               "includeComments": True, "maxCommentsPerVideo": 10}
-)
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    if item["type"] == "video":
-        print(item["title"], item["stats"]["views"], item["url"])
-    elif item["type"] == "comment":
-        print("  ", item.get("ipLocation"), (item.get("text") or "")[:60])
-```
-
 ## Calling them from an AI agent (Apify MCP)
 
 Claude, Cursor and other MCP clients can run these Actors through Apify's hosted MCP server at `https://mcp.apify.com`. Add an Actor to the URL to preload it as a tool, for example in Claude Code:
-
-```bash
-claude mcp add --transport http apify "https://mcp.apify.com?tools=datagleaner/weibo-scraper,datagleaner/bilibili-scraper"
-```
 
 Run `/mcp` to sign in to Apify in the browser, or pass `--header "Authorization: Bearer YOUR_APIFY_TOKEN"`. Then ask in plain language:
 
@@ -147,160 +110,3 @@ Without preloading, the agent can find any of these Actors with Apify's `search-
 - [WeChat Official Account articles scraper](guides/wechat-official-account-articles-scraper)
 - [Web scraping MCP server for AI agents](guides/web-scraping-for-ai-agents-mcp)
 
-<!-- jsonld:auto -->
-<script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is there a Weibo API for scraping posts?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Weibo's open platform requires a registered developer app and does not give ordinary apps keyword search over all public posts. Most people use the mobile site's JSON endpoints or a hosted scraper instead. Either way, Weibo caps keyword search at about 1,000 posts per keyword."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is there a Xiaohongshu (RedNote) API?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Not for reading public notes. Scrapers read the public note pages (which need the xsec_token from a shared link) or use a logged-in session for search and comments."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I scrape Bilibili comments without logging in?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, but Bilibili shows anonymous visitors only about 3 to 4 top comments per video. Full comment lists need a logged-in session cookie from an account you own."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is there a Weibo scraper on GitHub?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, several, plus MediaCrawler for multiple platforms at once. Check the last commit date and the license, since Weibo changes its endpoints and some projects, MediaCrawler among them, forbid commercial use."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is it legal to scrape Chinese social media?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It depends on what you collect, where you are and how you use it. Stick to public data, keep the request rate low, respect each platform's terms, and treat posts and profiles as personal data under China's PIPL, the GDPR and any other law that applies. This is not legal advice."
-        }
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "item": {
-          "@type": "SoftwareApplication",
-          "name": "Weibo Scraper",
-          "url": "https://apify.com/datagleaner/weibo-scraper",
-          "applicationCategory": "DeveloperApplication",
-          "operatingSystem": "Web",
-          "description": "Public posts by keyword or user: full text, timestamp, like / repost / comment counts, images, video, poster's region, author.",
-          "publisher": {
-            "@type": "Organization",
-            "name": "Data Gleaner"
-          },
-          "offers": [
-            {
-              "@type": "Offer",
-              "price": "0.003",
-              "priceCurrency": "USD",
-              "description": "US$0.003 per post",
-              "priceSpecification": {
-                "@type": "UnitPriceSpecification",
-                "price": "0.003",
-                "priceCurrency": "USD",
-                "referenceQuantity": {
-                  "@type": "QuantitativeValue",
-                  "value": 1,
-                  "unitText": "post"
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "item": {
-          "@type": "SoftwareApplication",
-          "name": "Bilibili Scraper",
-          "url": "https://apify.com/datagleaner/bilibili-scraper",
-          "applicationCategory": "DeveloperApplication",
-          "operatingSystem": "Web",
-          "description": "Videos by keyword or link with views, likes, coins, favorites, tags and uploader; comments and replies with IP location; danmaku with time in video.",
-          "publisher": {
-            "@type": "Organization",
-            "name": "Data Gleaner"
-          },
-          "offers": [
-            {
-              "@type": "Offer",
-              "price": "0.008",
-              "priceCurrency": "USD",
-              "description": "US$0.008 per video",
-              "priceSpecification": {
-                "@type": "UnitPriceSpecification",
-                "price": "0.008",
-                "priceCurrency": "USD",
-                "referenceQuantity": {
-                  "@type": "QuantitativeValue",
-                  "value": 1,
-                  "unitText": "video"
-                }
-              }
-            },
-            {
-              "@type": "Offer",
-              "price": "0.002",
-              "priceCurrency": "USD",
-              "description": "US$0.002 per comment",
-              "priceSpecification": {
-                "@type": "UnitPriceSpecification",
-                "price": "0.002",
-                "priceCurrency": "USD",
-                "referenceQuantity": {
-                  "@type": "QuantitativeValue",
-                  "value": 1,
-                  "unitText": "comment"
-                }
-              }
-            },
-            {
-              "@type": "Offer",
-              "price": "0.0005",
-              "priceCurrency": "USD",
-              "description": "US$0.0005 per danmaku",
-              "priceSpecification": {
-                "@type": "UnitPriceSpecification",
-                "price": "0.0005",
-                "priceCurrency": "USD",
-                "referenceQuantity": {
-                  "@type": "QuantitativeValue",
-                  "value": 1,
-                  "unitText": "danmaku"
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
-  }
-]
-</script>

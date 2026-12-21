@@ -29,12 +29,10 @@ import zlib
 
 HEADERS = {"User-Agent": "Mozilla/5.0", "Referer": "https://www.bilibili.com/"}
 
-
 def get(url):
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=20) as r:
         return r.read()
-
 
 bvid = "BV1xx411c7mD"
 pages = json.loads(get(f"https://api.bilibili.com/x/player/pagelist?bvid={bvid}"))["data"]
@@ -93,7 +91,6 @@ from bilibili_api import Credential, comment, video
 # Optional, but anonymous calls are limited: copy SESSDATA from your own logged-in browser.
 cred = Credential(sessdata="YOUR_SESSDATA")
 
-
 async def main():
     v = video.Video(bvid="BV1xx411c7mD", credential=cred)
     info = await v.get_info()
@@ -108,7 +105,6 @@ async def main():
     for c in page.get("replies") or []:
         print(c["content"]["message"])
 
-
 asyncio.run(main())
 ```
 
@@ -120,8 +116,6 @@ If you only need one video, browser add-ons (for example "ASS Danmaku" on Firefo
 
 ## Option 4: a hosted scraper (comments and danmaku as one dataset)
 
-Disclosure: Data Gleaner is us. Our [Bilibili Scraper](https://apify.com/datagleaner/bilibili-scraper) on the Apify Store takes keywords or video links and returns videos, comments (with replies and IP location) and danmaku as one dataset, told apart by a `type` field. It handles the request signing and pacing, needs no browser, and exports JSON, CSV or Excel.
-
 | | DIY XML | bilibili-api-python | Bilibili Scraper (ours) |
 |---|---|---|---|
 | Cost | Free | Free | $8 per 1,000 videos, $2 per 1,000 comments, $0.50 per 1,000 danmaku |
@@ -132,64 +126,6 @@ Disclosure: Data Gleaner is us. Our [Bilibili Scraper](https://apify.com/datagle
 | You maintain the code | Yes | Partly | No |
 
 This script downloads the comments and danmaku of two videos, writes the comments to CSV, and rebuilds each video part's danmaku as Bilibili-style XML so `biliass` can turn it into ASS:
-
-```python
-# pip install apify-client
-import csv
-import os
-import sys
-from collections import defaultdict
-from datetime import datetime
-from xml.sax.saxutils import escape
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/bilibili-scraper").call(
-    run_input={
-        "videoUrls": ["https://www.bilibili.com/video/BV1xx411c7mD", "BV1rpWjevEip"],
-        "includeComments": True,
-        "maxCommentsPerVideo": 20,
-        "commentSort": "hot",
-        "includeReplies": True,
-        "maxRepliesPerComment": 10,
-        "includeDanmaku": True,
-        "maxDanmakuPerVideo": 1000,
-    }
-)
-if run is None:
-    sys.exit("Run did not return.")
-
-comments = []
-danmaku = defaultdict(list)  # (bvid, part) -> items
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    if item.get("type") == "comment":
-        comments.append(item)
-    elif item.get("type") == "danmaku":
-        danmaku[(item["bvid"], item["part"])].append(item)
-
-with open("comments.csv", "w", newline="", encoding="utf-8-sig") as f:
-    w = csv.writer(f)
-    w.writerow(["videoBvid", "rpid", "parentRpid", "createdAt", "likes", "ipLocation", "author", "text"])
-    for c in comments:
-        w.writerow([c["videoBvid"], c["rpid"], c.get("parentRpid"), c["createdAt"], c["likes"],
-                    c.get("ipLocation"), (c.get("author") or {}).get("name"), c["text"]])
-
-for (bvid, part), items in danmaku.items():
-    rows = []
-    for d in items:
-        if d.get("timeInVideoSeconds") is None or d.get("mode") is None:
-            continue
-        color = int((d.get("color") or "#ffffff").lstrip("#"), 16)
-        sent = d.get("sentAt")
-        sent_ts = int(datetime.fromisoformat(sent.replace("Z", "+00:00")).timestamp()) if sent else 0
-        p = f'{d["timeInVideoSeconds"]},{d["mode"]},{d.get("fontSize") or 25},{color},{sent_ts},0,{d.get("senderHash") or ""},{d.get("danmakuId") or ""}'
-        rows.append(f'<d p="{p}">{escape(d["text"])}</d>')
-    with open(f"{bvid}_p{part}.xml", "w", encoding="utf-8") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?><i>' + "".join(rows) + "</i>")
-
-print(len(comments), "comments;", sum(map(len, danmaku.values())), "danmaku")
-```
 
 Then `biliass BV1xx411c7mD_p1.xml -s 1920x1080 -o BV1xx411c7mD_p1.ass` as above. At the default 1,000 danmaku per video, two videos cost about 2 x $0.008 + 2,000 x $0.0005 = $1.02, plus $0.002 per comment. You pay only for items delivered, and a run stops at the maximum cost you set.
 

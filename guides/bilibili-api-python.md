@@ -153,35 +153,7 @@ Search results lack coins and shares; call the video details endpoint for each h
 
 ## Option 3: a hosted Bilibili scraper (no code to maintain)
 
-Disclosure: Data Gleaner is us. Our [Bilibili Scraper](https://apify.com/datagleaner/bilibili-scraper) on the Apify Store wraps the endpoints above, with the wbi signing, session cookies, pacing and retries handled, and returns video stats, comments (with the commenter's IP location) and danmaku as JSON, CSV or Excel. It needs no login. It costs $8 per 1,000 videos, $2 per 1,000 comments and $0.50 per 1,000 danmaku, charged only for items delivered. It does not return an uploader's video list or download video files.
-
 Run it from Python with the `apify-client` package (you need an Apify account and API token):
-
-```python
-# pip install apify-client
-import os
-import sys
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/bilibili-scraper").call(
-    run_input={
-        "searchKeywords": ["python 教程"],
-        "searchOrder": "click",
-        "maxItems": 5,
-    }
-)
-if run is None:
-    sys.exit("Run did not return.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    if item.get("type") != "video":
-        continue
-    stats = item.get("stats") or {}
-    owner = item.get("owner") or {}
-    print(f'{item["title"]} | {stats.get("views")} views | {owner.get("name")} | {item["url"]}')
-```
 
 That run returns five videos and costs about $0.04. To fetch specific videos instead, pass `"videoUrls": ["BV1xx411c7mD"]`. To add comments or danmaku, set `"includeComments": true` or `"includeDanmaku": true`. The same limits apply as for your own code: anonymous comment depth is about 3 to 4 per video unless you supply your own `sessionCookie`, and search stops near 1,000 results per keyword.
 

@@ -25,7 +25,6 @@ import requests
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; news-reader/1.0)"}
 
-
 def google_news_search(query, hl="en-US", gl="US", ceid="US:en"):
     """Yield one dict per article in a Google News RSS search feed."""
     url = "https://news.google.com/rss/search?" + urlencode(
@@ -41,7 +40,6 @@ def google_news_search(query, hl="en-US", gl="US", ceid="US:en"):
             "published": entry.get("published"),
             "google_news_url": entry.link,
         }
-
 
 for article in google_news_search('"electric vehicles" when:1d'):
     print(article["published"], "|", article["source"], "|", article["title"])
@@ -63,7 +61,6 @@ The same two requests the browser makes can be made from Python. The article pag
 ```python
 import json
 import re
-
 
 def decode_google_news_url(google_news_url):
     """Return the publisher's URL for a news.google.com/rss/articles/... link, or None."""
@@ -134,8 +131,6 @@ In GNews, `item["publisher"]` is a dict with `href` and `title`, not a string.
 
 ## A hosted option: Google News Scraper on Apify
 
-Disclosure: Google News Scraper is ours (Data Gleaner).
-
 **Google News Scraper is coming to the Apify Store.** Until it is listed, see [Data Gleaner on Apify](https://apify.com/datagleaner).
 <!-- TODO(store-link: google-news-scraper) -->
 
@@ -146,23 +141,6 @@ It costs **$1.50 per 1,000 articles** ($0.0015 per article), billed per article 
 ```bash
 pip install apify-client
 export APIFY_TOKEN=your_apify_token
-```
-
-```python
-import os
-
-from apify_client import ApifyClient
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/google-news-scraper").call(
-    run_input={"queries": ["openai"], "timeframe": "1d", "maxArticlesPerQuery": 10}
-)
-if run is None:
-    raise SystemExit("The run did not return; check it in the Apify Console.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    print(f'{item.get("publishedAt")}  {item.get("source")}  {item.get("title")}')
-    print(f'    {item.get("articleUrl") or item.get("googleNewsUrl")}')
 ```
 
 The other inputs are `topics`, `feedUrls`, `language` (default `en-US`), `country` (default `US`), `decodeUrls` (default on), `fetchArticleMeta` (default on), `splitByTime`, `splitMaxArticles`, `requestDelaySeconds`, `maxConcurrency` and `proxyConfiguration`. Each feed stops at about 100 articles, as on the free route. For a search query, `splitByTime` re-asks Google over day windows and merges the results, up to `splitMaxArticles` (default 500, at most 5,000) per query; it covers the last 90 days or your `timeframe`, not a full archive, and every extra article is billed.

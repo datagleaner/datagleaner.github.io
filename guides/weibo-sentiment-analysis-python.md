@@ -60,14 +60,12 @@ URL = re.compile(r"https?://\S+")
 MENTION = re.compile(r"@[^\s@:：,，。!！?？]+[:：]?")
 EMOJI_CODE = re.compile(r"\[[^\[\]\s]{1,8}\]")  # Weibo writes emoji as [name]
 
-
 def clean(text):
     text = URL.sub(" ", text)
     text = MENTION.sub(" ", text)
     text = EMOJI_CODE.sub(" ", text)
     text = text.replace("#", " ")
     return re.sub(r"\s+", " ", text).strip()
-
 
 with open("posts.json", encoding="utf-8") as f:
     df = pd.DataFrame(json.load(f))
@@ -96,10 +94,8 @@ for word in ["瑞幸", "生椰拿铁", "酱香拿铁"]:
 
 STOP = set("的 了 是 我 你 他 也 都 就 在 和 有 不 很 这 那 吗 啊 吧 呢 还 要 去 说 看 一个 什么 可以 真的 觉得".split())
 
-
 def words(text):
     return [w for w in jieba.lcut(text) if len(w) > 1 and w not in STOP]
-
 
 df["words"] = df["clean"].map(words)
 print(Counter(w for ws in df["words"] for w in ws).most_common(20))
@@ -131,14 +127,12 @@ from transformers import pipeline
 MODEL = "uer/roberta-base-finetuned-jd-binary-chinese"
 clf = pipeline("text-classification", model=MODEL, top_k=None, truncation=True, max_length=256)
 
-
 def p_positive(batch):
     out = []
     for scores in clf(batch):
         pos = [s["score"] for s in scores if "pos" in s["label"].lower()]
         out.append(pos[0] if pos else None)
     return out
-
 
 texts = df["clean"].tolist()
 scores = []
@@ -198,37 +192,9 @@ The minimum of 20 posts per province is a judgment call: with five posts, one an
 
 ## Option: collect the posts with the Data Gleaner Weibo scraper
 
-The Data Gleaner Weibo Scraper (`datagleaner/weibo-scraper` on Apify) returns public posts found by keyword with no Weibo login, cookie or API key. It costs $3 per 1,000 posts, charged only for posts saved to the dataset, so a 1,000-post sample for one keyword is $3. Each item has `text` as plain text (HTML removed, emoji as `[name]`), `createdAt` as ISO 8601 with timezone, `likesCount`, `repostsCount`, `commentsCount`, `region` (the province Weibo shows) and `author`.
-
 Its main limit is your sample size: Weibo serves about 1,000 posts per keyword search, however large the topic. For more, split the topic into narrower keywords, or collect one date range at a time with `sinceDate` and `untilDate`. Only public posts are returned. Weibo can also throttle its guest access, so a run can return fewer posts than requested. To score the replies under posts as well, set `includeComments` (and `maxCommentsPerPost`): each post then carries a `comments` list with `text`, `likesCount` and `region`, billed at $2 per 1,000 comments.
 
 The input fields used here are `searchQueries`, `maxItemsPerQuery`, `sinceDate` and `untilDate`. This script saves the dataset in the `posts.json` format the analysis reads:
-
-```python
-# pip install apify-client   (version 3.x)
-import json
-from decimal import Decimal
-
-from apify_client import ApifyClient
-
-client = ApifyClient("YOUR_APIFY_TOKEN")
-run = client.actor("datagleaner/weibo-scraper").call(
-    run_input={
-        "searchQueries": ["瑞幸"],
-        "maxItemsPerQuery": 1000,
-        "sinceDate": "2026-10-01",
-        "untilDate": "2026-10-07",
-    },
-    max_total_charge_usd=Decimal("3"),  # hard cap on what this run can cost
-)
-if run is None:
-    raise SystemExit("The run did not finish")
-
-posts = list(client.dataset(run.default_dataset_id).iterate_items())
-with open("posts.json", "w", encoding="utf-8") as f:
-    json.dump(posts, f, ensure_ascii=False)
-print(len(posts), "posts saved")
-```
 
 This run costs at most $3: `max_total_charge_usd` stops it there even if you later raise `maxItemsPerQuery` or add keywords.
 

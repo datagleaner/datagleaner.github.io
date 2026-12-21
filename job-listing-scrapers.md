@@ -118,20 +118,6 @@ for job in client.dataset(run.default_dataset_id).iterate_items():
 
 For SEEK, the input is a keyword search instead:
 
-```python
-run = client.actor("datagleaner/seek-jobs-scraper").call(run_input={
-    "keywords": ["data analyst"],
-    "country": "AU",
-    "location": "All Sydney NSW",
-    "maxJobsPerSearch": 10,
-})
-if run is None:
-    sys.exit("[ERROR] The Actor run did not return.")
-
-for item in client.dataset(run.default_dataset_id).iterate_items():
-    print(item["title"], "|", item["companyName"], "|", item["salaryLabel"])
-```
-
 ## Use from AI agents (Apify MCP)
 
 Claude, Cursor and other MCP clients can call either Actor through Apify's hosted MCP server at `https://mcp.apify.com`. Add the Actor to the URL to preload it as a tool.
@@ -147,14 +133,6 @@ claude mcp add --transport http apify "https://mcp.apify.com?tools=datagleaner/c
 ```
 
 Clients that take an `mcpServers` URL entry:
-
-```json
-{
-  "mcpServers": {
-    "apify": { "url": "https://mcp.apify.com?tools=datagleaner/career-jobs-scraper,datagleaner/seek-jobs-scraper" }
-  }
-}
-```
 
 Then ask in plain language, for example: "Find remote machine learning engineer jobs posted in the last 14 days at Stripe, OpenAI and Spotify, and give me a table with company, title, location, salary and apply link." The agent fills in the Actor's input and reads the jobs from the run's dataset.
 

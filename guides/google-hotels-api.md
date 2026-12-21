@@ -59,10 +59,6 @@ You can load Google Hotels in a headless browser and parse the page yourself. It
 
 ### 4. A hosted Google Hotels scraper on Apify
 
-Disclosure: Google Hotels Scraper is ours (Data Gleaner).
-
-[Google Hotels Scraper](https://apify.com/datagleaner/google-hotels-scraper) is an Apify Actor that you call through the Apify API with places or hotel URLs and dates. It returns one JSON record per hotel with the lowest price for your dates, every booking site's per-night and total price with its link, rating, review count, star class, highlight amenities, coordinates and, with details on, the address, website and check-in times. It runs over plain HTTP without a browser or a Google account.
-
 It costs **$3.00 per 1,000 hotels** ($0.003 per hotel), billed per hotel returned, with no monthly plan. A 10-hotel test run costs $0.03. You need a free Apify account and its API token.
 
 Install the client and set your token:
@@ -73,34 +69,6 @@ export APIFY_TOKEN=your_apify_token
 ```
 
 Then run a search for dates 30 days out:
-
-```python
-import os
-from datetime import date, timedelta
-
-from apify_client import ApifyClient
-
-check_in = date.today() + timedelta(days=30)
-check_out = check_in + timedelta(days=2)
-
-client = ApifyClient(os.environ["APIFY_TOKEN"])
-run = client.actor("datagleaner/google-hotels-scraper").call(run_input={
-    "locations": ["Tokyo"],
-    "checkIn": check_in.isoformat(),
-    "checkOut": check_out.isoformat(),
-    "adults": 2,
-    "currency": "USD",
-    "maxHotelsPerLocation": 10,
-})
-if run is None:
-    raise SystemExit("[ERROR] The Actor run did not return.")
-
-for hotel in client.dataset(run.default_dataset_id).iterate_items():
-    offers = hotel.get("offers") or []
-    cheapest = offers[0]["provider"] if offers else "-"
-    print(f'{hotel.get("name")} | rating {hotel.get("rating")} | '
-          f'{hotel.get("lowestPrice")} {hotel.get("currency")}/night | first offer: {cheapest}')
-```
 
 The input fields are `locations` (free text such as `Paris 8e` or `hostels in Berlin`), `hotelUrls` (Google Hotels entity URLs or the `entityId` from an earlier run), `checkIn` and `checkOut` (`YYYY-MM-DD`), `adults` (1 to 8), `currency`, `maxHotelsPerLocation` (default 20, up to 1,000), `includeDetails` (default on; off gives a faster list with only the lowest price), `language` and `countryCode`. Optional filters `minRating`, `hotelClass`, `minPrice`, `maxPrice` and `sortBy` (`lowestPrice`, `highestRating`, `mostReviewed`) narrow the list, and hotels a filter skips are not billed.
 
