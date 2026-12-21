@@ -7,6 +7,14 @@ description: Guides from Data Gleaner on getting data out of Weibo, Bilibili, Xi
 
 Practical answers to data questions. Each guide covers the free and do-it-yourself options first, with working code, then where a pay-per-result scraper saves time.
 
+## Company lists and contact data
+
+- [Company name to website: bulk lookup with accuracy numbers](company-name-to-website-bulk-lookup)
+- [Find emails from a list of company names](find-emails-from-company-names-list)
+- [Why your email scraper finds no email: an audit of 60 small-business sites](why-email-scraper-returns-no-email)
+- [Find a company's leadership team from its own website](find-leadership-team-from-company-website)
+- [Running an Apify Actor on a big list: timeouts, resurrect and a spending cap](run-apify-actor-bulk-list-timeouts-spend-cap)
+
 ## Chinese platforms
 
 - [Weibo API in Python: official API, m.weibo.cn and options](weibo-api-python)

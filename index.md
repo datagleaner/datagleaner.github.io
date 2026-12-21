@@ -21,6 +21,11 @@ Web scraping APIs that return clean JSON and charge only for the results you get
 - [SEC Form D: find companies that just raised money](guides/sec-form-d-newly-funded-companies)
 - [Clearbit alternative: enrich companies by domain](guides/clearbit-alternative-company-enrichment-by-domain)
 - [Find emails for a list of websites in Google Sheets](guides/find-emails-for-website-list-in-google-sheets)
+- [Company name to website: bulk lookup with accuracy numbers](guides/company-name-to-website-bulk-lookup)
+- [Find emails from a list of company names](guides/find-emails-from-company-names-list)
+- [Why your email scraper finds no email](guides/why-email-scraper-returns-no-email)
+- [Find a company's leadership team from its own website](guides/find-leadership-team-from-company-website)
+- [Running an Apify Actor on a big list](guides/run-apify-actor-bulk-list-timeouts-spend-cap)
 
 [All guides](guides/)
 
