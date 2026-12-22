@@ -1,6 +1,6 @@
 ---
 title: "Clearbit Alternative: Enrich Companies by Domain (Free Script and API)"
-description: "Clearbit alternatives for company enrichment by domain: a tested free Python script, what it cannot give you, paid options, and a US$0.80 per 1,000 API."
+description: "Clearbit alternatives for company enrichment by domain: a tested free Python script, what it cannot give you, paid options, and a US$2 per 1,000 API."
 ---
 
 # Clearbit alternative: enrich a list of companies by domain
@@ -103,7 +103,7 @@ Vendors in this space include Apollo, People Data Labs, Hunter, FullContact, Abs
 
 [Company Enrichment by Domain](https://apify.com/datagleaner/company-enrichment-by-domain) on the Apify Store does Option 1 at scale, with the fallbacks written. For each domain it reads the home page and up to two linked contact and about pages over plain HTTP and returns one row: company name, description, logo, the official social profiles the site itself claims (LinkedIn company page, X, Facebook, Instagram, YouTube, TikTok, GitHub, Pinterest), a general email and phone, address, country, founding date and light tech hints such as Shopify, WordPress or HubSpot.
 
-- **Price:** US$0.0008 per enriched company, US$0.80 per 1,000. A domain counts only when it returns a company name plus at least one social profile or contact. Unreachable, parked and empty domains are free, so a messy list costs less.
+- **Price:** US$0.002 per enriched company (US$0.004 from 4 January 2027), US$2 per 1,000. A domain counts only when it returns a company name plus at least one social profile or contact. Unreachable, parked and empty domains are free, so a messy list costs less.
 - **Profiles are official only.** A social link counts when the site's own header, footer or schema.org data claims it; links in the page body (testimonials, blog authors) are left out, and LinkedIn returns company pages, never a person's profile.
 - **What it will not give you:** employee counts, revenue, funding, or a named contact. It returns a general inbox such as info@ or hello@. For people on a company's own site use [Company Leadership & Team Page Scraper](https://apify.com/datagleaner/team-page-contacts).
 
@@ -149,7 +149,7 @@ HubSpot folded Clearbit into Breeze Intelligence, and the standalone API is bein
 Read the schema.org `logo` or the site's icons, or use an icon service for a low-resolution image. The Open Graph image is usually a share picture, not the logo.
 
 **How much does the Actor cost for 10,000 domains?**
-At US$0.0008 per enriched company, 10,000 domains cost at most US$8.00, less for domains that fail or are parked.
+At US$0.002 per enriched company (US$0.004 from 4 January 2027), 10,000 domains cost at most US$20 at today's price, less for domains that fail or are parked.
 
 ## Related
 
@@ -166,7 +166,7 @@ At US$0.0008 per enriched company, 10,000 domains cost at most US$8.00, less for
     {"@type": "Question", "name": "Is there a free Clearbit alternative?", "acceptedAnswer": {"@type": "Answer", "text": "For a company name, description, logo and the social links a site publishes, yes: read the site's schema.org data with a short script. For firmographics such as employee count and revenue there is no reliable free source."}},
     {"@type": "Question", "name": "What replaced the Clearbit API?", "acceptedAnswer": {"@type": "Answer", "text": "HubSpot folded Clearbit into Breeze Intelligence and the standalone API is being phased out. Developers who only need public company profile data can use a scraper or a vendor API instead."}},
     {"@type": "Question", "name": "How do I get a company logo from a domain?", "acceptedAnswer": {"@type": "Answer", "text": "Read the schema.org logo or the site's icons, or use an icon service for a low-resolution image. The Open Graph image is usually a share picture, not the logo."}},
-    {"@type": "Question", "name": "How much does Company Enrichment by Domain cost for 10,000 domains?", "acceptedAnswer": {"@type": "Answer", "text": "At US$0.0008 per enriched company, 10,000 domains cost at most US$8.00, less for domains that fail or are parked."}}
+    {"@type": "Question", "name": "How much does Company Enrichment by Domain cost for 10,000 domains?", "acceptedAnswer": {"@type": "Answer", "text": "At US$0.002 per enriched company (US$0.004 from 4 January 2027), 10,000 domains cost at most US$20 at today's price, less for domains that fail or are parked."}}
   ]
 }
 </script>
