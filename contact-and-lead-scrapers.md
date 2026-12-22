@@ -146,6 +146,10 @@ Sign in with OAuth when the client opens a browser, or send the header `Authoriz
 
 Then ask in plain words, for example: "Find the contact email, phone number and LinkedIn page for appier.com, stripe.com and sakura.ad.jp, in a table with the page each was found on."
 
+## After the scrape: track the list
+
+Scraped lists collect duplicates and lose track of who was already contacted. Our [B2B lead-list CRM tracker](https://gleanify.gumroad.com/l/cuyvax) (Google Sheets and Excel, US$9 on Gumroad, sold by Data Gleaner) flags repeated domains, keeps status and next action, and has a do-not-contact tick. It is a spreadsheet only and does not send email.
+
 ## Caveats
 
 - **Published addresses are mostly role inboxes.** Expect `info@` and `sales@` more often than named people. Some sites publish no email at all, only a contact form; Website Contact Details Scraper reports contact forms and social profiles, so those rows are still useful. Team-page and researcher results are people, so the legal basics below apply with more force.

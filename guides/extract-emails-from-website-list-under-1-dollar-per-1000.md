@@ -87,6 +87,10 @@ curl -s -X POST \
 
 For lists over a few thousand sites, start the run asynchronously and download the dataset from `https://api.apify.com/v2/datasets/<datasetId>/items?format=csv` when it finishes.
 
+## Work the list
+
+Once the CSV is in a sheet, you need somewhere to track it. Our [B2B lead-list CRM tracker](https://gleanify.gumroad.com/l/cuyvax) (Google Sheets and Excel, US$9 on Gumroad, sold by Data Gleaner) strips each website to a domain, flags repeated companies, tracks status and next action, and has a do-not-contact tick.
+
 ## Limits
 
 - Role inboxes on the site's own domain only. Pages that draw their email with a script are returned as `noEmail`. Addresses are not verified for deliverability.

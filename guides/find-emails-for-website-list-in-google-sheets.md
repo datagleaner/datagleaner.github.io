@@ -155,6 +155,10 @@ We could not run Apps Script itself in this test. Instead we ran the same `build
 
 Two of five sites gave an email. sakura.ad.jp and hubspot.com returned phones (and a LinkedIn page for HubSpot) but no email address in the pages read, which is a normal outcome and is not billed. The `UrlFetchApp` call and sheet writes are standard Apps Script; if you hit a problem there, the examples repo has the same request in Python, Node.js and curl: [datagleaner/website-email-finder](https://github.com/datagleaner/website-email-finder).
 
+## Tracking who you contact
+
+This script fills in the emails. To track replies and next steps as well, our [B2B lead-list CRM tracker](https://gleanify.gumroad.com/l/cuyvax) (Google Sheets and Excel, US$9 on Gumroad, sold by Data Gleaner) flags repeated domains, keeps status and next action, and has a do-not-contact tick.
+
 ## Honest limits
 
 - **Empty means empty.** A site that shows no email, or only a contact form, returns an empty `bestEmail`. The `contactForms` field in the full output lists forms, but this script does not copy it.
