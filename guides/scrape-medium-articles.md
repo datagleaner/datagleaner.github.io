@@ -7,7 +7,7 @@ description: How to scrape Medium articles with Python - RSS feeds for authors, 
 
 The simplest way to scrape Medium articles with Python is the public RSS feed: `https://medium.com/feed/@handle` for an author, `https://medium.com/feed/<publication>` for a publication and `https://medium.com/feed/tag/<tag>` for a tag. Parse it with `xml.etree` or `feedparser` and you get title, link, author, date, tags and, for free stories from authors and publications, the full article HTML. The catch is that every feed holds only the 10 newest stories, tag feeds carry only a short snippet, and member-only stories give you a preview, not the text. For more than that you need Medium's undocumented internal API, a browser, or a hosted scraper. This page covers each option, with code you can run, and what each one cannot do.
 
-Disclosure: Data Gleaner, mentioned near the end as one hosted option, is us. Everything before that section is free and needs no account.
+Data Gleaner publishes this page and does not offer a Medium scraper at present.
 
 ## Which method fits your job
 
@@ -123,22 +123,7 @@ Two more rules worth following whichever method you use:
 
 ## A hosted option for bulk scraping
 
-If you need more than 10 stories per feed, full archives, claps and follower counts, or results on a schedule without maintaining a GraphQL client, a hosted scraper does the paging, retries and parsing for you. Several are listed on the Apify Store. One of them is Data Gleaner's **Medium Scraper** (`medium-scraper`). Disclosure: Data Gleaner is us.
-
-**Medium Scraper is not on the Apify Store yet.** Until it is listed, see [Data Gleaner on Apify](https://apify.com/datagleaner). <!-- TODO(store-link: medium-scraper) -->
-
-What it does, from its documentation:
-
-- Takes any mix of article URLs, author handles, tags (newest or top order), publications (slug, URL or custom domain) and a search query, with a cap per source (up to 1,000 each).
-- Returns one JSON item per article: title, subtitle, author with follower count, publication, dates, reading time, claps, response count, tags, an `isPaywalled` flag, and the text as both plain text and Markdown.
-- Optionally returns the responses (comments) under each article as separate items.
-- Uses Medium's public GraphQL endpoint, article pages and RSS, with no login, no cookies and no browser. If Medium refuses the main endpoint, it falls back to RSS and says so in the log, which means 10 stories per feed without claps or follower counts.
-- Member-only stories come back as the public preview, marked `contentIsPartial: true`. It does not log in and cannot read paywalled text.
-- Costs $0.002 per article ($2 per 1,000) and $0.0005 per response. You pay only for items returned.
-
-The same tag query as above, run through it:
-
-That run returns up to 10 articles, so it costs at most $0.02. Set `includeContent` to `True` to add `contentText` and `contentMarkdown`; the price per article is the same.
+Data Gleaner does not offer a Medium scraper at present, so this page gives no price or code for one.
 
 ## FAQ
 

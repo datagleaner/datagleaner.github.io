@@ -146,7 +146,7 @@ The agent calls the contact details tool with an input like this:
 }
 ```
 
-The Actor returns one item per website with `emails`, `phones` (normalized to E.164), `socials`, contact form pages and the company name, each value with the page it came from. Three sites cost at most US$0.006, and a site with no email costs nothing. It respects `robots.txt` by default (`respectRobotsTxt`). If you only need a handful of sites and no API, the free methods in [how to extract emails from a website](extract-emails-from-website-free) work without any account.
+The Actor returns one item per website with `emails`, `phones` (normalized to E.164), `socials`, contact form pages and the company name, each value with the page it came from. Three sites cost at most US$0.015, and a site with no email costs nothing. It respects `robots.txt` by default (`respectRobotsTxt`). If you only need a handful of sites and no API, the free methods in [how to extract emails from a website](extract-emails-from-website-free) work without any account.
 
 ## The same run without MCP
 
@@ -169,7 +169,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["website"], item["status"], [e["value"] for e in item.get("emails") or []])
 ```
 
-This run covers one site, so it costs at most US$0.002.
+This run covers one site, so it costs at most US$0.005.
 
 ## Caveats
 

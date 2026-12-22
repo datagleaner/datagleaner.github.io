@@ -101,20 +101,18 @@ To get a login cookie, sign in to weibo.com in Chrome, open DevTools, and copy t
 
 ## Route 3: a hosted Weibo API (pay per result)
 
-That run fetches at most 10 posts, so about $0.03. Other inputs: `userIds` (numeric IDs or profile URLs), `postUrls` for single posts, `sinceDate` and `untilDate` to set a date range, `includeUserProfile` to add follower counts and bios, `includeComments` for top-level comments ($2 per 1,000 comments), `hotSearch` for the current 微博热搜 board ($2 per 1,000 rows), and `requestDelaySeconds` to slow the pace.
-
-It does not remove Weibo's own limits: keyword search still stops at about 1,000 posts per keyword (setting `sinceDate` and `untilDate` lets you run the same keyword over several older date ranges, each up to that cap), user timelines return only the latest page (about 10 posts), and follower lists are not included.
+Data Gleaner does not offer a Weibo scraper at present, so this page gives no price or code for one.
 
 ## Which route to choose
 
-| | Official Open Platform | m.weibo.cn endpoints | Hosted scraper (ours) |
+| | Official Open Platform | m.weibo.cn endpoints | Hosted scraper |
 |---|---|---|---|
-| Cost | Free | Free | $3 per 1,000 posts |
-| Setup | Developer account, identity verification, OAuth | None beyond a visitor cookie | Apify account and token |
+| Cost | Free | Free | Set by the publisher |
+| Setup | Developer account, identity verification, OAuth | None beyond a visitor cookie | An account with the publisher |
 | Keyword search over public posts | Only with granted higher access | About 1,000 posts per keyword | About 1,000 posts per keyword |
 | Other users' timelines | Limited | Latest page only as a guest | Latest page only |
 | Posting or acting for a user | Yes | No | No |
-| Maintenance | Stable, documented | You fix it when Weibo changes | We fix it |
+| Maintenance | Stable, documented | You fix it when Weibo changes | The publisher fixes it |
 
 Use the official API if your app posts or reads on behalf of logged-in Weibo users. Use the m.weibo.cn endpoints or an open-source crawler for a one-off pull or when you want full control and have time to maintain it. Use a hosted scraper when you need public posts on a schedule and would rather pay a few dollars than maintain a parser.
 

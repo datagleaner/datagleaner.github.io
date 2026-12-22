@@ -7,13 +7,13 @@ description: "How to scrape Google Hotels with Python over plain HTTP: per-date 
 
 You can scrape Google Hotels with Python using plain HTTP requests, without Selenium, a headless browser or a residential proxy. Google Hotels loads its results from an internal endpoint (`batchexecute` on `google.com/_/TravelFrontendUi`) that answers ordinary POST requests with JSON-like data, including the price for your exact check-in and check-out dates and the offer from every booking site Google lists for the hotel (Booking.com, Agoda, Trip.com and others, depending on the market). The code below uses only `requests` and the standard library. The catch is that the endpoint is undocumented, so it can change without notice, and Google may refuse requests from datacenter IPs at higher volume. Both limits are covered below.
 
-Disclosure: Data Gleaner, mentioned at the end as one option for running this without maintaining code, is us. Everything before that section is free and needs no account.
+Data Gleaner publishes this page and does not offer a Google Hotels scraper at present.
 
 ## Why the usual tutorials use a browser and proxies
 
 Most "scrape Google Hotels" articles you will find first come from proxy and SERP-API vendors, for example the guides from [Oxylabs](https://oxylabs.io/blog/how-to-scrape-google-hotels), [ScrapeHero](https://www.scrapehero.com/google-hotels-web-scraping/) and [Crawlbase](https://crawlbase.com/blog/how-to-scrape-google-hotels-with-python/). They load the hotels page in a real or headless browser and parse the rendered HTML, and each one points to its own product (a proxy network, a scraper API) for the blocking problems that approach brings. That route works, but it is slow and heavy: a full Google Hotels page is large, and the HTML structure changes often.
 
-The page itself gets its data from a small number of internal calls. If you call those yourself, you skip the browser, the rendered HTML and most of the weight. In the Actor we maintain, a 100-hotel search takes about 7 requests, and full details add one request per hotel (the address, check-in times and every provider's offer).
+The page itself gets its data from a small number of internal calls. If you call those yourself, you skip the browser, the rendered HTML and most of the weight. In our testing, a 100-hotel search takes about 7 requests, and full details add one request per hotel (the address, check-in times and every provider's offer).
 
 ## What you can get over plain HTTP
 
@@ -169,53 +169,22 @@ Store each row with the dates, adults, currency, market and the time you ran it,
 ## Limits of the plain-HTTP route
 
 - **It is undocumented.** There is no contract. The call names, the argument layout and the positions in the response are what the web page uses today, and Google can change them. Expect to fix the parser from time to time.
-- **Datacenter IPs.** The script works from a home connection. In our testing Google answered datacenter IPs for the hosted Actor below without a proxy, but at very high volume Google may start refusing requests. If you run this from a cloud server, add retries with backoff and a long delay between requests, and be ready to route through a proxy if you see blocks. Nothing here guarantees that a given IP range will always be accepted.
+- **Datacenter IPs.** The script works from a home connection. In our testing Google answered datacenter IPs without a proxy, but at very high volume Google may start refusing requests. If you run this from a cloud server, add retries with backoff and a long delay between requests, and be ready to route through a proxy if you see blocks. Nothing here guarantees that a given IP range will always be accepted.
 - **Consent pages.** From some regions Google redirects to a consent page. The `SOCS` cookie in the script is there to avoid that. If it stops working you will see the "no data envelope" error.
 - **Coverage per query is capped.** Google lists around 500 distinct hotels per query at most. For a large city, search neighbourhoods separately (`hotels in Shinjuku`, `hotels in Asakusa`). The script above reads only the first page of 20 (`cursor(18)` is the offset the web page sends for page 1); for later pages, raise it in steps of 20 (`cursor(38)`, `cursor(58)` and so on).
 - **Highlights, not everything.** The search list carries only the highlight amenities Google shows on each result card, and neither the script nor these two calls return reviews or room types.
 - **Terms of use.** Google's terms limit automated access and each booking site has its own terms. Read them for your use case, keep the request rate low and do not republish the data blindly.
 
-## A hosted option with no proxy and no code to maintain
+## A hosted option
 
-It costs **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels pushed to the dataset, with no monthly plan. A 10-hotel test run costs $0.03, and 5 cities at 100 hotels each is $1.50. You need a free Apify account and its API token.
-
-The input fields are `locations` (free text such as `Paris 8e` or `hostels in Berlin`), `hotelUrls` (Google Hotels hotel URLs or an `entityId` from an earlier run), `checkIn` and `checkOut` (`YYYY-MM-DD`), `adults` (1 to 8), `currency`, `maxHotelsPerLocation` (default 20, up to 1,000), `includeDetails` (default on; off gives a faster list with only the lowest price), `minRating`, `hotelClass`, `minPrice`, `maxPrice`, `sortBy` (`lowestPrice`, `highestRating` or `mostReviewed`, which ranks a wider pool of the area's hotels rather than only the first page), `language`, `countryCode`, `requestDelaySecs` and `proxyConfiguration`. Filters are applied before the details request, and hotels skipped by a filter are not charged.
-
-This is one record, shortened, from a Paris search (two offers shown):
-
-```json
-{
-  "name": "Le Tsuba Hotel",
-  "entityId": "ChkI8bPIkrOozLonGg0vZy8xMWNseWdzeDVmEAE",
-  "address": "45 Rue des Acacias, 75017 Paris, France",
-  "starClass": 4,
-  "rating": 4.6,
-  "reviewCount": 1590,
-  "lowestPrice": 185.28,
-  "currency": "USD",
-  "pricesForDates": true,
-  "offers": [
-    {"provider": "Bluepillow.tw", "pricePerNight": 185.28, "priceDisplay": "$185", "totalPrice": 370.56, "totalPriceDisplay": "$371", "link": "https://www.google.com/travel/lodging/clk?..."},
-    {"provider": "Amimir.com", "pricePerNight": 193.7, "priceDisplay": "$194", "totalPrice": 387.4, "totalPriceDisplay": "$387", "link": "https://www.google.com/travel/lodging/clk?..."}
-  ],
-  "checkIn": "2026-11-10",
-  "checkOut": "2026-11-12",
-  "nights": 2,
-  "adults": 2,
-  "scrapedAt": "2026-10-07T15:59:05+00:00"
-}
-```
-
-`lowestPrice` and each `pricePerNight` are per night; `totalPrice` covers the whole stay. `pricesForDates: true` confirms Google priced the exact dates you asked for. A hotel with no availability on those dates still comes back, with `lowestPrice: null` and empty `offers`.
-
-The Actor has the same limits as the script, since it reads the same source: about 500 hotels per query at most, highlight amenities only, providers that differ by market, and no reviews or room types in this version. The reason to use it is not that it sees more. It is that someone else keeps the parser working, retries and backs off on blocks, and bills you only for hotels returned.
+Data Gleaner does not offer a Google Hotels scraper at present, so this page gives no price or code for one.
 
 ## Which route to choose
 
 | Situation | Route |
 |---|---|
 | One-off look at a few hotels, you like owning the code | The plain-HTTP script above |
-| Daily prices for many hotels or dates, no maintenance | A hosted scraper such as Google Hotels Scraper (ours) |
+| Daily prices for many hotels or dates, no maintenance | A hosted Google Hotels scraper |
 | You already pay for a SERP API | Its Google Hotels endpoint; see [Google Hotels API options](google-hotels-api) |
 | You need pages beyond the hotel data, or JavaScript-only content | A headless browser, with proxies if you hit blocks |
 
@@ -225,7 +194,7 @@ The Actor has the same limits as the script, since it reads the same source: abo
 Yes. The Google Hotels page fills itself from internal POST calls, and the script above makes those calls with `requests`. You get hotels, date-specific prices and provider offers without rendering the page. The trade-off is that the calls are undocumented and may change.
 
 **Do you need proxies to scrape Google Hotels?**
-Not for small, polite runs: the script works from a normal connection, and in our testing the hosted Actor ran from datacenter IPs without a proxy. At very high volume Google may start refusing requests, and then a proxy and slower pacing can help. Treat that as a limit to plan for, not a guarantee either way.
+Not for small, polite runs: the script works from a normal connection, and in our testing it also ran from datacenter IPs without a proxy. At very high volume Google may start refusing requests, and then a proxy and slower pacing can help. Treat that as a limit to plan for, not a guarantee either way.
 
 **Is it legal to scrape Google Hotels?**
 This guide cannot give legal advice. Google's terms of service limit automated access, and the booking sites have their own terms. Hotel records are business data, but if you combine them with anything about individuals, data-protection duties are yours. Keep the request rate low and read the terms for your use case.
@@ -264,7 +233,7 @@ Whichever providers Google lists for that hotel in your market, such as Booking.
       "name": "Do you need proxies to scrape Google Hotels?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not for small, polite runs: the script works from a normal connection, and in our testing the hosted Actor ran from datacenter IPs without a proxy. At very high volume Google may start refusing requests, and then a proxy and slower pacing can help. Treat that as a limit to plan for, not a guarantee either way."
+        "text": "Not for small, polite runs: the script works from a normal connection, and in our testing it also ran from datacenter IPs without a proxy. At very high volume Google may start refusing requests, and then a proxy and slower pacing can help. Treat that as a limit to plan for, not a guarantee either way."
       }
     },
     {

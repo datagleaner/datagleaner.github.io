@@ -61,17 +61,9 @@ Whatever tool you use, the method is the same:
 4. **Compare per hotel and per provider.** Join runs on a stable hotel ID, then chart the lowest price per night and the spread between booking sites.
 5. **Pace your requests.** At high volume Google may start refusing requests, so space them out and collect only what you need.
 
-### Using Data Gleaner's Google Hotels Scraper
+### Using a hosted scraper
 
-- `lowestPrice` (per night) and `totalPriceDisplay` (whole stay), in your currency
-- `offers`: each booking site Google lists, with `provider`, `pricePerNight`, `totalPrice` and a link
-- `entityId`, a stable Google Hotels ID to join runs on
-- rating, review count, star class, highlight amenities, address and coordinates
-- `checkIn`, `checkOut`, `adults`, `pricesForDates` (confirms Google priced your exact dates) and `scrapedAt`
-
-A hotel with no availability on your dates is still returned, with `lowestPrice` empty and no offers, which is itself a useful signal when tracking.
-
-It costs **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels written to the dataset. From the Actor's pricing: one hotel checked daily for 30 days is 30 results, $0.09; 5 cities at 100 hotels each is 500 hotels, $1.50 a run, or $45 for 30 daily runs. You need an Apify account and its API token, but no Google account.
+Data Gleaner does not offer a Google Hotels scraper at present, so this page gives no price or code for one.
 
 ### Python: one tracking run
 

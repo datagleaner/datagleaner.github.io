@@ -59,18 +59,7 @@ You can load Google Hotels in a headless browser and parse the page yourself. It
 
 ### 4. A hosted Google Hotels scraper on Apify
 
-It costs **$3.00 per 1,000 hotels** ($0.003 per hotel), billed per hotel returned, with no monthly plan. A 10-hotel test run costs $0.03. You need a free Apify account and its API token.
-
-Install the client and set your token:
-
-```bash
-pip install apify-client
-export APIFY_TOKEN=your_apify_token
-```
-
-Then run a search for dates 30 days out:
-
-The input fields are `locations` (free text such as `Paris 8e` or `hostels in Berlin`), `hotelUrls` (Google Hotels entity URLs or the `entityId` from an earlier run), `checkIn` and `checkOut` (`YYYY-MM-DD`), `adults` (1 to 8), `currency`, `maxHotelsPerLocation` (default 20, up to 1,000), `includeDetails` (default on; off gives a faster list with only the lowest price), `language` and `countryCode`. Optional filters `minRating`, `hotelClass`, `minPrice`, `maxPrice` and `sortBy` (`lowestPrice`, `highestRating`, `mostReviewed`) narrow the list, and hotels a filter skips are not billed.
+Data Gleaner does not offer a Google Hotels scraper at present, so this page gives no price or code for one.
 
 ## The JSON you get back
 
@@ -121,7 +110,7 @@ One record per hotel. This is a real record from a Paris search, shortened (two 
 | Hotel names, ratings and locations, no prices | Google Places API |
 | Bookable rates from one supplier, with booking | Booking.com Demand API or another supplier, under a partner agreement |
 | Google Hotels prices, occasional lookups, free tier | SerpApi free plan (250 searches a month) |
-| Google Hotels prices billed per hotel, no monthly plan | Google Hotels Scraper on Apify (ours) or DataForSEO |
+| Google Hotels prices billed per hotel, no monthly plan | DataForSEO or a hosted scraper |
 | Full control and no fees, and you will maintain it | Your own headless-browser scraper |
 
 ## Caveats for any route
@@ -147,7 +136,7 @@ There is no key for a Google Hotels price API. A Google Cloud API key works with
 Run the same search on a schedule for the same dates, guests, currency and market, and compare the lowest price or each booking site's price between runs. Apify can schedule an Actor run daily; each record carries `scrapedAt`.
 
 **How much does a Google Hotels API cost?**
-It depends on the route: per search on SerpApi (from $25 a month for 1,000 searches), per block of results or per hotel on DataForSEO, and $3.00 per 1,000 hotels on our Apify Actor.
+It depends on the route: per search on SerpApi (from $25 a month for 1,000 searches), per block of results or per hotel on DataForSEO.
 
 ## Related guides
 
@@ -199,7 +188,7 @@ It depends on the route: per search on SerpApi (from $25 a month for 1,000 searc
       "name": "How much does a Google Hotels API cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on the route: per search on SerpApi (from $25 a month for 1,000 searches), per block of results or per hotel on DataForSEO, and $3.00 per 1,000 hotels on our Apify Actor."
+        "text": "It depends on the route: per search on SerpApi (from $25 a month for 1,000 searches), per block of results or per hotel on DataForSEO."
       }
     }
   ]

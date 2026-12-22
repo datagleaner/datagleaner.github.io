@@ -22,7 +22,7 @@ All prices are the BRONZE tier (the Apify Starter plan), read from the Apify Sto
 | 5 | [thenetaji/website-email-scraper](https://apify.com/thenetaji/website-email-scraper) | $0.004 | $12.00 | $120 | Item (one per page by default) |
 | 6 | [maximedupre/website-emails-scraper](https://apify.com/maximedupre/website-emails-scraper) | $0.0058 | $5.80 | $58 | Unique email saved |
 | 7 | [delicious_zebu/contact-info-scraper](https://apify.com/delicious_zebu/contact-info-scraper) | $0.008 | $8.00 | $80 | Dataset item |
-| 8 | [datagleaner/website-contact-details-scraper](https://apify.com/datagleaner/website-contact-details-scraper) | $0.002 | up to $2.00 | up to $20 | Website with an email found |
+| 8 | [datagleaner/website-contact-details-scraper](https://apify.com/datagleaner/website-contact-details-scraper) | $0.005 | up to $5.00 | up to $50 | Website with an email found |
 
 How the 1,000-site figures were worked out (our assumptions):
 
@@ -30,7 +30,7 @@ How the 1,000-site figures were worked out (our assumptions):
 - **Per-email Actor (row 6):** one email per site on average. A site with three addresses is billed for three.
 - **Per-item Actor (row 7):** `summary_only` mode, one row per website. In its default mode it also writes one row per page, which costs more.
 - **Per-website Actors (rows 2, 3):** one result per website. Row 2's README does not say whether a website with no contact found is billed.
-- **Row 8:** the $2.00 is the ceiling, reached only if every site yields an email. Websites with no email, phones or socials only, or an error, cost nothing, so the real bill is $2 multiplied by your hit rate. It crawls up to 8 pages per site by default (1 to 30) at no extra charge.
+- **Row 8:** our price here is the one from 24 December 2026 (checked 22 December 2026; the other rows are as of 11 October). The $5.00 is the ceiling, reached only if every site yields an email. Websites with no email, phones or socials only, or an error, cost nothing, so the real bill is $5 multiplied by your hit rate. It crawls up to 8 pages per site by default (1 to 30) at no extra charge.
 
 Per-run start fees are small: row 3 charges $0.05 per run, row 1 $0.001 per run, row 4 $0.001 per GB of memory.
 
@@ -52,7 +52,7 @@ Where the others are better than ours, plainly:
 - **No JavaScript rendering.** Ours uses plain HTTP. Details drawn only by scripts, or on sites that return 403 or 429 to non-browser clients, are missed. Rows 4, 5 and 7 can use a browser.
 - **No track record.** Three users and no reviews, against 62,605 users and 92 reviews for vdrmota. If a scraper failing on one site costs you more than a few dollars, start with the proven one.
 - **No verification or scoring.** Rows 3, 4 and 7 can check whether an address is deliverable. Ours returns what the site publishes.
-- **Per-page prices can win.** If your sites hold their email on the home page, rows 1 and 4 cost $1 to $2 per 1,000 sites, which beats $2 per site with an email.
+- **Per-page prices can win.** If your sites hold their email on the home page, rows 1 and 4 cost $1 to $2 per 1,000 sites, which can beat $5 per 1,000 sites with an email.
 
 ## Email-finder services: what 1,000 and 10,000 lookups cost
 
@@ -77,7 +77,7 @@ Use a finder when you need a person (the head of marketing at a company), a veri
 
 ## Try ours on three real examples
 
-[Company Contact Details & Website Email Finder](https://apify.com/datagleaner/website-contact-details-scraper) costs $0.002 per site with an email and nothing otherwise. A new Apify account includes free monthly credit, which is about 2,500 sites at this rate (the Free plan's US$5). Three example tasks run with the input already filled in:
+[Company Contact Details & Website Email Finder](https://apify.com/datagleaner/website-contact-details-scraper) costs $0.005 per site with an email on the Free plan and nothing otherwise. A new Apify account includes free monthly credit, which is about 1,000 sites with an email at this rate (the Free plan's US$5). Three example tasks run with the input already filled in:
 
 - [Find emails from company websites](https://apify.com/datagleaner/website-contact-details-scraper/examples/find-emails-company-websites)
 - [SaaS company contact details](https://apify.com/datagleaner/website-contact-details-scraper/examples/saas-company-contact-details)
@@ -88,7 +88,7 @@ Test it and one of the Actors above on the same 50 sites. The one that finds mor
 ## FAQ
 
 **What is the cheapest website email scraper?**
-On list prices, betterdevsscrape/contact-details-extractor at $0.001 per page and poidata, rp_openpro.ai and Data Gleaner at $0.002 per website or per site with an email come to $2 to $3 per 1,000 sites. The real cost depends on pages crawled and how many sites yield nothing, so test on your own list.
+On list prices, betterdevsscrape/contact-details-extractor at $0.001 per page and poidata and rp_openpro.ai at $0.002 per website come to $2 to $3 per 1,000 sites. Data Gleaner charges $0.005 per site with an email, so at most $5 per 1,000. The real cost depends on pages crawled and how many sites yield nothing, so test on your own list.
 
 **How much does it cost to scrape emails from 10,000 websites?**
 About $20 to $120 on the Apify Actors compared here (our assumptions: 3 pages per site for per-page Actors), and $149 to $349 for one month of Hunter, Snov.io or Skrapp credits, as of 11 October 2026.
@@ -122,7 +122,7 @@ It depends on the Actor. Data Gleaner's Actor charges only for sites where an em
       "name": "What is the cheapest website email scraper?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On list prices, betterdevsscrape/contact-details-extractor at $0.001 per page and poidata, rp_openpro.ai and Data Gleaner at $0.002 per website or per site with an email come to $2 to $3 per 1,000 sites. The real cost depends on pages crawled and how many sites yield nothing, so test on your own list."
+        "text": "On list prices, betterdevsscrape/contact-details-extractor at $0.001 per page and poidata and rp_openpro.ai at $0.002 per website come to $2 to $3 per 1,000 sites. Data Gleaner charges $0.005 per site with an email, so at most $5 per 1,000. The real cost depends on pages crawled and how many sites yield nothing, so test on your own list."
       }
     },
     {

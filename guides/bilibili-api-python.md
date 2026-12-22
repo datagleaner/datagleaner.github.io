@@ -13,7 +13,7 @@ Bilibili has no documented public API for reading video data, so "the Bilibili A
 |---|---|---|---|
 | bilibili-api-python | Wide coverage: videos, users, search, comments, live rooms, logged-in actions | Free (GPL-3.0 license) | Library upgrades, your own pacing and retries |
 | Your own `requests` code with wbi signing | A few endpoints, full control, no heavy dependency | Free | The signing code, parsers, retries, session cookies |
-| Hosted scraper (for example our Bilibili Scraper on Apify) | Repeated or large pulls, no code to maintain, output as JSON, CSV or Excel | Pay per result | Nothing on Bilibili's side |
+| Hosted scraper | Repeated or large pulls, no code to maintain, output as JSON, CSV or Excel | Pay per result | Nothing on Bilibili's side |
 
 ## Option 1: bilibili-api-python
 
@@ -153,9 +153,7 @@ Search results lack coins and shares; call the video details endpoint for each h
 
 ## Option 3: a hosted Bilibili scraper (no code to maintain)
 
-Run it from Python with the `apify-client` package (you need an Apify account and API token):
-
-That run returns five videos and costs about $0.04. To fetch specific videos instead, pass `"videoUrls": ["BV1xx411c7mD"]`. To add comments or danmaku, set `"includeComments": true` or `"includeDanmaku": true`. The same limits apply as for your own code: anonymous comment depth is about 3 to 4 per video unless you supply your own `sessionCookie`, and search stops near 1,000 results per keyword.
+Data Gleaner does not offer a Bilibili scraper at present, so this page gives no price or code for one.
 
 ## FAQ
 

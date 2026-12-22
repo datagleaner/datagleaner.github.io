@@ -74,20 +74,9 @@ For a small script run now and then, this is free and works. For anything a busi
 
 It is billed per search from a monthly plan: a free tier of 250 searches a month, then plans from $25 a month for 1,000 searches ([pricing](https://serpapi.com/pricing), checked October 2026). The search quota is shared with SerpApi's other Google engines. Comparing more than 5 terms is up to you: you run several requests and rescale them yourself.
 
-### Google Trends Scraper on Apify (ours)
+### A hosted Google Trends scraper
 
-What it returns, one dataset item per term, location and output:
-
-- Interest over time, interest by region (country, region, city or DMA), related queries (top and rising), and Trending Now for a country (4, 24, 48 or 168-hour window). Related topics are in beta and often come back empty, because Google withholds them from automated requests; empty results are not charged.
-- Any number of terms in one run: more than 5 are split into groups of up to 5 that share the first term as anchor, and each group is rescaled to the first group's scale. The unscaled value is kept in `rawValue`.
-- Summary columns next to the arrays: `average`, `peakValue`, `peakDate`, `latestValue`, `topRegion`, `topQuery`.
-- Web, YouTube, News, Image or Shopping search, any category ID, preset or custom date ranges back to 2004.
-
-It reads the same public Trends data as the website, so the numbers are the website's relative index, not the official API's consistently scaled values. It paces requests and backs off on HTTP 429; in our test a 40-term, 2-country batch with three outputs took about 14 minutes.
-
-Pricing is $1 per 1,000 results, charged per dataset item. For example, 40 terms in 2 countries with interest over time and related queries is 160 results, about $0.16. You can cap the charge for any run.
-
-This returns 5 results, under $0.01. Add `"interestByRegion"`, `"relatedQueries"` or `"relatedTopics"` to `outputs` for the other data, or set `"mode": "trendingNow"` for the trending list.
+Data Gleaner does not offer a Google Trends scraper at present, so this page gives no price or code for one.
 
 ## Which Google Trends API to use
 
@@ -98,7 +87,6 @@ This returns 5 results, under $0.01. Add `"interestByRegion"`, `"relatedQueries"
 | Trending Now RSS | Anyone | Free | n/a | Related news only | Yes | None |
 | Unofficial endpoints / pytrends | Anyone, unsupported | Free | 5 per request | Yes | Yes | Back to 2004 |
 | SerpApi | API key | Free 250 searches/month, then from $25/month | 5 per request | Yes | Yes | Back to 2004 |
-| Google Trends Scraper (Apify, ours) | Apify token | $1 per 1,000 results | Any number, anchor-rescaled | Yes | Yes | Back to 2004 |
 
 A rough rule:
 
@@ -106,7 +94,7 @@ A rough rule:
 - **A few terms, now and then:** the website and its CSV download.
 - **Just what is trending today:** the RSS feed.
 - **A script you control, and you accept it may break:** the unofficial endpoints, paced.
-- **Many keywords or countries on one scale, on a schedule, as JSON:** a paid API. SerpApi suits per-request access with a monthly plan; our Actor suits large keyword batches billed per result.
+- **Many keywords or countries on one scale, on a schedule, as JSON:** a paid API. SerpApi suits per-request access with a monthly plan; a hosted scraper suits large keyword batches billed per result.
 
 ## Caveats for every option
 
@@ -125,7 +113,7 @@ A rough rule:
 
 **What are the Google Trends API limits?** Google has not published quotas for the alpha. Its data covers about the last five years at daily, weekly, monthly or yearly granularity. The unofficial endpoints have no published limits either, but Google returns HTTP 429 when requests come too fast from one IP.
 
-**Is there a Google Trends API for Python?** The official alpha does not have a public Python library yet. pytrends is archived. You can call SerpApi or our Actor from Python with their clients, as in the example above, or parse the RSS feed with feedparser.
+**Is there a Google Trends API for Python?** The official alpha does not have a public Python library yet. pytrends is archived. You can call SerpApi or a hosted scraper from Python with their clients, as in the example above, or parse the RSS feed with feedparser.
 
 ## Related guides
 
@@ -177,7 +165,7 @@ A rough rule:
       "name": "Is there a Google Trends API for Python?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The official alpha does not have a public Python library yet. pytrends is archived. You can call SerpApi or our Actor from Python with their clients, as in the example above, or parse the RSS feed with feedparser."
+        "text": "The official alpha does not have a public Python library yet. pytrends is archived. You can call SerpApi or a hosted scraper from Python with their clients, as in the example above, or parse the RSS feed with feedparser."
       }
     }
   ]

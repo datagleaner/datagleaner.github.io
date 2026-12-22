@@ -14,7 +14,6 @@ How to call a live Actor: run it from the Apify Console, from Python or JavaScri
 
 These cannot be run yet. Prices are the planned ones; each family page will link the Actor once it is published.
 
-- [Career Site Jobs Scraper](https://datagleaner.github.io/job-listing-scrapers): Open jobs from Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Workable, Recruitee and Personio career sites in one format. Planned price: US$1.50 per 1,000 jobs.
 
 ## Use with AI agents (MCP)
 

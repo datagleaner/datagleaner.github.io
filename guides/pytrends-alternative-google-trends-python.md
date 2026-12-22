@@ -48,7 +48,6 @@ Because the library is archived, expect this to break without warning at some po
 | Google Trends API (official) | Not published | Closed alpha, by application | Dozens, per Google | Long-term monitoring, if you are accepted |
 | trendspyg (open source) | Free | `pip install trendspyg` | 2 to 5 | A maintained drop-in for pytrends code; still rate-limited by Google |
 | SerpApi Google Trends API | Free plan with 250 searches a month; paid plans from $25 a month for 1,000 searches | API key | Up to 5 (interest over time) | Teams already on SerpApi for other Google data |
-| Google Trends Scraper on Apify (ours) | $1 per 1,000 results | Apify account and API token | Any number, rescaled to one scale | Large keyword lists, scheduled runs |
 
 ### Google's official Trends API (alpha)
 
@@ -116,16 +115,14 @@ What it does, from its README:
 - Adds summary columns next to each timeline: `average`, `peakValue`, `peakDate`, `latestValue`, `topRegion`, `topQuery`.
 - Needs no Google account or Google API key, only an Apify account.
 
-Pricing is $1 per 1,000 results, where a result is one dataset item per term, location and output type. For example, 40 terms in 2 countries with interest over time and related queries is 160 results, about $0.16. Speed is still bounded by Google's rate limits: in testing, a 40-term, 2-country, 3-output batch (264 requests) took about 14 minutes.
 
-This input returns 5 results (one timeline per term), about $0.005.
 
 ## Which one to choose
 
 - **A few terms, occasionally:** the website's CSV download, or pytrends or trendspyg with pauses between requests.
 - **Long-term monitoring with time to wait:** apply for Google's official Trends API alpha.
 - **Already paying for SerpApi:** use its Google Trends engine; remember each request counts toward your monthly searches.
-- **Dozens of keywords compared on one scale, on a schedule:** a hosted scraper that handles batching and retries, such as ours, or your own code following the anchor method above.
+- **Dozens of keywords compared on one scale, on a schedule:** a hosted scraper that handles batching and retries, or your own code following the anchor method above.
 
 ## FAQ
 

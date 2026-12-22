@@ -7,7 +7,7 @@ description: "Run a hotel rate parity check on Google Hotels: compare each OTA's
 
 To check rate parity on Google Hotels, search your hotel for the exact stay dates and compare the price your official site shows with the price each online travel agency (OTA) shows in the same list of booking options. Any OTA that is cheaper than your direct rate for the same dates, guests and market is undercutting you. Doing that by eye works for one date. To know which OTA undercuts you, by how much and on which dates, you need the per-provider prices for many dates as data, a rule that flags gaps above a threshold such as 2%, and a weekly summary you can send to the OTA's market manager. This guide gives you each of those, starting with the free ones.
 
-Disclosure: Data Gleaner, mentioned in the second half as one way to collect the prices, is us. The manual check and the analysis script below are free, and the script works on prices from any source.
+Data Gleaner publishes this page and does not offer a Google Hotels scraper at present.
 
 ## Why this is worth checking
 
@@ -65,13 +65,9 @@ Send facts the manager can check and act on, not a complaint:
 
 The OTA may have a reason for a lower price, such as a package or a different cancellation policy, so say what you compared and let them explain it.
 
-## Option 4: Data Gleaner Google Hotels Scraper
+## Option 4: a hosted Google Hotels scraper
 
-It costs **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels pushed to the dataset, with no monthly plan. A parity check is one hotel per date, so checking one hotel for 30 check-in dates is 30 records, or $0.09. You need a free Apify account and its API token.
-
-The input fields you need are `hotelUrls` (Google Hotels hotel page URLs or the bare `entityId` from an earlier result), `checkIn` and `checkOut` (`YYYY-MM-DD`), `adults` (1 to 8), `currency`, `countryCode` (the Google market, default `us`), `language` and `includeDetails` (default on, and required here: it adds the per-provider offers). To find your hotel's `entityId` the first time, search with `locations` set to your hotel's name or city, take the matching record's `entityId`, and use it in `hotelUrls` afterwards. This is the short version of the call used in the script above:
-
-Its limits are the limits of the source. It sees what Google lists for that hotel in that market on that day, so your official site shows up only if Google lists it; the Actor does not know which provider is "you", which is why the script matches on the provider name. A hotel with no availability on the dates still comes back, with `lowestPrice: null` and empty `offers`. Prices are for the dates, guests, currency and market you set. The Actor's proxy setting is off by default because Google answered datacenter IPs in our testing, and you can turn it on if blocks start at high volume. It reads Google's price list only: it does not see your channel manager, the rate plans behind each price, taxes shown after a click-through or member-only rates.
+Data Gleaner does not offer a Google Hotels scraper at present, so this page gives no price or code for one.
 
 ## FAQ
 

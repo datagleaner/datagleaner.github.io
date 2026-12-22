@@ -114,22 +114,9 @@ Caveats from our own test: without a credential, a request from an ordinary conn
 
 If you only need one video, browser add-ons (for example "ASS Danmaku" on Firefox) save the danmaku of the video you are watching as ASS, and command-line downloaders for Bilibili videos often have a flag to save danmaku next to the video. These are the quickest route for watching, not for analysis across many videos.
 
-## Option 4: a hosted scraper (comments and danmaku as one dataset)
+## Option 4: a hosted scraper
 
-| | DIY XML | bilibili-api-python | Bilibili Scraper (ours) |
-|---|---|---|---|
-| Cost | Free | Free | $8 per 1,000 videos, $2 per 1,000 comments, $0.50 per 1,000 danmaku |
-| Danmaku | Latest pool per part | Latest pool, segments, history with login | Latest pool (public XML), up to `maxDanmakuPerVideo` |
-| Comments without login | No | About 3 to 4 per video, if not blocked | About 3 to 4 per video |
-| Full comment lists | No | With your `SESSDATA` | With your `SESSDATA` in `sessionCookie` (not yet verified by us) |
-| Search videos by keyword | No | Yes | Yes, up to about 1,000 per keyword |
-| You maintain the code | Yes | Partly | No |
-
-This script downloads the comments and danmaku of two videos, writes the comments to CSV, and rebuilds each video part's danmaku as Bilibili-style XML so `biliass` can turn it into ASS:
-
-Then `biliass BV1xx411c7mD_p1.xml -s 1920x1080 -o BV1xx411c7mD_p1.ass` as above. At the default 1,000 danmaku per video, two videos cost about 2 x $0.008 + 2,000 x $0.0005 = $1.02, plus $0.002 per comment. You pay only for items delivered, and a run stops at the maximum cost you set.
-
-What it does not do: it does not download video files, does not list an uploader's videos, does not resolve short `b23.tv` links (use the full URL or BV id), and returns only the danmaku in the public XML, not a video's full danmaku history. Bilibili rate-limits heavily; if a large run is slowed down, raise `requestDelaySecs`.
+Data Gleaner does not offer a Bilibili scraper at present, so this page gives no price or code for one.
 
 ## Caveats for any method
 
@@ -143,7 +130,7 @@ What it does not do: it does not download video files, does not list an uploader
 
 **How do I convert Bilibili danmaku XML to ASS?** Install `biliass` with pip and run `biliass file.xml -s 1920x1080 -o file.ass`, matching `-s` to the video's resolution. The ASS file plays as a subtitle track in mpv, VLC and most desktop players.
 
-**Can I download all Bilibili comments without logging in?** No. Anonymous visitors get about 3 to 4 top comments per video. For full lists, every tool (including ours) needs the `SESSDATA` cookie of an account you own.
+**Can I download all Bilibili comments without logging in?** No. Anonymous visitors get about 3 to 4 top comments per video. For full lists, every tool needs the `SESSDATA` cookie of an account you own.
 
 **Is there a Bilibili danmaku downloader on GitHub?** Yes, several: `bilibili-api-python` covers danmaku and comments in Python, and Danmaku2ASS and `biliass` convert the XML to subtitles. Check when a project was last updated, because Bilibili changes its endpoints.
 
@@ -182,7 +169,7 @@ What it does not do: it does not download video files, does not list an uploader
       "name": "Can I download all Bilibili comments without logging in?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Anonymous visitors get about 3 to 4 top comments per video. For full lists, every tool (including ours) needs the SESSDATA cookie of an account you own."
+        "text": "No. Anonymous visitors get about 3 to 4 top comments per video. For full lists, every tool needs the SESSDATA cookie of an account you own."
       }
     },
     {

@@ -7,7 +7,7 @@ description: "How to find a YouTuber's email: the About panel's View email addre
 
 To find a YouTuber's email, open their channel on a desktop browser, open the About panel (click "more" next to the channel description) and look for a **View email address** button under business inquiries. You must be signed in and pass a CAPTCHA to reveal it. If there is no button, read the channel description and recent video descriptions, then follow the links in the About panel to the creator's website, link-in-bio page or Instagram, where many creators publish a contact address. If none of those shows an email, the creator has chosen not to publish one, and a social DM or a contact form is the remaining route.
 
-This guide walks through each place to look, what goes wrong with each, and how to do it for a list of channels. Disclosure: Data Gleaner is us. Everything up to the bulk section works without our product.
+This guide walks through each place to look, what goes wrong with each, and how to do it for a list of channels. Data Gleaner publishes this page and does not offer a YouTube scraper at present.
 
 ## Where YouTubers publish their email
 
@@ -97,25 +97,7 @@ for handle in ["@mkbhd", "@aliabdaal"]:
 
 This only sees the channel description. It misses addresses written as `name (at) domain`, and it does not open the creator's website or link-in-bio page; steps 2 and 3 above, or a scraper, cover those.
 
-### YouTube Channel Email & Influencer Contacts Finder
-
-It does steps 2 and 3 above for each channel:
-
-- Takes channel URLs, `@handles` or `UC...` channel IDs, or a keyword such as `fitness coach` to find channels through YouTube search (up to 500 per keyword).
-- Reads emails and phones from the channel description, and classifies the About links into socials, link-in-bio pages and websites.
-- Visits up to 3 of the channel's own pages (link-in-bio first, then the website, then its contact page) and keeps only emails that plausibly belong to the creator.
-- Returns each email with the page it was found on, plus subscribers, videos, views, country and the creator's Instagram, TikTok and X links.
-- Filters by subscriber range and country, and can output only channels with an email.
-
-It does **not** reveal the address behind the "View email address" button and never touches the CAPTCHA. Instead it reports `hasBusinessEmailButton` for each channel, so you know which creators you would have to look up by hand. On our test runs, about 45% of a mixed sample of 20 channels and 20 to 30% of a 30-channel "fitness coach" search had a public email; small channels rarely publish one.
-
-**Price:** $0.015 per channel where at least one public email was found. Channels with no email, and channels that could not be read, are free.
-
-Once it is listed, you call it like this:
-
-This run covers 2 named channels plus at most 5 from the keyword, so it costs at most 7 x $0.015 = $0.105.
-
-If you already have the creators' websites rather than their channels, our page on [finding emails from a list of websites](../contact-and-lead-scrapers) covers that case, including the [Website Contact Details Scraper](https://apify.com/datagleaner/website-contact-details-scraper), which is live now.
+Data Gleaner does not offer a YouTube scraper at present, so this page gives no price or code for one.
 
 ## Using the emails responsibly
 
@@ -133,7 +115,7 @@ YouTube limits how many addresses one account can reveal per day. Wait until the
 Use the button in the About panel, then the channel and video descriptions, then the website and link-in-bio page in the About links. All of it is free; it only takes time.
 
 **Is there a YouTube channel email finder tool?**
-Yes: influencer databases sell creator contacts by subscription, and scrapers such as ours read the emails creators publish on their channel and websites. No legitimate tool can show an email the creator never published.
+Yes: influencer databases sell creator contacts by subscription, and scrapers read the emails creators publish on their channel and websites. No legitimate tool can show an email the creator never published.
 
 **How do I contact a YouTuber without an email?**
 Send a DM on the social profiles linked from their channel, contact their management if they name one, or leave a short comment asking where business inquiries should go.
@@ -173,7 +155,7 @@ Send a DM on the social profiles linked from their channel, contact their manage
       "name": "Is there a YouTube channel email finder tool?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes: influencer databases sell creator contacts by subscription, and scrapers such as ours read the emails creators publish on their channel and websites. No legitimate tool can show an email the creator never published."
+        "text": "Yes: influencer databases sell creator contacts by subscription, and scrapers read the emails creators publish on their channel and websites. No legitimate tool can show an email the creator never published."
       }
     },
     {

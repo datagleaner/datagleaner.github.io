@@ -1,6 +1,6 @@
 ---
 title: "Google Hotels, Trends and News Scraper APIs"
-description: "Google Hotels, Google Trends, Google News and Ads Transparency scraper APIs: the free official routes, their limits, and pay-per-result Actors that return JSON."
+description: "Google Hotels, Google Trends, Google News and Ads Transparency scraper APIs: the free official routes, their limits."
 ---
 
 # Google Hotels, Google Trends and Google News scraper APIs
@@ -25,45 +25,9 @@ Google has no public API for Google Hotels search results, its official Google T
 
 Whatever route you take, pace your requests. Google throttles by IP, and a burst of requests gets HTTP 429 responses.
 
-## Data Gleaner's Google data Actors
+## Hosted scrapers
 
-Disclosure: Data Gleaner is us. We publish these as Actors on the Apify Store: you run them from the Apify API, the Python or JavaScript clients, the Apify console or an AI agent, and pay only per result written to the dataset. They need no Google account or Google API key, only an Apify account.
-
-| Actor | What it returns | Price | Store page |
-|---|---|---|---|
-| Google Trends Scraper | Interest over time, interest by region, related queries and related topics for any number of keywords (batched in groups of 5 with a shared anchor and rescaled), plus Trending Now for a country. Summary columns: average, peak value and date, latest value, top region, top query. | $1.50 per 1,000 results | Google Trends Scraper, coming soon: see [apify.com/datagleaner](https://apify.com/datagleaner) <!-- TODO(store-link: google-trends-scraper) --> |
-| Google News Scraper | One row per article from search queries, topics or any Google News feed URL: headline, outlet, publish time, and the decoded publisher URL. Optional publisher meta (description, image, author). Any language and country edition. | $1.50 per 1,000 articles | Google News Scraper, coming soon: see [apify.com/datagleaner](https://apify.com/datagleaner) <!-- TODO(store-link: google-news-scraper) --> |
-| Google Ads Transparency Scraper | Ads from the Google Ads Transparency Center by advertiser ID, domain or company name: advertiser, format (text, image, video), first and last shown dates, creative image URLs, landing domain, ad URL, and optionally the regions where each ad ran. | $1.50 per 1,000 ads | Google Ads Transparency Scraper, coming soon: see [apify.com/datagleaner](https://apify.com/datagleaner) <!-- TODO(store-link: google-ads-transparency-scraper) --> |
-
-Some worked costs, from each Actor's pricing: 5 cities at 100 hotels each is 500 hotels, $1.50. 40 keywords in 2 countries with interest over time and related queries is 160 Trends results, about $0.24. 5 news queries at 100 articles each is $0.75. You can set a maximum charge on any run, and the Actor stops cleanly when it is reached.
-
-## Who uses which
-
-- **Hotel price tracking and revenue managers:** run Google Hotels Scraper daily for the same city and dates and chart each hotel's lowest price and the spread between booking sites. See [how to track hotel prices from Google Hotels](guides/track-hotel-prices-google-hotels).
-- **SEO and content teams:** Google Trends Scraper for seasonality and rising related queries across a whole keyword list, compared on one scale. See [a pytrends alternative for Google Trends in Python](guides/pytrends-alternative-google-trends-python).
-- **PR, media monitoring and research:** Google News Scraper for daily coverage of a company or topic in several countries and languages, with links straight to the publisher. See [scraping Google News with Python](guides/google-news-scraper-python).
-- **Marketers and competitive research:** Google Ads Transparency Scraper to list a competitor's current ads, formats and creatives by domain or brand name.
-- **AI agents and LLM apps:** any of the four as a tool that returns structured JSON (see the MCP section below).
-
-## Python quick start (Google Hotels)
-
-Google Hotels Scraper is public now. Install the client, set your Apify token, and run:
-
-This returns at most 10 hotels, about $0.03. `lowestPrice` and each offer's `pricePerNight` are per night; `totalPrice` is for the whole stay. A hotel with no availability on your dates is still returned, with `lowestPrice` empty and no offers. Turn `includeDetails` off for a faster list with only the lowest price.
-
-## Use them from AI agents (Apify MCP)
-
-Claude, Cursor and other MCP clients can run these Actors through Apify's hosted MCP server at `https://mcp.apify.com`. Add the Actor to the URL to preload it as a tool. In Claude Code:
-
-It signs in through the browser on first use (run `/mcp`), or pass `--header "Authorization: Bearer YOUR_APIFY_TOKEN"`. Swap in `google-trends-scraper`, `google-news-scraper` or `google-ads-transparency-scraper` once they are on the Store. Then ask in plain language, for example: "Find the 20 cheapest 4-star hotels in Paris 8e for 10 to 12 November, with the booking site for each price."
-
-## Caveats
-
-- **Google changes its pages and feeds.** Any scraper, ours included, can break when it does. Our Actors return partial rows rather than failing the run where they can (a news row with no decoded URL, a hotel with no price for your dates).
-- **Rate limits are real.** Each Actor paces its requests and backs off on HTTP 429. Very large Trends batches can still take a while.
-- **Trends numbers are relative.** A value of 100 is the peak of that comparison, not a search count.
-- **News is recent coverage, not an archive.** Each feed stops at about 100 articles, and the Actor's widest time filter is the past year.
-- **Terms and data rights.** These Actors read only public data and do not log in. Article text belongs to its publishers, so the News Actor returns links and metadata, not full articles. Check that your use fits Google's terms and the law that applies to you.
+Data Gleaner does not offer Google Hotels, Trends, News or Ads Transparency Actors at present, so this page gives no price or code for one.
 
 ## FAQ
 
@@ -71,11 +35,10 @@ It signs in through the browser on first use (run `/mcp`), or pass `--header "Au
 
 **Does Google Hotels have an API?** Not for reading search results. Google's hotel APIs are for hotels and booking sites that send their prices to Google. To get prices, ratings and booking-site offers for a place and dates, you need a scraper that reads the public Google Hotels results.
 
-**Is there a Google News API?** No official JSON API. Google News publishes RSS feeds for searches and topics, limited to about 100 items each, with encoded links. A scraper API like ours wraps those feeds, decodes the links to publisher URLs and returns JSON.
+**Is there a Google News API?** No official JSON API. Google News publishes RSS feeds for searches and topics, limited to about 100 items each, with encoded links. A scraper API wraps those feeds, decodes the links to publisher URLs and returns JSON.
 
 **Is there a Google Ads Transparency Center API?** No official API. Google publishes a free BigQuery dataset for ads shown in the EEA and Turkey, without creative images. For other regions, the Transparency Center website is public, and a scraper can list an advertiser's ads with dates, formats and creative images.
 
-**Do I need a Google account or API key for these Actors?** No. You need an Apify account and its API token, and you pay per result.
 
 ## Related pages
 

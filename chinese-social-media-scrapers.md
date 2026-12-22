@@ -40,23 +40,7 @@ Hosted scrapers run on someone else's servers and return JSON, CSV or Excel thro
 - **Price per result and whether failed pages are charged.**
 - **The documented limits.** An honest listing says how many results per keyword the platform allows, which is the same for every scraper because the platform sets it.
 
-### Our Actors for Chinese social media
-
-Disclosure: Data Gleaner is us. We publish these Actors on the Apify Store, priced per result, with platform usage included. None of them needs a Chinese account, a login or cookies.
-
-| Actor | What it returns | Price | Store page |
-|---|---|---|---|
-| Xiaohongshu (RedNote) Scraper (`xiaohongshu-rednote-scraper`) | Full notes from note links, the recommended feed and ten trending category feeds (such as food, fashion and beauty), and profiles with followers, likes and up to about 30 newest notes. | $0.003 per note or profile | Coming soon: [apify.com/datagleaner](https://apify.com/datagleaner) <!-- TODO(store-link: xiaohongshu-rednote-scraper) --> |
-| WeChat Articles Scraper (`wechat-articles`) | Public Official Account articles from links or keyword search: title, account, publish time, full text, Markdown, images. | $0.005 per article ($5 per 1,000) | Coming soon: [apify.com/datagleaner](https://apify.com/datagleaner) <!-- TODO(store-link: wechat-articles) --> |
-| China Brand Report (`china-brand-report`) | One English social-listening report on a brand from Weibo and Bilibili: volume over time, sentiment, translated top posts and videos, hashtags, top accounts, plus a CSV of every post. | $4.99 per report | Coming soon: [apify.com/datagleaner](https://apify.com/datagleaner) <!-- TODO(store-link: china-brand-report) --> |
-
-What they do not do, so you can rule them out quickly:
-
-- **Weibo:** about 1,000 posts per keyword (Weibo's own search cap), only the latest ~10 posts of a user's timeline, no comments, follower lists or hot-search board.
-- **Bilibili:** about 3 to 4 comments per video without a login (an optional `SESSDATA` cookie of your own account gives full depth), no uploader video lists, no video downloads.
-- **Xiaohongshu:** no keyword search and no comments; note links must include `xsec_token`.
-- **WeChat:** keyword discovery returns recent articles only, up to about 100 per keyword; read and like counts are usually not public.
-- **China Brand Report:** sentiment is keyword-based, so read it as direction rather than a measurement; it does not cover WeChat, Xiaohongshu or Douyin.
+Data Gleaner does not offer Chinese social media Actors at present, so this page gives no price or code for one.
 
 ## Who uses this data, and for what
 
@@ -78,16 +62,6 @@ export APIFY_TOKEN=your_token_here
 This fetches at most 10 posts, about $0.03. Chinese keywords return far more posts than English ones. To keep a daily feed, add `"sinceDate": "2026-10-01"` and run it on a schedule, deduplicating on `id`.
 
 The same pattern works for Bilibili; only the input changes:
-
-## Calling them from an AI agent (Apify MCP)
-
-Claude, Cursor and other MCP clients can run these Actors through Apify's hosted MCP server at `https://mcp.apify.com`. Add an Actor to the URL to preload it as a tool, for example in Claude Code:
-
-Run `/mcp` to sign in to Apify in the browser, or pass `--header "Authorization: Bearer YOUR_APIFY_TOKEN"`. Then ask in plain language:
-
-> Get the 50 newest Weibo posts mentioning 瑞幸 since 2026-10-01 and the 10 most-viewed Bilibili videos about it, and summarise in English what people complain about most.
-
-Without preloading, the agent can find any of these Actors with Apify's `search-actors` tool and run it with `call-actor`; running needs your Apify account either way.
 
 ## FAQ
 

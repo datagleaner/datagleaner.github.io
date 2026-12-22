@@ -14,7 +14,7 @@ Google has no general-purpose API for the Google Ads Transparency Center (adstra
 | BigQuery public dataset `google_ads_transparency_center` | Free dataset; you pay normal BigQuery query costs (a free monthly query allowance applies) | Ads served in the EEA and Turkey | Advertiser, creative ID and page link, ad format, topic, first and last shown dates per region, impression ranges, audience-targeting categories, removed ads with the policy reason | No ads that ran only outside the EEA and Turkey; no creative images or ad text |
 | BigQuery `google_political_ads` | Same as above | Regions where Google publishes a political ads report | Election ads with advertiser, dates, spend and impression ranges | Political ads only |
 | adstransparency.google.com website | Free | All regions Google lists | Every public ad for an advertiser or domain, with the creative rendered | One page at a time, no export button |
-| Scraper APIs (SerpApi, SearchApi, Apify Actors including ours) | Paid per search or per result | All regions the website covers | The website's data as JSON | Unofficial: depends on the website, which can change |
+| Scraper APIs (SerpApi, SearchApi, Apify Actors) | Paid per search or per result | All regions the website covers | The website's data as JSON | Unofficial: depends on the website, which can change |
 
 ## Option 1: the free BigQuery dataset
 
@@ -59,7 +59,7 @@ It is fine for looking at a few competitors. It does not scale: there is no expo
 
 Several services read the public website and return the results as JSON, which is what most people searching for an "API" end up using. SerpApi and SearchApi both offer a Google Ads Transparency Center engine billed per search on their own plans. On the Apify Store, Actors do the same and bill per result.
 
-It is not on the Apify Store yet. Until it is, see [apify.com/datagleaner](https://apify.com/datagleaner) for our listed Actors. <!-- TODO(store-link: google-ads-transparency-scraper) -->
+Data Gleaner does not offer an Ads Transparency scraper at present, so this page gives no price or code for one.
 
 Once it is listed, a run from Python looks like this:
 
@@ -83,7 +83,7 @@ Not a general one. The Google Ads API does not cover it. Google's only official 
 Two tables: `creative_stats` (one row per ad, with advertiser, format, topic, first and last shown dates and impression ranges per region, and targeting categories) and `removed_creative_stats` (removed ads with the policy reason). It does not include creative images or ad text, and only covers the EEA and Turkey.
 
 **How do I find a Google advertiser ID?**
-Search the advertiser on adstransparency.google.com and copy the part of the page URL that starts with `AR`. A scraper that accepts company names, such as ours via `searchTerms`, resolves the ID for you.
+Search the advertiser on adstransparency.google.com and copy the part of the page URL that starts with `AR`. A scraper that accepts company names, for example via `searchTerms`, resolves the ID for you.
 
 **Can I download all of a competitor's Google ads?**
 For ads shown in Europe, query the BigQuery dataset by `advertiser_disclosed_name` or `advertiser_id` and export the result. For other regions the website has no download, so use a scraper API with the competitor's domain or advertiser ID.
@@ -121,7 +121,7 @@ For ads shown in Europe, query the BigQuery dataset by `advertiser_disclosed_nam
       "name": "How do I find a Google advertiser ID?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Search the advertiser on adstransparency.google.com and copy the part of the page URL that starts with AR. A scraper that accepts company names, such as ours via searchTerms, resolves the ID for you."
+        "text": "Search the advertiser on adstransparency.google.com and copy the part of the page URL that starts with AR. A scraper that accepts company names, for example via searchTerms, resolves the ID for you."
       }
     },
     {

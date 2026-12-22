@@ -7,7 +7,7 @@ description: "Monitor your brand on Weibo for a few dollars: Chinese keyword lis
 
 To monitor your brand on Weibo without an enterprise contract, run a daily keyword search for your brand's Chinese names, keep only the posts newer than your last run, rank them by likes, reposts and comments, and send the top ones through an LLM that labels sentiment and topic. The pieces are a keyword list, a scheduled scraper, a dedupe step and a short prompt. With a pay-per-post scraper at $3 per 1,000 posts, a daily run that collects 100 new posts costs about $0.30. This guide gives the setup, the code for the parts you can do for free, and the limits you should know before you rely on it.
 
-Disclosure: Data Gleaner, mentioned in the middle as one way to collect the posts, is us. The keyword method, the triage script and the sentiment pass work with any source of Weibo data.
+Data Gleaner publishes this page and does not offer a Weibo scraper at present.
 
 ## Why general social listening tools miss Weibo
 
@@ -86,16 +86,9 @@ for card in data["data"]["cards"]:
 
 Limits: a visitor without a login gets about 10 posts and no page 2, the endpoints are undocumented and can change without notice, and keyword search is not covered by this script. For free keyword search over a long range, open-source crawlers such as `weibo-search` exist, but they need the cookie of a logged-in Weibo account, which puts that account at risk and means refreshing the cookie by hand. Our [Weibo API in Python](weibo-api-python) guide covers those options in detail.
 
-## Step 2: collect mentions with a daily sinceDate run
+## Step 2: collect mentions with a daily run
 
-The cheap way to monitor is to run the same keyword list every day and ask only for what is new. The `sinceDate` field skips older posts, and the run stops once a page holds nothing newer, so you pay only for fresh posts.
-
-- It takes keywords in `searchQueries` (Chinese or English) and returns public posts newest first, up to about 1,000 per keyword.
-- Each post has the full text with HTML removed, an ISO 8601 timestamp, `likesCount`, `repostsCount`, `commentsCount`, images, video, the poster's `region`, the sending client in `source`, the `author` and the original post when it is a repost.
-- It costs $3 per 1,000 posts ($0.003 each), charged only for posts saved to the dataset, with platform usage included. You can set a maximum total charge and the run stops when it is reached.
-- Keyword search does not carry the author's follower count, bio or verified reason, so those are `null` unless you turn on `includeUserProfile`, which makes runs slower. Posts found through `userIds` include them.
-
-Schedule it with cron, GitHub Actions or Apify's own scheduler. Two points on correctness: Weibo shows time in Beijing time (`+08:00`), so a date without a timezone is read as a Beijing date; and starting each daily run from yesterday overlaps the previous run by a day, so keep the `id`s you have already stored and drop repeats. Within one run the Actor already returns each post once, even when several keywords match it. Weibo can also throttle guest access, so a run may return fewer posts than you asked for; the run log says why, and raising `requestDelaySeconds` or enabling a proxy helps.
+Collect new posts each day with your own script or a hosted Weibo scraper, and keep only posts newer than your last run. Weibo shows time in Beijing time (`+08:00`), so overlap each run by a day and de-duplicate on the post `id`. Data Gleaner does not offer a Weibo scraper at present, so this page gives no price or code for one.
 
 ## Step 3: triage by engagement and region
 
@@ -174,7 +167,6 @@ Treat the output as a first pass. Check a sample of 30 to 50 labels against your
 
 ## What this setup does not do
 
-- **Comments cost extra.** The Actor's `includeComments` switch adds top-level comments (hottest first) to each post, billed at $2 per 1,000 comments on top of the post price, and it makes runs slower. Turn it on for the shortlist rather than the whole daily run.
 - **History is capped per date range.** Each keyword stops at about 1,000 posts. To look back, set `sinceDate` and `untilDate` and run the keyword over several narrower periods, each up to that cap; for a large brand, a full year still takes many runs and will not be complete. Daily runs build your own archive going forward.
 - **No private or follower-only posts.** Only what a logged-out visitor can see.
 - **Gaps are possible.** Results come from Weibo's search, which can be throttled or incomplete, so treat counts as a sample of public posts, not a census.
@@ -189,7 +181,7 @@ Posts and profiles are personal data. You are responsible for a lawful basis and
 Make a list of Chinese names, product names and campaign hashtags, search each one daily, keep the posts newer than your last run, and review the ones with the most reposts, comments and likes. The code above does the collection, ranking and sentiment labelling.
 
 **How much does Weibo brand monitoring cost?**
-With a pay-per-post scraper at $3 per 1,000 posts, 100 new posts a day is about $0.30 a day, plus your own LLM cost for the sentiment pass. Enterprise social listening suites generally do not publish prices, so ask for a quote and compare it with your actual post volume.
+The cost is what your collection tool charges, plus your own LLM cost for the sentiment pass. Enterprise social listening suites generally do not publish prices, so ask for a quote and compare it with your actual post volume.
 
 **Can I monitor Weibo mentions for free?**
 Partly. Without a login you can read the first page of a public account's timeline, which suits watching your own or a competitor's account. Free keyword search across all posts needs an open-source crawler with a logged-in account's cookie, which carries account risk and manual upkeep.
@@ -227,7 +219,7 @@ Yes. Add a keyword group for each competitor and compare post counts, engagement
       "name": "How much does Weibo brand monitoring cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "With a pay-per-post scraper at $3 per 1,000 posts, 100 new posts a day is about $0.30 a day, plus your own LLM cost for the sentiment pass. Enterprise social listening suites generally do not publish prices, so ask for a quote and compare it with your actual post volume."
+        "text": "The cost is what your collection tool charges, plus your own LLM cost for the sentiment pass. Enterprise social listening suites generally do not publish prices, so ask for a quote and compare it with your actual post volume."
       }
     },
     {

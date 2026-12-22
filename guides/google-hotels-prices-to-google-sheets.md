@@ -7,7 +7,7 @@ description: "Put Google Hotels prices into Google Sheets on a schedule: an Apps
 
 To get Google Hotels prices into Google Sheets, run a scraper on a schedule and have an Apps Script append one dated row per hotel each day; no browser extension is needed. Sheets has no built-in function that reads Google Hotels, and Google Hotels has no export button, so something outside the sheet has to fetch the prices. This page covers three ways to do the Sheets half: an Apps Script that appends rows daily (the only one that keeps a history), `IMPORTDATA` for a quick snapshot, and Apify's scheduler with a Google Sheets Actor. It ends with a sheet layout that charts price history and shows the cheapest provider. For the tracking method itself, see the [price tracking guide](track-hotel-prices-google-hotels).
 
-Disclosure: Data Gleaner, mentioned in the second half as the source of the price data, is us. Google Sheets and Apps Script are free to use; the scraper that supplies the prices costs $0.003 per hotel.
+Data Gleaner publishes this page and does not offer a Google Hotels scraper at present.
 
 ## What a sheet can and cannot do on its own
 
@@ -15,7 +15,7 @@ Disclosure: Data Gleaner, mentioned in the second half as the source of the pric
 - **Prices belong to a stay.** A price is for one check-in date, one check-out date, a number of adults, a currency and a market. A history only makes sense if those stay fixed, so keep one stay per data tab.
 - **A formula shows the present; a history needs rows.** `IMPORTDATA` re-reads its URL, so the cells show whatever the file says now. To keep yesterday's prices, something has to append rows, which is what Method 1 does.
 
-Every method below uses the same price source: a scraper that returns one record per hotel with the lowest price and each booking site's offer. To write that part yourself, [the Python guide](scrape-google-hotels-python) has a plain-HTTP script. The Actor described later is the same thing as a hosted job, which lets Sheets call it with one web request.
+Data Gleaner does not offer a Google Hotels scraper at present, so this page gives no price or code for one. Each method below needs a price source: a scraper that returns one record per hotel with the lowest price and each booking site's offer. To write that part yourself, [the Python guide](scrape-google-hotels-python) has a plain-HTTP script.
 
 ## Method 1: an Apps Script that appends dated rows
 
@@ -70,15 +70,7 @@ With Method 1 the `Data` tab fills up by itself. Add a second tab called `Chart`
 
 A hotel name with an apostrophe breaks the query string above. Adjust the column letters if you add columns.
 
-## The Data Gleaner Actor
-
-It costs **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels pushed to the dataset. Tracking 20 hotels once a day for 30 days is 600 hotels, or $1.80. A 10-hotel test run costs $0.03. You also need a free Apify account and its API token.
-
-The input fields are `locations`, `hotelUrls`, `checkIn` and `checkOut` (`YYYY-MM-DD`), `adults` (1 to 8), `currency`, `maxHotelsPerLocation` (default 20), `includeDetails` (default on, and needed for provider offers), `minRating`, `hotelClass`, `minPrice`, `maxPrice`, `sortBy`, `language`, `countryCode`, `requestDelaySecs` and `proxyConfiguration`. To track specific hotels instead of a city, put their Google Hotels URLs or `entityId` values in `hotelUrls`.
-
-If you prefer to fetch the data from Python and write the sheet yourself:
-
-Limits: Google lists around 500 distinct hotels per query at most, prices differ by market (set `countryCode`), dates must be today or later, and at very high volume Google may start refusing requests, in which case you can enable `proxyConfiguration`. Reviews and room types are not included.
+Data Gleaner does not offer a Google Hotels scraper at present, so this page gives no price or code for one.
 
 ## FAQ
 
@@ -92,7 +84,7 @@ Append rows instead of refreshing a formula. A scheduled Apps Script that adds o
 No. The methods here run on Google's and Apify's servers on a schedule, so the sheet updates while your computer is off. Nothing has to be open in your browser.
 
 **What does it cost to track hotels in a sheet every day?**
-Google Sheets and Apps Script are free to use within Google's quotas. The prices come from the scraper, which costs $0.003 per hotel with Data Gleaner's Actor, so 20 hotels once a day for 30 days is $1.80. The Google Sheets Actor in Method 3 adds its own Apify platform usage.
+Google Sheets and Apps Script are free to use within Google's quotas. The prices come from a hosted scraper, billed at its publisher's price. The Google Sheets Actor in Method 3 adds its own Apify platform usage.
 
 **How do I find the cheapest booking site for each hotel?**
 Read the `cheapestProvider` field, which names the booking site with the lowest price for your dates, and write it in a column next to `lowestPrice`, as the script above does. For the full comparison, each record's `offers` list has every booking site Google shows with its per-night price, total price and link; it needs `includeDetails` on, which is the default.
@@ -103,7 +95,7 @@ The usual cause is a check-in date that has passed, because Google no longer pri
 ## Related guides
 
 - [How to track hotel prices on Google Hotels](track-hotel-prices-google-hotels): the free price tracking toggle, and when you need the prices as data.
-- [How to scrape Google Hotels with Python](scrape-google-hotels-python): the plain-HTTP script behind the Actor.
+- [How to scrape Google Hotels with Python](scrape-google-hotels-python): a plain-HTTP script.
 - [Google Sheets: extract email from a website URL](google-sheets-extract-email-from-website-url): another Sheets formula and Apify route.
 
 <!-- jsonld:auto -->
@@ -141,7 +133,7 @@ The usual cause is a check-in date that has passed, because Google no longer pri
       "name": "What does it cost to track hotels in a sheet every day?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Google Sheets and Apps Script are free to use within Google's quotas. The prices come from the scraper, which costs $0.003 per hotel with Data Gleaner's Actor, so 20 hotels once a day for 30 days is $1.80. The Google Sheets Actor in Method 3 adds its own Apify platform usage."
+        "text": "Google Sheets and Apps Script are free to use within Google's quotas. The prices come from a hosted scraper, billed at its publisher's price. The Google Sheets Actor in Method 3 adds its own Apify platform usage."
       }
     },
     {

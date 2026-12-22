@@ -141,7 +141,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
     print("  emails:", [e["value"] for e in item.get("emails") or []])
 ```
 
-Three sites cap this run at three billable results, at most about US$0.006. For whole lists of domains, see [contact and lead scrapers](../contact-and-lead-scrapers).
+Three sites cap this run at three billable results, at most about US$0.015. For whole lists of domains, see [contact and lead scrapers](../contact-and-lead-scrapers).
 
 ## Caveats
 

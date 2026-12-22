@@ -7,7 +7,7 @@ description: "How to find companies that just raised money from SEC Form D filin
 
 To find companies that just raised money, read the SEC's Form D filings. A US company that sells securities in a private raise files a Form D with the SEC within 15 days of the first sale, and the filing is public on EDGAR, usually the same day. It names the company, the amount sold, the number of investors, a phone number and the executives and directors. This guide shows three ways to read it: EDGAR's own search, a short Python script that uses EDGAR's daily index, and an API for when you want filtered rows with no code.
 
-Disclosure: Data Gleaner is us. The first two methods are free and need nothing from us.
+Data Gleaner publishes this page. The methods on it are free.
 
 ## What a Form D contains
 
@@ -93,7 +93,7 @@ Limits of this approach: you write and maintain the parsing, a day with no filin
 
 ## Method 3: an API that returns filtered rows
 
-Price: US$0.01 per filing that names an executive or director. A filing with no named person or usable phone, and any error row, is free. Ten qualified filings cost US$0.10.
+Data Gleaner does not offer a Form D Actor at present, so this page gives no price or code for one.
 
 Input for software and fintech companies in Texas and California that sold at least US$1 million in the last 14 days:
 
@@ -117,7 +117,7 @@ Run one of the public example tasks without writing any input:
 |---|---|
 | Check one company's filings | EDGAR full-text search |
 | A free daily list you will filter and enrich yourself | The Python script |
-| Recent raises by sector, state and size, as CSV, JSON or an agent tool call | The Actor |
+| Recent raises by sector, state and size, as CSV, JSON or an agent tool call | A hosted Form D scraper |
 | Years of history for analysis | SEC's quarterly Form D data sets |
 | Rounds that include named investors, valuations or press coverage | A funding database such as Crunchbase or PitchBook; Form D has none of these |
 
@@ -128,7 +128,7 @@ Form D is public record, but the people on it are individuals. Use the company-l
 ## FAQ
 
 **How do I find companies that recently raised money?**
-Filter SEC EDGAR for Form D filings in the last few days, drop the "Pooled Investment Fund" industry group, and read the amount sold, phone and named executives. The script above does it for free; the Actor does it with filters.
+Filter SEC EDGAR for Form D filings in the last few days, drop the "Pooled Investment Fund" industry group, and read the amount sold, phone and named executives. The script above does it for free.
 
 **How soon after a raise does the Form D appear?**
 The deadline is 15 days after the first sale, and many companies file near it, so a Form D can lag the closing by up to two weeks. Once filed, EDGAR shows it the same day.

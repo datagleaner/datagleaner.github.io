@@ -141,23 +141,9 @@ asyncio.run(main())
 
 每条评论里有 `content.message`（正文）、`like`（点赞）、`ctime`（时间戳）、`rcount`（回复数）、`member.uname`（昵称）和 `reply_control.location`（IP 属地，如"IP属地：上海"）。
 
-## 方法四：托管的 Bilibili Scraper（按条付费）
+## 方法四：托管的 Bilibili 爬虫
 
-它读取的弹幕来源就是上面的公开 XML，所以同样只有最近的一批弹幕，不含历史弹幕。评论同样受登录限制：不提供 `sessionCookie` 时每个视频约 3 到 4 条；填入你自己账号的 `SESSDATA` 才能拿到完整列表（这一路径我们自己还没有完整验证）。
-
-价格按实际返回的条数计：
-
-| 数据 | 价格 |
-|---|---|
-| 视频 | $8 / 1000 条 |
-| 评论（含回复） | $2 / 1000 条 |
-| 弹幕 | $0.50 / 1000 条 |
-
-例如 20 个视频、每个最多 1000 条弹幕：20 x $0.008 + 20,000 x $0.0005 = $10.16。
-
-用 Python 调用（抓指定视频的弹幕）：
-
-结果数据集里视频、评论、弹幕三类记录用 `type` 字段区分。每条弹幕带 `bvid`、`cid`、`part`、`timeInVideoSeconds`、`mode`、`fontSize`、`color`、`sentAt`、`senderHash` 和 `text`。按关键词批量抓时，把 `videoUrls` 换成 `searchKeywords`（如 `["露营装备"]`），用 `searchOrder: "dm"` 可以按弹幕数排序。它不下载视频文件，也不抓 UP 主的视频列表。
+Data Gleaner 目前不提供托管的 Bilibili 爬虫，本页不再给出它的价格和代码。
 
 ## 怎么选
 
@@ -166,7 +152,7 @@ asyncio.run(main())
 | 一两个视频的弹幕，存成表格 | 方法一的 XML 脚本 |
 | 在本地播放器里看弹幕 | XML 加 danmaku2ass 转 ASS |
 | 完整评论、历史弹幕，自己有账号 | bilibili-api-python 加 Cookie |
-| 几百个视频的弹幕和评论，定期跑，不想维护代码 | 托管的 Bilibili Scraper |
+| 几百个视频的弹幕和评论，定期跑，不想维护代码 | 托管的 Bilibili 爬虫 |
 
 ## 常见问题
 

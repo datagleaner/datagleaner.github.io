@@ -44,77 +44,7 @@ SEEK's search pages are public, so you can write a script that runs a search and
 
 ### 4. A hosted SEEK scraper you call through an API
 
-Several SEEK scrapers are listed on the Apify Store, each billed per result through your Apify account. You send a search and get back JSON or CSV, without writing or maintaining the scraper. Compare them on price per job, whether the full description is included at that price, and which filters they accept.
-
-**SEEK Jobs Scraper** (`seek-jobs-scraper`) searches seek.com.au or seek.co.nz by keyword and location, or takes SEEK search URLs you paste in. It can filter by category, work type, on-site/hybrid/remote, salary range and date listed, and returns one record per job with the full description, plus the applicant count and any emails or phone numbers written into the ad when SEEK shows them. It runs over plain HTTP, with no browser and no SEEK account. It costs **$0.80 per 1,000 jobs** ($0.0008 per job), full descriptions included, billed only for jobs returned. It is not listed on the Apify Store yet; it will appear on the [Data Gleaner Apify page](https://apify.com/datagleaner).
-<!-- TODO(store-link: seek-jobs-scraper) -->
-
-Once it is listed, this is how you would call it from Python:
-
-```bash
-pip install apify-client
-export APIFY_TOKEN=your_apify_token
-```
-
-Ten jobs cost under one cent. The main input fields are:
-
-| Field | Meaning |
-|---|---|
-| `keywords` | One search per keyword, for example `nurse` or `data analyst`. |
-| `country` | `AU` (seek.com.au, the default) or `NZ` (seek.co.nz). |
-| `location` | A place as SEEK writes it: `All Sydney NSW`, `Melbourne VIC 3000`, `Auckland`, `Remote`. Default is the whole country. A place SEEK does not recognise returns no jobs. |
-| `locations` | Several places in one run, one search per keyword and place, for example `["Sydney NSW", "Melbourne VIC"]`. Overrides `location`. |
-| `startUrls` | SEEK search result URLs; the keyword, location and filters are read from the URL. |
-| `workType` | Any of `fullTime`, `partTime`, `contract`, `casual`. |
-| `workArrangement` | Any of `onSite`, `hybrid`, `remote`. |
-| `classification` | SEEK category IDs, for example `6281` for Information & Communication Technology or `1211` for Healthcare & Medical. |
-| `dateRange` | Listed within the last `1`, `3`, `7`, `14` or `31` days. |
-| `salaryMin`, `salaryMax`, `salaryType` | SEEK's own salary filter, `annual`, `monthly` or `hourly`. It also keeps ads that show no salary. |
-| `sortBy` | `relevance` or `date`. |
-| `maxJobsPerSearch` | Cap per keyword or URL, default 100, maximum 500. This is also your cost cap. |
-| `includeKeywords`, `excludeKeywords` | Keep only jobs whose title, company, teaser or description mention one of these terms, or drop jobs that do. Dropped jobs are not charged. |
-| `includeDetails` | Full description, expiry date, screening questions, applicant count and contacts written into the ad. On by default, same price either way. |
-
-## Fields returned
-
-One record per job ad. This is an illustrative record, shortened:
-
-```json
-{
-  "jobId": "95047618",
-  "url": "https://www.seek.com.au/job/95047618",
-  "title": "Registered Nurse, Sleep Disorders Unit",
-  "companyName": "Example Hospital Group",
-  "location": "Kogarah, Sydney NSW",
-  "suburb": "Kogarah",
-  "city": "Sydney",
-  "state": "NSW",
-  "postcode": "2217",
-  "classification": "Healthcare & Medical",
-  "subClassification": "Nursing - General Medical & Surgical",
-  "workType": "Part time",
-  "workArrangement": "onSite",
-  "salaryLabel": "$45 – $50 per hour",
-  "salaryMin": 45,
-  "salaryMax": 50,
-  "salaryPeriod": "hour",
-  "currency": "AUD",
-  "listedAt": "2026-10-08T23:07:29Z",
-  "expiresAt": "2026-11-08T12:59:59.999Z",
-  "bulletPoints": ["Flexible roster", "Career growth"],
-  "teaser": "Part-time role with career growth.",
-  "descriptionText": "About the role\n...",
-  "applicationQuestions": ["How many years' experience do you have as a nurse?"],
-  "applicantCount": 3,
-  "applicantVolumeLabel": "Low application volume",
-  "extractedEmails": ["recruiter@example.com"],
-  "searchKeywords": "nurse",
-  "country": "AU",
-  "scrapedAt": "2026-10-09T05:00:00+00:00"
-}
-```
-
-Records also carry `advertiserId`, `advertiserName`, `descriptionHtml`, `isFeatured`, `isPromoted`, the share of applicants who attached a resume or cover letter, phone numbers and links from the ad, and the search that found them. Fields SEEK does not publish for a job are `null`: many ads show no salary, and private advertisers hide the company name. `salaryMin` and `salaryMax` are filled only when the salary text holds exactly one amount or range, so "Competitive" gives `null`. Applicant counts appear only on ads where SEEK shows them, and apply links are not in the data; the job `url` opens the ad.
+Data Gleaner does not offer a SEEK scraper at present, so this page gives no price or code for one.
 
 ## Using SEEK data for labour-market research
 
@@ -135,7 +65,7 @@ Job ads are a fast, fine-grained signal of hiring demand, but they are not a cen
 | Posting your clients' jobs to SEEK from your software | The official SEEK API, after SEEK approves your integration |
 | Monthly job ad trends by occupation or region, free | Internet Vacancy Index (AU), Jobs Online (NZ), SEEK Employment Report |
 | A few searches you read yourself | SEEK website with saved-search email alerts |
-| Ad-level data (titles, employers, salary text, descriptions) without maintaining code | A hosted SEEK scraper on Apify, such as ours or the others listed there |
+| Ad-level data (titles, employers, salary text, descriptions) without maintaining code | A hosted SEEK scraper on the Apify Store |
 | Full control and no fees, and you will maintain it | Your own scraper, within SEEK's terms |
 
 ## FAQ
@@ -150,7 +80,7 @@ Software providers request access through the Integration Request form on develo
 Not from SEEK's website. A scraper returns the results as JSON or CSV; on Apify, any run's dataset can be downloaded as CSV or Excel.
 
 **Does this work for SEEK New Zealand?**
-The official SEEK API covers both markets for hirers. For listings data, our scraper takes `country: "NZ"` or a seek.co.nz search URL.
+The official SEEK API covers both markets for hirers.
 
 **How many jobs can I get from one SEEK search?**
 SEEK serves at most about 500 results per search. To cover more, split the search by location, category, work type or date range, or collect new ads daily.
@@ -195,7 +125,7 @@ SEEK serves at most about 500 results per search. To cover more, split the searc
       "name": "Does this work for SEEK New Zealand?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The official SEEK API covers both markets for hirers. For listings data, our scraper takes country: \"NZ\" or a seek.co.nz search URL."
+        "text": "The official SEEK API covers both markets for hirers."
       }
     },
     {

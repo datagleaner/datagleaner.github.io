@@ -7,7 +7,7 @@ description: "How to find Bilibili KOLs without an agency: search niche keywords
 
 To find Bilibili influencers (KOLs, in Chinese marketing language) without an agency, search your niche keywords on Bilibili, sort the results by views, and group the videos by uploader. Then rank the uploaders by total views, by favourites and coins per view, and by how recently they posted, and read the comments under their videos to check that the audience matches your customer. The output is a ranked shortlist in a CSV file. This page gives a working Python script for the free route, the limits you will hit, and a hosted option that returns the same data (plus coins and comments) when you do not want to maintain code.
 
-Disclosure: Data Gleaner, mentioned at the end as one option, is us. Every other method on this page is free and needs no account.
+Data Gleaner publishes this page and does not offer a Bilibili scraper at present.
 
 ## What a shortlist needs, and what Bilibili shows
 
@@ -112,18 +112,9 @@ Views do not tell you who is watching. Comments do, in two ways: what viewers sa
 - **Not a measure of sales.** High views do not mean a creator converts for your product, and creators differ in whether they take brand work. Contacting them, agreeing terms and checking disclosure rules for sponsored content are outside this method.
 - **Terms and privacy.** Check Bilibili's terms of service, and treat commenters as real people when you store their words.
 
-## Option: Data Gleaner Bilibili Scraper
+## Option: a hosted Bilibili scraper
 
-What it does, from its documentation:
-
-- Searches videos by keyword (`searchKeywords`), ordered by relevance, most views, newest, most danmaku, most favourites or most comments (`searchOrder`: `totalrank`, `click`, `pubdate`, `dm`, `stow`, `scores`), up to 1,000 videos per keyword (`maxItems`).
-- Can limit results by length (`durationFilter`) and by publish date (`publishedAfter`, `publishedBefore`, including a relative window such as `7 days`), which helps to find creators who are active now.
-- Returns per video the title, tags, publish time, `stats` (views, likes, favorites, danmaku, comments, plus `coins` and `shares` when `enrichSearchResults` is on) and the `owner` (`mid` and `name`), so you can group by uploader as in the script above.
-- Can also fetch comments for every video (`includeComments`, `maxCommentsPerVideo`, `commentSort`), each with its text, likes and `ipLocation`.
-- Costs US$8 per 1,000 videos and US$2 per 1,000 comments, charged only for items delivered. For example, 300 videos is US$2.40, and 30 videos with the roughly 4 top comments an anonymous request returns is about US$0.24 more.
-- Uses plain HTTP, no browser, and needs no login. It does not include an uploader's own video list, so the posting-frequency limit above applies here too.
-
-Add `"includeComments": True` and `"maxCommentsPerVideo": 20` to `run_input` to read comments in the same run, or pass the BV ids of your shortlisted videos in `videoUrls` for a second, comments-only pass. You can also export the dataset as CSV or Excel from the Apify Console instead of writing code.
+Data Gleaner does not offer a Bilibili scraper at present, so this page gives no price or code for one.
 
 ## FAQ
 
@@ -137,10 +128,10 @@ KOL stands for key opinion leader, the term Chinese marketing uses for an influe
 Total and average views show reach. Favourites and coins per 1,000 views show how much viewers valued the content, which is more telling than views alone. The latest relevant video date shows whether the creator is active. Comments show whether the audience matches your customer. No single number replaces watching a few of their videos.
 
 **Can I get a creator's follower count from Bilibili search?**
-Not from the search results used here, and the Data Gleaner Actor does not return follower counts either. Followers are shown on the creator's profile page, which you can open yourself for each shortlisted name. Views on recent videos show current reach better than a follower count does.
+Not from the search results used here. Followers are shown on the creator's profile page, which you can open yourself for each shortlisted name. Views on recent videos show current reach better than a follower count does.
 
 **How much does it cost to build a shortlist this way?**
-The Python route is free apart from your time. With the Actor above, videos cost US$8 per 1,000 and comments US$2 per 1,000, so a 300-video search costs US$2.40.
+The Python route is free apart from your time.
 
 **Can I contact the creators from this data?**
 The data identifies each creator by name and user id, not by email or other contact details. Reach them through their Bilibili profile and messages, or through the contact method they list there. Sponsored content in China carries its own disclosure and advertising rules, so check those before you commission anything. This page is not legal advice.
@@ -186,7 +177,7 @@ The data identifies each creator by name and user id, not by email or other cont
       "name": "Can I get a creator's follower count from Bilibili search?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not from the search results used here, and the Data Gleaner Actor does not return follower counts either. Followers are shown on the creator's profile page, which you can open yourself for each shortlisted name. Views on recent videos show current reach better than a follower count does."
+        "text": "Not from the search results used here. Followers are shown on the creator's profile page, which you can open yourself for each shortlisted name. Views on recent videos show current reach better than a follower count does."
       }
     },
     {
@@ -194,7 +185,7 @@ The data identifies each creator by name and user id, not by email or other cont
       "name": "How much does it cost to build a shortlist this way?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Python route is free apart from your time. With the Actor above, videos cost US$8 per 1,000 and comments US$2 per 1,000, so a 300-video search costs US$2.40."
+        "text": "The Python route is free apart from your time."
       }
     },
     {

@@ -129,17 +129,17 @@ The field names come from the Actor's input schema. `maxPagesPerSite` is 1 to 30
 
 ## What it costs
 
-The Actor charges US$0.002 per website where at least one email is found. Sites with no email, unreachable sites, sites blocked by robots.txt and invalid URLs are free, so you pay only for rows that fill column B.
+The Actor charges US$0.005 per website where at least one email is found. Sites with no email, unreachable sites, sites blocked by robots.txt and invalid URLs are free, so you pay only for rows that fill column B.
 
 | Sites in column A | Sites with an email found | Cost |
 | --- | --- | --- |
-| 100 | 40 | US$0.08 |
-| 500 | 200 | US$0.40 |
-| 1,000 | 400 | US$0.80 |
-| 1,000 | 1,000 (best case) | US$2.00 |
-| 10,000 | 4,000 | US$8.00 |
+| 100 | 40 | US$0.20 |
+| 500 | 200 | US$1.00 |
+| 1,000 | 400 | US$2.00 |
+| 1,000 | 1,000 (best case) | US$5.00 |
+| 10,000 | 4,000 | US$20.00 |
 
-The "40%" hit rate is an assumption for illustration; the real rate depends on your niche and country, so run 100 rows first and count column B. Apify's monthly free credit applies before you pay anything. In our 5-domain test, 2 sites returned an email, so only those 2 were billed (US$0.004).
+The "40%" hit rate is an assumption for illustration; the real rate depends on your niche and country, so run 100 rows first and count column B. Apify's monthly free credit applies before you pay anything. In our 5-domain test, 2 sites returned an email, so only those 2 were billed (US$0.01 at the current Free-plan price).
 
 ## Test result
 
@@ -180,7 +180,7 @@ This guide uses a script instead of an add-on, so you can read all of the code a
 Yes, for simple pages: `UrlFetchApp.fetch(url)` plus a regular expression finds `mailto:` links, but it reads one page, does not run JavaScript and often gets blocked. The [IMPORTXML formula guide](google-sheets-extract-email-from-website-url) covers the no-script options.
 
 **What does it cost to find emails for 1,000 websites?**
-Up to US$2.00, and less in practice, because only sites where an email is found are billed (US$0.002 each).
+Up to US$5.00, and less in practice, because only sites where an email is found are billed (US$0.005 each).
 
 **Why are some rows empty?**
 The site published no email in the pages read, blocked the request, was unreachable or has a bad URL. Column F says which.
@@ -219,7 +219,7 @@ The site published no email in the pages read, blocked the request, was unreacha
       "name": "What does it cost to find emails for 1,000 websites?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Up to US$2.00, and less in practice, because only sites where an email is found are billed at US$0.002 each."
+        "text": "Up to US$5.00, and less in practice, because only sites where an email is found are billed at US$0.005 each."
       }
     },
     {

@@ -55,7 +55,7 @@ We read each Actor's current Store pricing from Apify's public Store API on 22 D
 | santamaria-automations/website-email-scraper | per page visited ($0.001) plus start fee | $1.00 per page read |
 | automation-lab/website-contact-finder | per site scanned ($0.0009) plus $0.033 start | $0.90 plus start |
 | tidytools/website-contact-extractor | per site processed | $2.00 (Gold $1.60) |
-| datagleaner/website-contact-details-scraper (our deeper scraper) | per site with an email | $5.00 (Gold $2.80) |
+| datagleaner/website-contact-details-scraper (our deeper scraper) | per site with an email | $5.00 (Gold $3.50 from 24 December 2026) |
 | aitorsm/email-extractor | per result | $6.00 (Gold $3.50) |
 | thenetaji/website-email-scraper | per dataset item | $5.00 (Gold $2.00) |
 | jurassic_jove/website-email-extractor | per site with an email | $20.00 (Gold $12.00) |
@@ -64,7 +64,7 @@ On the date above, among the Actors in this table, ours has the lowest per-site 
 
 ## When to use our deeper contact scraper instead
 
-The budget Actor is deliberately shallow: homepage plus one contact page, plain HTTP, no JavaScript, role inboxes only. If you need any of the following, use the [Website Contact Details Scraper](https://apify.com/datagleaner/website-contact-details-scraper) (from $2.80 per 1,000 sites with an email):
+The budget Actor is deliberately shallow: homepage plus one contact page, plain HTTP, no JavaScript, role inboxes only. If you need any of the following, use the [Website Contact Details Scraper](https://apify.com/datagleaner/website-contact-details-scraper) ($5 per 1,000 sites with an email on the Free plan):
 
 - more pages crawled, contact-form links, social profiles and WhatsApp numbers;
 - company names as input instead of URLs;

@@ -7,7 +7,7 @@ description: "Weibo sentiment analysis in Python end to end: collect posts with 
 
 To run sentiment analysis on Weibo in Python, collect the posts for a keyword with their timestamp, province and like counts, clean the text, then score each post twice: once with SnowNLP, which is fast but was trained mainly on shopping reviews, and once with a Chinese BERT-family classifier from Hugging Face, which is slower and usually reads informal text better. Use jieba to segment the text for word counts and for reading what drives a score. Group the scores by day and province in pandas and chart them. This guide gives a script for each stage and states the limits of each model, because a sentiment number from the wrong model looks exactly as confident as one from the right model.
 
-Disclosure: Data Gleaner, mentioned near the end as one way to collect the posts, is us. Every library and model on this page is free, and the analysis works on Weibo data from any source.
+Data Gleaner publishes this page and does not offer a Weibo scraper at present.
 
 ## The pipeline
 
@@ -190,13 +190,9 @@ The minimum of 20 posts per province is a judgment call: with five posts, one an
 - **Weibo users are not the population**, and a capped keyword search is a sample. A result describes the posts you collected, not China.
 - **Sarcasm and in-group slang defeat every model here.** Read the lowest and highest scored posts on every run.
 
-## Option: collect the posts with the Data Gleaner Weibo scraper
+## Option: collect the posts with a hosted scraper
 
-Its main limit is your sample size: Weibo serves about 1,000 posts per keyword search, however large the topic. For more, split the topic into narrower keywords, or collect one date range at a time with `sinceDate` and `untilDate`. Only public posts are returned. Weibo can also throttle its guest access, so a run can return fewer posts than requested. To score the replies under posts as well, set `includeComments` (and `maxCommentsPerPost`): each post then carries a `comments` list with `text`, `likesCount` and `region`, billed at $2 per 1,000 comments.
-
-The input fields used here are `searchQueries`, `maxItemsPerQuery`, `sinceDate` and `untilDate`. This script saves the dataset in the `posts.json` format the analysis reads:
-
-This run costs at most $3: `max_total_charge_usd` stops it there even if you later raise `maxItemsPerQuery` or add keywords.
+Data Gleaner does not offer a Weibo scraper at present, so this page gives no price or code for one.
 
 ## FAQ
 
@@ -208,7 +204,7 @@ This run costs at most $3: `max_total_charge_usd` stops it there even if you lat
 
 **Do I need jieba if I use SnowNLP or BERT?** Not for scoring: SnowNLP segments internally and the BERT tokenizer works on characters. You need jieba for word frequency, keyword extraction, topic modelling and for explaining which words appear in the lowest-scoring posts. Add your brand names with `jieba.add_word` so they are not split.
 
-**How do I get the province of a Weibo post?** Weibo displays where a post was sent from, and a scraper can read it into a field. In the Data Gleaner Actor it is `region`. It is not where the person lives, and some posts have none, so drop empty values from a regional chart.
+**How do I get the province of a Weibo post?** Weibo displays where a post was sent from, and a scraper can read it into a field. Some scrapers call the field `region`. It is not where the person lives, and some posts have none, so drop empty values from a regional chart.
 
 **Can I use this for academic research?** Yes as a method, but record how you collected the posts (keyword, date range, tool, collection date), validate the sentiment model against hand-labelled data and report its accuracy. Posts are personal data, so follow your ethics board, the platform's terms and laws such as China's PIPL or the GDPR that apply to you. This is not legal advice.
 
@@ -260,7 +256,7 @@ This run costs at most $3: `max_total_charge_usd` stops it there even if you lat
       "name": "How do I get the province of a Weibo post?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Weibo displays where a post was sent from, and a scraper can read it into a field. In the Data Gleaner Actor it is region. It is not where the person lives, and some posts have none, so drop empty values from a regional chart."
+        "text": "Weibo displays where a post was sent from, and a scraper can read it into a field. Some scrapers call the field region. It is not where the person lives, and some posts have none, so drop empty values from a regional chart."
       }
     },
     {

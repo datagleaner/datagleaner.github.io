@@ -74,11 +74,10 @@ These Actors charge only when they find something: a website with no email costs
 | Company Leadership & Team Page Scraper | Company domains | Every named person on the company's own team, about, leadership and Impressum pages, with job title, seniority, LinkedIn link and published email; it never guesses an email | US$0.008 per person | [team-page-contacts](https://apify.com/datagleaner/team-page-contacts) |
 | Company Enrichment by Domain | Company domains or URLs | Company name, description, logo, the official social profiles the site itself claims (LinkedIn company page, X, Facebook, Instagram, YouTube, TikTok, GitHub), general email and phone, address, founding date and tech hints | US$0.002 per enriched company (US$2.00 per 1,000) | [company-enrichment-by-domain](https://apify.com/datagleaner/company-enrichment-by-domain) |
 
-**Company Contact Details & Website Email Finder** reads the home page and up to `maxPagesPerSite` pages per site (default 8, up to 30): contact, about, impressum or legal notice, team and company profile pages, including Japanese, Chinese, German, French, Spanish and Italian equivalents. It decodes obfuscated forms such as `name [at] domain [dot] com` and Cloudflare-protected addresses, stays on the same domain and respects `robots.txt` by default. Worked example from its README: 1,000 websites, of which about 60% have an email, costs 600 x US$0.002 = US$1.20.
+**Company Contact Details & Website Email Finder** reads the home page and up to `maxPagesPerSite` pages per site (default 8, up to 30): contact, about, impressum or legal notice, team and company profile pages, including Japanese, Chinese, German, French, Spanish and Italian equivalents. It decodes obfuscated forms such as `name [at] domain [dot] com` and Cloudflare-protected addresses, stays on the same domain and respects `robots.txt` by default. Worked example from its README: 1,000 websites, of which about 60% have an email, costs 600 x US$0.005 = US$3.00.
 
-**Company Leadership & Team Page Scraper** finds each domain's team, about, leadership and Impressum pages and reads schema.org Person data, team cards and German-language legal-notice titles such as Geschäftsführer. It returns people most senior first and lets you filter by `seniority`; people you filter out are not billed. Worked example from its README: 500 domains averaging 6 people each cost 3,000 x US$0.002 = US$6.
+**Company Leadership & Team Page Scraper** finds each domain's team, about, leadership and Impressum pages and reads schema.org Person data, team cards and German-language legal-notice titles such as Geschäftsführer. It returns people most senior first and lets you filter by `seniority`; people you filter out are not billed. Worked example from its README: 500 domains averaging 6 people each cost 3,000 x US$0.008 = US$24.
 
-**Researcher Email Finder** searches PubMed (or Europe PMC) for a topic and returns each researcher whose email is printed in a paper, with affiliation, ORCID and the papers that carried the address. Worked example from its README: three topics with `maxResearchers: 150` cost 150 x US$0.005 = US$0.75.
 
 **Company Enrichment by Domain** reads a domain's home page and up to two linked contact and about pages, using the site's own schema.org data. It is a light, public-pages alternative to a firmographic database: it has no employee counts, revenue or funding, and it returns a general inbox, not a named person. Unreachable, parked and empty domains are free. See [Clearbit alternatives](guides/clearbit-alternative-company-enrichment-by-domain). Example tasks you can run as they are: [enrich a list of domains clearbit alternative](https://apify.com/datagleaner/company-enrichment-by-domain/enrich-a-list-of-domains-clearbit-alternative), [company tech stack and socials from domain](https://apify.com/datagleaner/company-enrichment-by-domain/company-tech-stack-and-socials-from-domain), [crm lead enrichment logo description contacts](https://apify.com/datagleaner/company-enrichment-by-domain/crm-lead-enrichment-logo-description-contacts).
 
@@ -86,9 +85,7 @@ These Actors charge only when they find something: a website with no email costs
 
 - **Sales and lead generation:** a list of company domains from a CRM export or a directory becomes rows of emails, phones and LinkedIn pages.
 - **CRM enrichment:** filling in missing contact fields and checking that published details are still current.
-- **Influencer and sponsorship outreach:** bring your channel list, filter by subscriber range and country, keep only channels with a public email.
-- **Agency, partner and developer outreach:** Shopify agencies by country, and the leadership of a target account list.
-- **Life-science sales and recruiting:** researchers on a topic, with the email they published and their affiliation.
+- **Account research:** the leadership of a target account list, from each company's own team page.
 - **AI agents:** an agent asked to "find the contact email for these companies" calls one tool and gets structured rows with sources it can cite.
 
 ### Python quick start
@@ -120,7 +117,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
     print("  linkedin:", [s["url"] for s in (item.get("socials") or {}).get("linkedin", [])])
 ```
 
-Three sites cap this run at three billable items, at most about US$0.006. Each row has a `status` of `ok`, `noContacts`, `unreachable`, `blockedByRobots`, `invalidUrl` or `error`; only rows where at least one email was found are charged, and rows with only phones, socials or a contact form are free.
+Three sites cap this run at three billable items, at most about US$0.015. Each row has a `status` of `ok`, `noContacts`, `unreachable`, `blockedByRobots`, `invalidUrl` or `error`; only rows where at least one email was found are charged, and rows with only phones, socials or a contact form are free.
 
 ### Use from an AI agent through Apify MCP
 
@@ -270,12 +267,12 @@ No login. For a normal list, no proxy either; the Actors run without one by defa
           "offers": [
             {
               "@type": "Offer",
-              "price": "0.002",
+              "price": "0.005",
               "priceCurrency": "USD",
               "description": "US$0.005 per website with an email",
               "priceSpecification": {
                 "@type": "UnitPriceSpecification",
-                "price": "0.002",
+                "price": "0.005",
                 "priceCurrency": "USD",
                 "referenceQuantity": {
                   "@type": "QuantitativeValue",
@@ -304,12 +301,12 @@ No login. For a normal list, no proxy either; the Actors run without one by defa
           "offers": [
             {
               "@type": "Offer",
-              "price": "0.002",
+              "price": "0.008",
               "priceCurrency": "USD",
               "description": "US$0.008 per person",
               "priceSpecification": {
                 "@type": "UnitPriceSpecification",
-                "price": "0.002",
+                "price": "0.008",
                 "priceCurrency": "USD",
                 "referenceQuantity": {
                   "@type": "QuantitativeValue",

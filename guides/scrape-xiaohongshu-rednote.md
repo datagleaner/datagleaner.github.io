@@ -104,17 +104,7 @@ Hosted scrapers run on someone else's servers and return JSON, CSV or Excel thro
 - **Price per result,** and whether profiles and failed pages count.
 - **The documented limits.** The guest limits in the table above apply to every no-login scraper, because Xiaohongshu sets them.
 
-### Our Xiaohongshu (RedNote) Scraper
-
-It reads only public pages, with no Xiaohongshu account, login or cookies:
-
-- **Note links** (with `xsec_token`): title, full text, tags, image URLs, video length, like, collect, comment and share counts, and publish time.
-- **Discovery feeds:** recommended plus ten categories (fashion, food, beauty, film and TV, career, relationships, home, gaming, travel, fitness). Feed notes can optionally be expanded into full notes, one extra request each.
-- **Profiles:** nickname, RED ID, bio, IP location, gender, followers, following, likes and collects, note count, plus the newest notes (up to about 30) as cards.
-
-Counts like "1.7万" come back as numbers. The price is **$0.003 per note**, and each profile record also counts as one note, so 1,000 feed notes cost $3.00. It waits 3 seconds between requests by default, so expanding 100 feed notes into full notes takes about 5 minutes.
-
-What it does not do: keyword search, comments, or expanding a profile's notes into full notes. If Xiaohongshu puts up a login wall during a run, the run stops with a message and keeps what it already saved.
+Data Gleaner does not offer a Xiaohongshu scraper at present, so this page gives no price or code for one.
 
 ## Which route to use
 

@@ -7,7 +7,7 @@ description: "A free or near-free hotel rate shopper for independent hotels: sho
 
 A small hotel can rate shop for free on Google Hotels, which shows each competitor's price on every booking site for the dates you set. Check five to ten competitors for fixed stay dates, save one row per hotel, per site, per day in a sheet, and a pivot of your rate against the compset median answers the daily question: am I priced above or below my market for this night? By hand it costs nothing; automated with the script below it costs a few dollars a month. This page covers the manual route, a vendor's free plan, your own free script, a hosted daily shop with the pivot, and when a paid revenue management system (RMS) is worth the money.
 
-Disclosure: Data Gleaner, the hosted scraper described in the middle of this page, is us. The manual method and the pivot work without it, and the spreadsheet part is free whatever you use to collect prices.
+Data Gleaner publishes this page and does not offer a Google Hotels scraper at present.
 
 ## What a rate shop has to do
 
@@ -36,44 +36,9 @@ Some rate-shopping vendors have a free tier. Hotel Price Reporter [announced a f
 
 The prices on Google Hotels come from internal calls that you can make with plain HTTP in Python, with no browser. The full working code, and its honest limits (an undocumented endpoint, possible blocks from cloud IPs, consent pages), are in [scrape Google Hotels with Python](scrape-google-hotels-python). That guide prices one hotel across several dates, so a compset shop is a loop over your hotels as well as your stay dates. You own the code and pay nothing, and you also own the fixing when the endpoint changes. For a small hotel team that is the real cost, so read that guide's limits before you commit.
 
-## Option 4: the Data Gleaner Google Hotels Scraper
+## Option 4: a hosted Google Hotels scraper
 
-From its documentation:
-
-- **Price:** pay per result, **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels pushed to the dataset. A 10-hotel test run costs $0.03.
-- **Dates are per run.** `checkIn` and `checkOut` are single values for a run, so each stay date is one run.
-- **`pricesForDates`** is `true` when Google priced the exact dates you asked for. A hotel with no availability on those dates is still returned, with `lowestPrice: null` and empty `offers`.
-- **Providers differ by market.** Set `countryCode` to the market your guests book from.
-- **Not in this version:** reviews and room types. You get the prices Google Hotels shows, not your competitors' internal rate plans or room-by-room matching.
-
-### What it costs for a daily shop
-
-The cost is hotels times stay dates times days. Count your own hotel too, because the pivot needs your rate beside the compset:
-
-| Hotels shopped | Stay dates | Days | Hotel results | Cost at $0.003 |
-|---|---|---|---|---|
-| You + 5 competitors | 1 | 30 | 180 | $0.54 |
-| You + 5 competitors | 3 | 30 | 540 | $1.62 |
-| You + 9 competitors | 3 | 30 | 900 | $2.70 |
-
-That is the Actor's per-result price. Check your Apify plan page for anything else on your account.
-
-### Step 1: collect the hotel URLs
-
-Search each hotel by name on Google Hotels, open its page and copy the address from the browser bar. It has the form `https://www.google.com/travel/hotels/entity/Ch...`, and the part after `entity/` is the `entityId`. Do this once for your own hotel and for each competitor, and keep the list in a file.
-
-### Step 2: the daily script
-
-This script runs the Actor once per stay date for your hotel list and appends one row per hotel and booking site to `rates.csv`. It uses the input fields `hotelUrls`, `checkIn`, `checkOut`, `adults`, `currency`, `countryCode` and `includeDetails`. Set `APIFY_TOKEN` in your environment (you need a free Apify account for the token), fill in the `entityId` values, and keep your own hotel first.
-
-`NIGHTS = 1` is a choice: use the length of stay your guests usually book, and keep it the same every day. If you prefer no code for the collection step, open the Actor in the Apify Console, paste the hotel URLs into the "Hotel URLs or entity IDs" input, set the dates, and export the dataset as CSV or Excel.
-
-### Step 3: schedule it
-
-Pick one:
-
-- **cron or Task Scheduler.** Run the script once a day on any computer or small server that is on at that hour. A crontab line for 06:00 daily: `0 6 * * * cd /path/to/rateshop && python rateshop.py`.
-- **Apify Schedules.** Apify requires an Actor to have run at least once before it can be scheduled. Then open **Schedules** in the Console and click **Create new**, open the **Schedule setup** card, click **Add**, select **Actor**, choose the Actor, set its input, and click **Enable** (new schedules start disabled). Schedules use a cron expression, and `@daily` is accepted. One schedule can hold up to 10 Actor entries, so each stay date can have its own entry with its own input. This route leaves the results in Apify datasets, so you export them to your sheet yourself; it does not write `rates.csv` for you.
+Data Gleaner does not offer a Google Hotels scraper at present, so this page gives no price or code for one.
 
 ### Step 4: the pivot, my rate against the compset median
 
@@ -132,8 +97,6 @@ It is any way of collecting competitors' room prices for fixed dates without a s
 **How many competitors should be in my compset?**
 Five to ten, picked by location, star class and the guests you compete for. The PriceLabs guide to rate shopping recommends a set of 5 to 15 hotels, and bigger sets mostly add hotels that are not your real competitors. More hotels also raise the cost of a scraper, which charges per hotel result.
 
-**How much does a daily rate shop cost with Google Hotels Scraper?**
-$0.003 per hotel result. For your hotel plus five competitors, three stay dates and 30 days, that is 540 results, or $1.62 a month; for your hotel plus nine competitors it is $2.70. The cost scales with hotels times stay dates times days, so dropping a stay date or a hotel cuts it in proportion.
 
 **Can I see every OTA's price, not just the lowest?**
 Yes. With details on, which is the default, each hotel record has an `offers` list with the provider, price per night, total price and link for every booking site Google Hotels lists for that hotel in your market. The script above stores one row per site so you can compare channels.
@@ -170,14 +133,6 @@ For a small property that sets its own rates, a daily sheet is often enough to s
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Five to ten, picked by location, star class and the guests you compete for. The PriceLabs guide to rate shopping recommends a set of 5 to 15 hotels, and bigger sets mostly add hotels that are not your real competitors. More hotels also raise the cost of a scraper, which charges per hotel result."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much does a daily rate shop cost with Google Hotels Scraper?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "$0.003 per hotel result. For your hotel plus five competitors, three stay dates and 30 days, that is 540 results, or $1.62 a month; for your hotel plus nine competitors it is $2.70. The cost scales with hotels times stay dates times days, so dropping a stay date or a hotel cuts it in proportion."
       }
     },
     {

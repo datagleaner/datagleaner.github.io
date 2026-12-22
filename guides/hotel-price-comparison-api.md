@@ -7,7 +7,7 @@ description: "Booking.com, Expedia and Agoda APIs are partner-only. How to get h
 
 There is no open hotel price comparison API that returns Booking.com, Expedia and Agoda prices side by side. Each of those companies offers its own API only through an approved partner or affiliate program, and that API returns that company's own rates, not its competitors'. The practical way to get several booking sites' prices for the same hotel and dates as JSON is Google Hotels, which shows a list of providers with a price each. Google has no public API for reading that list, so you read it with a SERP API or a hosted scraper. Below: why the OTA APIs do not fit comparison, free Python that turns provider offers into a cheapest-provider and rate-parity table, and a pay-per-result scraper you can call from Python or an AI agent.
 
-Disclosure: Data Gleaner, mentioned further down as one option, is us. The analysis code in the first half works on data from any source and needs no account.
+Data Gleaner publishes this page and does not offer a Google Hotels scraper at present.
 
 ## Why the OTA APIs do not work for comparison
 
@@ -109,34 +109,9 @@ Limits of this approach: it compares per-night prices as Google lists them, a ho
 
 The [track hotel prices guide](track-hotel-prices-google-hotels) covers the do-it-yourself and SERP routes in more detail.
 
-## Data Gleaner Google Hotels Scraper as one option
+## A hosted Google Hotels scraper
 
-Disclosure: Data Gleaner is us.
-
-Pricing: **$3.00 per 1,000 hotels** ($0.003 per hotel), billed only for hotels written to the dataset, with no monthly plan. A 10-hotel test run costs $0.03, and 5 cities at 100 hotels each costs $1.50. You need an Apify account and your API token.
-
-Input fields used for comparison:
-
-- `locations`: free text such as `Tokyo`, `Paris 8e` or `hostels in Berlin`.
-- `hotelUrls`: Google Hotels hotel URLs or an `entityId` from an earlier run, to compare one hotel repeatedly.
-- `checkIn` and `checkOut`: `YYYY-MM-DD`; prices are for exactly these dates.
-- `adults`: 1 to 8.
-- `currency`: an ISO code such as `USD`, `EUR` or `JPY`.
-- `maxHotelsPerLocation`: default 20.
-- `includeDetails`: must stay on (the default) to get the provider offers; off gives a faster list with only the lowest price.
-- `countryCode`: the Google market (`us`, `gb`, `de`); providers and deals can differ by market.
-
-This script runs the Actor, then applies the same cheapest-provider and spread logic to the results:
-
-Move the dates to a future stay: check-in must be today or later, with check-out after check-in. A hotel with no availability on your dates still comes back, with `lowestPrice: null` and empty `offers`, and the script above reports it as having no prices. To track parity over time, schedule the same run daily; every record carries `scrapedAt`.
-
-Limits worth knowing before you rely on it:
-
-- Providers depend on the market and the hotel, so Expedia, Booking.com or Agoda will not always appear. Check the `provider` values rather than assuming a particular OTA is present.
-- Google lists around 500 distinct hotels per query at most. For a large city, search neighbourhoods separately.
-- Prices are what Google Hotels shows for your dates, currency and market. Booking links go through a Google redirect, so use them to send a user to book, not as stable identifiers.
-- At very high volume Google may start refusing requests. The Actor backs off and finishes what it has, and has an optional proxy setting.
-- Read Google's terms and each provider's terms for how you may use and republish the data.
+Data Gleaner does not offer a Google Hotels scraper at present, so this page gives no price or code for one.
 
 ## Call it from an AI agent or MCP client
 

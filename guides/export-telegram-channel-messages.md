@@ -95,16 +95,7 @@ This is enough to read or copy a few dozen recent posts by hand, or to save the 
 
 ## Option 4: a hosted scraper for public channels you are not in
 
-If you need messages from many public channels, on a schedule, without signing in and without maintaining your own parser, a hosted scraper that reads the same public preview is the low-effort route. Several exist on the Apify Store, each billed per result.
-
-Pricing is $0.50 per 1,000 messages ($0.0005 each) and $0.001 per channel info row. For example, 10 channels with 500 messages each and channel info on comes to 5,000 x $0.0005 + 10 x $0.001 = $2.51.
-
-**Telegram Channel Scraper is coming to the Apify Store.** Until it is listed, see [apify.com/datagleaner](https://apify.com/datagleaner) for our public Actors.
-<!-- TODO(store-link: telegram-channel-scraper) -->
-
-Once it is live, this Python script prints the latest posts of a channel (install with `pip install apify-client` and set `APIFY_TOKEN`; this run returns at most 10 messages and 1 channel row, so it costs at most $0.006):
-
-It shares the preview's limits: public channels with the preview on only, no private channels or groups, no member lists, no comments from a linked discussion group, rounded counts, and some documents and large videos come back without a media URL because the preview does not include them. If you are a member of a private channel, use Telegram Desktop or Telethon instead.
+Data Gleaner does not offer a Telegram scraper at present, so this page gives no price or code for one.
 
 ## FAQ
 
