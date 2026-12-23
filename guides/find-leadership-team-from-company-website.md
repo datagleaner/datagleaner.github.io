@@ -38,7 +38,7 @@ for p in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(p["domain"], p["personName"], p["jobTitle"], p["seniority"], p.get("sourceUrl"))
 ```
 
-It costs US$0.008 per person found with a role, and nothing for domains with no team page, unreachable sites or people your seniority filter leaves out. 100 domains filtered to founders, C-level and VPs (about 350 people) come to roughly US$2.80. If you only have company names, pass `companyNames` and the run finds each website first.
+It costs US$0.004 per person found with a role, and nothing for domains with no team page, unreachable sites or people your seniority filter leaves out. 100 domains filtered to founders, C-level and VPs (about 350 people) come to roughly US$1.40. If you only have company names, pass `companyNames` and the run finds each website first.
 
 ## What it does not do
 

@@ -1,6 +1,6 @@
 ---
 title: "微博爬虫 Python 教程：官方 API、m.weibo.cn 接口与开源工具"
-description: "用 Python 写微博爬虫的四种方法：微博开放平台 API、m.weibo.cn 接口、weiboSpider 等开源爬虫（多需 Cookie），以及无需登录的 weibo-scraper，附代码和限制对比。"
+description: "用 Python 写微博爬虫的四种方法：微博开放平台 API、m.weibo.cn 接口、weiboSpider 等开源爬虫（多需 Cookie），以及托管服务，附代码和限制对比。"
 lang: zh-CN
 ---
 
