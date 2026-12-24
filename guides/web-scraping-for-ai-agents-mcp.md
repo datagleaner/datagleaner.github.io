@@ -127,7 +127,7 @@ This Actor is public on the Apify Store, charges per result, and stops at the ma
 
 | Actor | What one result is | Price |
 |---|---|---|
-| [Company Contact Details & Website Email Finder](https://apify.com/datagleaner/website-contact-details-scraper) | One website where at least one email was found; every other site, including sites with only phones or social profiles, is free | US$5.00 per 1,000 ($0.002 each) |
+| [Company Contact Details & Website Email Finder](https://apify.com/datagleaner/website-contact-details-scraper) | One website where at least one email was found; every other site, including sites with only phones or social profiles, is free | US$5.00 per 1,000 ($0.005 each) |
 
 Preload it with the URL from the previous section, then prompt the agent in plain language.
 
