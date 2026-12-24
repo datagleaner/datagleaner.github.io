@@ -38,7 +38,7 @@ Each row is one business with `bestEmail` (deliverable addresses first, sales or
 | Step | Price | Charged when |
 |---|---|---|
 | Name to website | US$1.00 per 1,000 | A website is found at or above your confidence floor |
-| Website to email | US$5.00 per 1,000 (Free plan; US$2.80 on the Business plan) | The site shows at least one email on its own domain |
+| Website to email | US$5.00 per 1,000 (Free plan; US$3.50 on the Business plan) | The site shows at least one email on its own domain |
 
 If 40 of every 100 names resolve to a website and 60% of those sites show an email, 1,000 names cost about US$0.40 + US$1.20 = US$1.60 on the Free plan, because rows that fail at any step are free. Treat that as an illustration: your hit rates decide the bill.
 
