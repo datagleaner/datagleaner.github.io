@@ -157,7 +157,7 @@ Two of five sites gave an email. sakura.ad.jp and hubspot.com returned phones (a
 
 ## Tracking who you contact
 
-This script fills in the emails. To track replies and next steps as well, our [B2B lead-list CRM tracker](https://gleanify.gumroad.com/l/cuyvax) (Google Sheets and Excel, US$9 on Gumroad, sold by Data Gleaner) flags repeated domains, keeps status and next action, and has a do-not-contact tick.
+This script fills in the emails. To track replies and next steps as well, add three columns to the same sheet: status, next action and a do-not-contact tick. Check the list for repeated domains first, so that you write to each company once.
 
 ## Honest limits
 

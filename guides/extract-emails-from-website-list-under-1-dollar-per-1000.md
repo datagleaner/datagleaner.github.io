@@ -89,7 +89,7 @@ For lists over a few thousand sites, start the run asynchronously and download t
 
 ## Work the list
 
-Once the CSV is in a sheet, you need somewhere to track it. Our [B2B lead-list CRM tracker](https://gleanify.gumroad.com/l/cuyvax) (Google Sheets and Excel, US$9 on Gumroad, sold by Data Gleaner) strips each website to a domain, flags repeated companies, tracks status and next action, and has a do-not-contact tick.
+Once the CSV is in a sheet, you need somewhere to track it. Keep one row per domain and add three columns: status, next action and a do-not-contact tick. Remove repeated domains first; our free [CSV dedupe tool](https://keencrest-guides.web.app/csv-dedupe-free-online-tool.html) does that in the browser, for up to 1,000 rows per file.
 
 ## Limits
 

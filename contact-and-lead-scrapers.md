@@ -145,7 +145,7 @@ Then ask in plain words, for example: "Find the contact email, phone number and 
 
 ## After the scrape: track the list
 
-Scraped lists collect duplicates and lose track of who was already contacted. Our [B2B lead-list CRM tracker](https://gleanify.gumroad.com/l/cuyvax) (Google Sheets and Excel, US$9 on Gumroad, sold by Data Gleaner) flags repeated domains, keeps status and next action, and has a do-not-contact tick. It is a spreadsheet only and does not send email.
+Scraped lists collect duplicates and lose track of who was already contacted. A plain spreadsheet is enough to start: one row per domain, plus columns for status, next action and a do-not-contact tick. Remove repeated domains before you write to anyone; our free [CSV dedupe tool](https://keencrest-guides.web.app/csv-dedupe-free-online-tool.html) does that in the browser, for up to 1,000 rows per file.
 
 ## Caveats
 
