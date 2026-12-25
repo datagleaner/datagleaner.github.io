@@ -19,7 +19,7 @@ Your column may be called `website`, `site` or `url` depending on the tool that 
 
 ## Step 2: read more than the home page
 
-A home page often holds no email at all. Businesses tend to put it where a visitor would look for it, so the script follows links on the home page whose address contains `contact`, `kontakt`, `impressum`, `about`, `legal` or `imprint`. The impressum (legal notice) matters most for German-speaking countries, where the law requires a way to contact the business, so the email is often there and nowhere else. It reads up to four pages per domain.
+A home page often holds no email at all. Businesses tend to put it where a visitor would look for it, so the script follows links on the home page whose address contains `contact`, `kontakt`, `impressum`, `about`, `legal` or `imprint`. The impressum (legal notice) matters most for German-speaking countries, where the law requires a way to contact the business, so the email is often there and nowhere else. Do not use an Impressum address for cold marketing email. Germany requires prior express consent for email advertising, also to businesses (section 7(2) no. 2 UWG); check Austria and Switzerland, which also restrict it. It reads up to four pages per domain.
 
 ## Step 3: why a homepage regex misses most of them
 
@@ -198,7 +198,7 @@ Limits of this script:
 The best published measurement we know of is from [HasData](https://hasdata.com/blog/extract-emails-from-google-maps), a scraping vendor, on 1,994 Google Maps businesses across 20 categories in five US cities (updated September 2026). Per 100 businesses a search returned, 90 listed a website, 88 of those sites answered, and 51 had an email somewhere on the site: 30 a person's address and 21 a generic `info@` or `contact@`. That was with plain HTTP and no JavaScript, like the script above; rendering the pages in a browser raised it to about 59 per 100. By category, gyms returned 66 contacts per 100 businesses and dry cleaners 23, largely because only 61 in 100 dry cleaners had a site at all. We have not repeated the measurement, so treat it as one data point. The pattern by business type:
 
 - **Companies with a website of their own** (agencies, clinics, law firms, contractors) usually publish a contact address on a contact page or in the footer. These are your best rows.
-- **German-speaking businesses** are legally expected to publish contact details in the impressum, so read that page.
+- **German-speaking businesses** are legally expected to publish contact details in the impressum, so read that page. Do not use an Impressum address for cold marketing email. Germany requires prior express consent for email advertising, also to businesses (section 7(2) no. 2 UWG); check Austria and Switzerland, which also restrict it.
 - **Restaurants, salons and small shops** often have only a contact form, a phone number or a social page, so many rows will return a phone number and no email.
 - **Sites on a booking or ordering platform, or a Facebook page used as a website**, usually have no email on the page at all.
 - **Chains** list one corporate site on many rows. You get one result, which is probably a head-office address and not the local branch.
@@ -288,7 +288,7 @@ Then there is nothing to scan, and a website-based method cannot help. Those row
 Yes. Use the domain as the key: strip the scheme, the path and a leading `www.`, lower-case it, and join on that. Two Maps rows for the same chain or the same site then share one result. Keep the page each email was found on in its own column so you can check a sample before you use the list.
 
 **Is it legal to email addresses collected from business websites?**
-It depends on where you and the recipients are and on who the address belongs to. Anti-spam and data protection laws such as CAN-SPAM and GDPR treat business-to-business email differently from country to country, and an address like `firstname@company.com` can identify a person. This page is not legal advice, so check the rules that apply to you before sending.
+It depends on where you and the recipients are and on who the address belongs to. Anti-spam and data protection laws such as CAN-SPAM and GDPR treat business-to-business email differently from country to country. Germany requires prior express consent for email advertising, also to businesses (section 7(2) no. 2 UWG). An address like `firstname@company.com` can identify a person. This page is not legal advice, so check the rules that apply to you before sending.
 
 ## Related guides
 
@@ -347,7 +347,7 @@ It depends on where you and the recipients are and on who the address belongs to
       "name": "Is it legal to email addresses collected from business websites?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on where you and the recipients are and on who the address belongs to. Anti-spam and data protection laws such as CAN-SPAM and GDPR treat business-to-business email differently from country to country, and an address like firstname@company.com can identify a person. This page is not legal advice, so check the rules that apply to you before sending."
+        "text": "It depends on where you and the recipients are and on who the address belongs to. Anti-spam and data protection laws such as CAN-SPAM and GDPR treat business-to-business email differently from country to country. Germany requires prior express consent for email advertising, also to businesses (section 7(2) no. 2 UWG). An address like firstname@company.com can identify a person. This page is not legal advice, so check the rules that apply to you before sending."
       }
     }
   ]

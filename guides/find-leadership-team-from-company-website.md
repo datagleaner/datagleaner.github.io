@@ -22,6 +22,8 @@ The [Team Page Contacts](https://apify.com/datagleaner/team-page-contacts) Actor
 
 ```python
 # pip install apify-client
+from datetime import timedelta
+
 from apify_client import ApifyClient
 
 client = ApifyClient("YOUR_APIFY_TOKEN")
@@ -31,10 +33,12 @@ run = client.actor("datagleaner/team-page-contacts").call(
         "seniority": ["founder", "c-level", "vp"],
         "maxPeoplePerDomain": 5,
     },
-    timeout_secs=1800,
+    run_timeout=timedelta(minutes=30),
     max_total_charge_usd=2,
 )
-for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+if run is None:
+    raise SystemExit("Could not read the run")
+for p in client.dataset(run.default_dataset_id).iterate_items():
     print(p["domain"], p["personName"], p["jobTitle"], p["seniority"], p.get("sourceUrl"))
 ```
 

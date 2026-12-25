@@ -123,7 +123,7 @@ A simple layout that works in a spreadsheet or any database: one row per hotel p
 ## Related pages
 
 - [Google Hotels, Trends and News scraper APIs](../google-data-scrapers)
-- [Scraping Google News with Python](google-news-scraper-python)
+- [News in Python: publisher RSS feeds](google-news-scraper-python)
 
 <!-- jsonld:auto -->
 <script type="application/ld+json">

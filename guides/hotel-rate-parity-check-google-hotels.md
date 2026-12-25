@@ -43,7 +43,7 @@ Compare like with like. Check that both prices are per night or both are the tot
 
 ## Option 3: pull the offers as data (Python)
 
-A spreadsheet stops being practical past a few dates. Our guide [How to scrape Google Hotels with Python](scrape-google-hotels-python) has a free script that returns every provider's price for a hotel and dates using only `requests`. Its limits apply here: the endpoint is undocumented and may change, and Google may refuse requests from datacenter IPs at higher volume. The script in the next section shows the parity rule itself and works with any source of per-provider prices.
+A spreadsheet stops being practical past a few dates. Our guide [Google Hotels prices in Python](scrape-google-hotels-python) lists the documented APIs you can use as a source. The script in the next section shows the parity rule itself and works with any source of per-provider prices.
 
 ## The parity script: flag gaps above 2% and print the weekly report
 
@@ -99,7 +99,7 @@ No. It is an average from Triptease's own Google Hotel Ads data for January to M
 
 - [How to track hotel prices on Google Hotels](track-hotel-prices-google-hotels): the price tracking toggle and scheduled runs for many hotels and dates.
 - [Hotel price comparison API](hotel-price-comparison-api): get every provider's price for a hotel as JSON.
-- [How to scrape Google Hotels with Python](scrape-google-hotels-python): the plain-HTTP script for provider offers.
+- [Google Hotels prices in Python](scrape-google-hotels-python): the official and partner options.
 
 <!-- jsonld:auto -->
 <script type="application/ld+json">

@@ -5,7 +5,7 @@ description: "A free or near-free hotel rate shopper for independent hotels: sho
 
 # A free hotel rate shopper for small hotels
 
-A small hotel can rate shop for free on Google Hotels, which shows each competitor's price on every booking site for the dates you set. Check five to ten competitors for fixed stay dates, save one row per hotel, per site, per day in a sheet, and a pivot of your rate against the compset median answers the daily question: am I priced above or below my market for this night? By hand it costs nothing; automated with the script below it costs a few dollars a month. This page covers the manual route, a vendor's free plan, your own free script, a hosted daily shop with the pivot, and when a paid revenue management system (RMS) is worth the money.
+A small hotel can rate shop for free on Google Hotels, which shows each competitor's price on every booking site for the dates you set. Check five to ten competitors for fixed stay dates, save one row per hotel, per site, per day in a sheet, and a pivot of your rate against the compset median answers the daily question: am I priced above or below my market for this night? By hand it costs nothing; automated with the script below it costs a few dollars a month. This page covers the manual route, a vendor's free plan, a price API, a hosted daily shop with the pivot, and when a paid revenue management system (RMS) is worth the money.
 
 Data Gleaner publishes this page and does not offer a Google Hotels scraper at present.
 
@@ -32,9 +32,9 @@ It teaches you your market. It stops working at about five hotels, three stay da
 
 Some rate-shopping vendors have a free tier. Hotel Price Reporter [announced a free plan](https://hospitalitynet.org/news/4083102.html) that covers 3 hotels and 180 days of data; the announcement dates from 2017, so check its current terms before you rely on it. Three hotels is your own property plus two competitors, which is too small for a real compset, but it is a quick way to see what a hosted rate shop looks like. Most other vendors offer a time-limited trial rather than a free plan, after which they charge a monthly fee.
 
-## Free option 3: your own script
+## Option 3: a price API and your own sheet
 
-The prices on Google Hotels come from internal calls that you can make with plain HTTP in Python, with no browser. The full working code, and its honest limits (an undocumented endpoint, possible blocks from cloud IPs, consent pages), are in [scrape Google Hotels with Python](scrape-google-hotels-python). That guide prices one hotel across several dates, so a compset shop is a loop over your hotels as well as your stay dates. You own the code and pay nothing, and you also own the fixing when the endpoint changes. For a small hotel team that is the real cost, so read that guide's limits before you commit.
+Google has no public API for reading Google Hotels prices. The documented alternatives, from supplier APIs to third-party search APIs, are listed in [Google Hotels prices in Python](scrape-google-hotels-python). Most need an account or an agreement, and some charge per search.
 
 ## Option 4: a hosted Google Hotels scraper
 
@@ -111,7 +111,7 @@ For a small property that sets its own rates, a daily sheet is often enough to s
 
 - [Track hotel prices on Google Hotels](track-hotel-prices-google-hotels): the free alert toggle, its limits, and tracking at scale.
 - [Hotel price comparison API](hotel-price-comparison-api): compare booking sites' prices for the same hotel as data.
-- [Scrape Google Hotels with Python](scrape-google-hotels-python): the plain-HTTP script behind the free route.
+- [Google Hotels prices in Python](scrape-google-hotels-python): the official and partner options.
 
 <!-- jsonld:auto -->
 <script type="application/ld+json">

@@ -15,7 +15,7 @@ Data Gleaner publishes this page and does not offer a Google Hotels scraper at p
 - **Prices belong to a stay.** A price is for one check-in date, one check-out date, a number of adults, a currency and a market. A history only makes sense if those stay fixed, so keep one stay per data tab.
 - **A formula shows the present; a history needs rows.** `IMPORTDATA` re-reads its URL, so the cells show whatever the file says now. To keep yesterday's prices, something has to append rows, which is what Method 1 does.
 
-Data Gleaner does not offer a Google Hotels scraper at present, so this page gives no price or code for one. Each method below needs a price source: a scraper that returns one record per hotel with the lowest price and each booking site's offer. To write that part yourself, [the Python guide](scrape-google-hotels-python) has a plain-HTTP script.
+Data Gleaner does not offer a Google Hotels scraper at present, so this page gives no price or code for one. Each method below needs a price source: a scraper that returns one record per hotel with the lowest price and each booking site's offer. The documented APIs are listed in [the Python guide](scrape-google-hotels-python).
 
 ## Method 1: an Apps Script that appends dated rows
 
@@ -95,7 +95,7 @@ The usual cause is a check-in date that has passed, because Google no longer pri
 ## Related guides
 
 - [How to track hotel prices on Google Hotels](track-hotel-prices-google-hotels): the free price tracking toggle, and when you need the prices as data.
-- [How to scrape Google Hotels with Python](scrape-google-hotels-python): a plain-HTTP script.
+- [Google Hotels prices in Python](scrape-google-hotels-python): the official and partner options.
 - [Google Sheets: extract email from a website URL](google-sheets-extract-email-from-website-url): another Sheets formula and Apify route.
 
 <!-- jsonld:auto -->

@@ -24,9 +24,8 @@ Which keywords to track, how to run a search daily and how to triage by engageme
 Sentiment by province and by day needs three fields next to the text: when the post was written, where it was sent from, and how much engagement it got. The options for getting them:
 
 - **The official Open Platform API.** Free, but it needs a verified developer account and mainly covers your own and your authorized users' data. See [Weibo API in Python](weibo-api-python).
-- **Your own script against the public site.** Free, and you maintain it when Weibo changes. See [Weibo API in Python](weibo-api-python).
-- **A hosted scraper**, described near the end of this page.
-- **An open-source toolkit.** [Weibo-Analyst](https://gitee.com/g_12/Weibo-Analyst) on Gitee is a beginner-level Chinese-language toolbox that crawls Weibo comments and runs segmentation, word clouds, sentiment and LDA topics on them.
+- **Weibo's permission** for wider access, or a data set whose licence covers your use. The m.weibo.cn robots.txt disallows general crawlers (checked 25 December 2026).
+- **By hand**, for a small sample.
 
 Whatever you use, save the posts as a JSON list with these field names, which is what the scripts below read:
 
@@ -211,7 +210,7 @@ Data Gleaner does not offer a Weibo scraper at present, so this page gives no pr
 ## Related guides
 
 - [Weibo brand monitoring: a low-cost social listening setup](weibo-brand-monitoring): the keyword list, daily runs and triage that come before this analysis.
-- [Weibo API in Python](weibo-api-python): the official API, the website endpoints and hosted options compared.
+- [Weibo API in Python](weibo-api-python): what the official API gives you.
 
 <!-- jsonld:auto -->
 <script type="application/ld+json">

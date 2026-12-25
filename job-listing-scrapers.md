@@ -7,7 +7,7 @@ description: "A job listings scraper API, compared: free ATS feeds (Greenhouse, 
 
 To get job listings through an API, start with the source. Most companies post their jobs through an applicant tracking system (ATS) such as Greenhouse, Lever, Ashby or Workday, and several of those publish a free, public JSON feed of every open job. For job boards, use an official API where one exists (Adzuna, USAJOBS). A scraper API is worth paying for when you need many companies or several ATSes in one format, or a board with no public search API, such as SEEK in Australia and New Zealand.
 
-This page covers the free options first, with code, then the two job scrapers we publish on the Apify Store.
+This page covers the free options first, with code, then what a hosted scraper adds.
 
 ## Option 1: the ATS's own public job feed (free)
 

@@ -19,15 +19,19 @@ The [Website Contact Details Scraper](https://apify.com/datagleaner/website-cont
 
 ```python
 # pip install apify-client
+from datetime import timedelta
+
 from apify_client import ApifyClient
 
 client = ApifyClient("YOUR_APIFY_TOKEN")
 run = client.actor("datagleaner/website-contact-details-scraper").call(
     run_input={"companyNames": ["Stripe", "Appier", "Gogoro, Taiwan"]},
-    timeout_secs=3600,
+    run_timeout=timedelta(hours=1),
     max_total_charge_usd=5,
 )
-for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+if run is None:
+    raise SystemExit("Could not read the run")
+for row in client.dataset(run.default_dataset_id).iterate_items():
     print(row["domain"], row.get("bestEmail"), row.get("deliverable"), row["status"])
 ```
 
@@ -52,7 +56,7 @@ On a mixed list, expect losses at every step:
 
 ## Using the emails lawfully
 
-Business addresses are still personal data when they identify a person (`firstname.lastname@`). Whether you may email them depends on the recipient's country: some allow B2B cold email with an identified sender and an opt-out, others require prior consent. In the EU and UK, role inboxes like `info@` or `sales@` are the safer target and the scraper's output marks each address's kind. Check the rule for each country on your list before you send; that duty is yours as the sender.
+Business addresses are still personal data when they identify a person (`firstname.lastname@`). Whether you may email them depends on the recipient's country: some allow B2B cold email with an identified sender and an opt-out, others require prior consent. The scraper's output marks each address's kind, but a role inbox such as `info@` does not settle the question: in the UK, PECR regulation 22 requires prior consent for marketing email to sole traders and to partnerships outside Scotland, and Germany (UWG section 7) requires prior express consent for advertising email to businesses too. Check the rule for each country on your list before you send; that duty is yours as the sender.
 
 Disclosure: both Actors are ours. For a free alternative on small lists, see [extract emails from a website for free](extract-emails-from-website-free).
 

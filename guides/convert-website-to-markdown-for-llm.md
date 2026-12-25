@@ -59,7 +59,7 @@ print(doc.markdown)
 
 It also has crawl and map endpoints that discover a site's pages for you, so one vendor covers both steps.
 
-**Pricing (firecrawl.dev, October 2026):** one credit per page scraped. The free plan gives 1,000 credits a month with 2 concurrent requests. Hobby is $16 a month billed yearly ($19 monthly) for 5,000 credits; Standard is $83 a month billed yearly for 100,000 credits. Extra formats such as JSON extraction cost 4 more credits per page. A page that returns an error status such as 403 or 404 still costs a credit. Firecrawl's core is also open source if you would rather host it yourself.
+**Pricing (firecrawl.dev, December 2026):** one credit per page scraped. The free plan gives 1,000 credits a month with 2 concurrent requests. Hobby is $16 a month billed yearly ($19 monthly) for 15,000 credits; Standard is $83 a month billed yearly for 100,000 credits. Extra formats such as JSON extraction cost 4 more credits per page. Pages answered with 401, 403 or 429 are not charged; a 404 or 500 page still costs a credit. Firecrawl's core is also open source if you would rather host it yourself.
 
 ## Option 3: Python with trafilatura (free)
 
@@ -172,7 +172,7 @@ Some sites send an almost empty HTML page and build the text in the browser. `re
 |---|---|---|---|---|
 | `llms.txt` / `llms-full.txt` | Free | Not needed | Already one file | Docs sites that publish it |
 | Jina Reader | Free key with 10M tokens, then token top-ups | Yes | No | A few pages, no code |
-| Firecrawl | Free 1,000 pages a month; Hobby $16-19 a month for 5,000 | Yes | Yes (crawl, map) | One vendor for crawl and convert |
+| Firecrawl | Free 1,000 pages a month; Hobby $16-19 a month for 15,000 | Yes | Yes (crawl, map) | One vendor for crawl and convert |
 | trafilatura | Free | No (add Playwright) | No (add a sitemap reader) | Articles and docs in your own code |
 | markdownify | Free | No (add Playwright) | No | Full control over what is kept |
 

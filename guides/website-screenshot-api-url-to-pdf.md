@@ -10,11 +10,11 @@ To take a screenshot of a web page or save it as a PDF from code, call a hosted 
 ## What it does
 
 - Full-page or first-screen screenshots as PNG or JPEG, with a scroll pass so lazy-loaded images appear.
-- PDF of any public page (A4, Letter, Legal or A3; portrait or landscape; print stylesheet or screen layout).
+- PDF of most public web pages (A4, Letter, Legal or A3; portrait or landscape; print stylesheet or screen layout).
 - Device presets (desktop, laptop, desktop HD, tablet, iPhone-size, Android-size) or your own width and height.
 - Common cookie banners hidden with CSS (nothing is clicked, no consent is given), plus your own CSS selectors to hide.
-- Batch input with parallel pages. Each result row has a `fileUrl` download link.
-- Pages that fail, need a login, are disallowed by robots.txt or answer with a bot challenge are returned with the reason and are not charged.
+- Batch input with parallel pages. Each result row has a `fileUrl`, the file's Apify API address. If your account's general resource access is Restricted (Apify's default), opening it needs your Apify token.
+- Pages that fail, answer HTTP 401 or 407, are disallowed by robots.txt or answer with a bot challenge are returned with the reason and are not charged. If a site redirects to its sign-in page, that page is captured and charged; compare `finalUrl` with your URL.
 
 ## Call it from the Apify API (curl)
 
@@ -79,11 +79,11 @@ The files live in the run's key-value store, so private stores need your token o
 
 ## Pricing
 
-$0.003 per captured page, the same for PNG, JPEG and PDF. 1,000 pages cost $3.00. Failed, blocked and login-only pages are not charged. Set a maximum total charge on the run to cap spend.
+$0.003 per captured page, the same for PNG, JPEG and PDF. 1,000 pages cost $3.00. Failed and blocked pages are not charged; a sign-in page that a site redirects to is. Set a maximum total charge on the run to cap spend.
 
 ## When to use apify/screenshot-url instead
 
-Apify's own [Website Screenshot Generator](https://apify.com/apify/screenshot-url) is a good choice when you only need an occasional shot and are happy to pay platform compute rather than a per-page price, or when you want the official Apify Actor. Our Actor is the better fit when you want a predictable per-page price, PDF output, device presets, cookie banner hiding and failures that cost nothing. Compare the two on a handful of your own URLs before committing.
+Apify's own [Website Screenshot Generator](https://apify.com/apify/screenshot-url) is a good choice when you only need an occasional shot and are happy to pay platform compute rather than a per-page price, or when you want the official Apify Actor. Our Actor is the better fit when you want a predictable per-page price, device presets, automatic cookie banner hiding and failures that cost nothing. Apify's Actor also makes PDFs and can hide elements you name by selector. Compare the two on a handful of your own URLs before committing.
 
 ## Limits
 

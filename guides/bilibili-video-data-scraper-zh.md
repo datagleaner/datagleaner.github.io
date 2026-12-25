@@ -1,161 +1,48 @@
 ---
-title: "B站视频数据爬取：按关键词搜索，播放量、点赞、投币导出 CSV"
-description: "2026 年 B站视频爬取教程：用 wbi 签名的搜索接口按关键词抓视频，再用 view 接口补上投币和分享数，按播放量或最新排序，导出 CSV，附免费 Python 代码。"
+title: "B站视频数据：播放量、点赞、投币怎么合规获取"
+description: "api.bilibili.com 的 robots.txt 不允许通用爬虫访问。本文说明 B站视频数据的官方途径，以及少量视频怎么手工记录成表格。"
 lang: zh-CN
 ---
 
-# B站视频数据爬取：按关键词搜索，抓播放量、点赞和投币
+# B站视频数据：播放量、点赞和投币怎么获取
 
-B站视频数据爬取的做法是：先请求 `api.bilibili.com/x/web-interface/wbi/search/type` 这个带 wbi 签名的搜索接口，用 `keyword` 传关键词，用 `order=click` 按播放量排序（`order=pubdate` 是按最新发布），每页返回 20 条视频；搜索结果里有播放量、点赞、收藏和弹幕数，但没有投币数，所以要对每个 BV 号再请求一次同样带签名的 `x/web-interface/wbi/view` 接口，从 `data.stat` 里读到 `coin`。不需要登录，不需要 Cookie，用 `requests` 写七十来行 Python 就能把结果存成 CSV。下面是可以直接运行的完整代码、字段含义和这条路线的限制。
+**api.bilibili.com 的 robots.txt 不允许通用爬虫访问（2026 年 12 月 25 日查看）。Data Gleaner 不提供针对它的爬虫。请向 B站申请许可，或使用 B站官方开放平台。** 本页原来有调用这些接口的代码，现已删除。
 
-网上搜得到的 B站爬虫教程大多是几年前的 CSDN、博客园文章，代码里的接口已经失效，有的作者自己也在文中注明内容已不再有效，并提醒 B站会封 IP。原因主要有两个：搜索接口在 2023 年之后要求 wbi 签名，没有签名的老写法现在拿不到数据；而且搜索结果不含投币数，老教程也没讲怎么补。如果你要抓的是弹幕，请看[弹幕爬取教程](bilibili-danmaku-scraper-zh)，本文只讲视频搜索和视频数据。
+B站没有公开的、有文档的视频数据读取 API。网上教程里说的"B站 API"，是网站自己使用的 `api.bilibili.com` 接口。这个域名的 robots.txt 写的是 `User-agent: *` 和 `Disallow: /`。
 
-## 先弄清三件事
+## 可以走的途径
 
-**1. 搜索接口需要 wbi 签名。** 请求要多带两个参数：`wts`（当前 Unix 时间戳）和 `w_rid`（把排好序的参数串拼上一个密钥后算出的 MD5）。密钥来自 `x/web-interface/nav` 接口返回的两个图片文件名，经过一张固定的 64 位置换表打乱后取前 32 位。这个接口在未登录时会返回 `code: -101`，但 `data.wbi_img` 依然存在，所以照样读取就行。密钥会轮换，建议每次运行时重新获取。签名方案由社区项目 bilibili-API-collect 整理，更多细节也可以看[B站 API 的 Python 用法](bilibili-api-python)。
+- **官方开放平台。** [openhome.bilibili.com](https://openhome.bilibili.com/) 面向通过审核的应用，能读取哪些数据以平台当前文档为准。
+- **向 B站申请许可。** 说明要哪些数据、数量多少、用途是什么。
+- **手工记录。** 视频不多时，在浏览器里打开视频页，把数字抄进表格。
 
-**2. 搜索结果里没有投币数。** 我们在 2026 年 10 月 9 日实测，搜索接口返回的每条结果有 `play`（播放）、`like`（点赞）、`favorites`（收藏）、`danmaku`（弹幕）、`review`（评论数）、`pubdate`（发布时间戳）、`author` 和 `tag` 等字段，没有投币字段。要拿到投币，必须再请求 view 接口。view 接口的 `stat` 里有播放、弹幕、评论、收藏、投币、分享、点赞等完整数据，代价是每个视频多一次请求。
+## 手工记录用的表格
 
-**3. 排序参数。** `order` 常用的取值是：`totalrank`（综合排序，默认）、`click`（最多播放）、`pubdate`（最新发布）、`dm`（最多弹幕）、`stow`（最多收藏）。翻页用 `page`，从 1 开始。
+| 列 | 说明 |
+|---|---|
+| bvid | 视频链接里以 BV 开头的那一串 |
+| title、author | 标题和 UP 主 |
+| plays、likes、coins、favorites、shares | 视频页上显示的数字；"1.7万"要换算成 17000 |
+| published | 发布日期 |
+| checked_on | 你查看的日期，数字会变，所以要记下来 |
 
-## 方法一：免费，自己写 Python（requests）
-
-下面的脚本按关键词搜索，对前 `LIMIT` 条结果补查 view 接口得到投币数，最后把所有结果存成 CSV。我们在 2026 年 10 月 9 日用关键词"露营装备"、按播放量排序实测可以运行；修改 `KEYWORD`、`ORDER` 和 `PAGES` 即可换成你自己的搜索。
-
-```python
-# pip install requests
-import csv
-import hashlib
-import re
-import time
-import urllib.parse
-
-import requests
-
-KEYWORD = "露营装备"
-ORDER = "click"      # click 播放量 / pubdate 最新 / totalrank 综合 / dm 弹幕 / stow 收藏
-PAGES = 1            # 每页 20 条
-LIMIT = 5            # 前几条补查投币（每个视频多一次请求），其余行的 coins 为空
-
-API = "https://api.bilibili.com"
-MIXIN = [46, 47, 18, 2, 53, 8, 23, 32, 15, 50, 10, 31, 58, 3, 45, 35, 27, 43, 5, 49, 33, 9, 42, 19, 29, 28, 14, 39,
-         12, 38, 41, 13, 37, 48, 7, 16, 24, 55, 40, 61, 26, 17, 0, 1, 60, 51, 30, 4, 22, 25, 54, 21, 56, 59, 6, 63,
-         57, 62, 11, 36, 20, 34, 44, 52]
-
-s = requests.Session()
-s.headers.update({"User-Agent": "Mozilla/5.0", "Referer": "https://www.bilibili.com/"})
-
-def wbi_key():
-    # nav 未登录时 code 是 -101，但 wbi_img 仍然存在
-    img = s.get(f"{API}/x/web-interface/nav", timeout=15).json()["data"]["wbi_img"]
-    stem = lambda u: u.rsplit("/", 1)[1].split(".")[0]
-    raw = stem(img["img_url"]) + stem(img["sub_url"])
-    return "".join(raw[i] for i in MIXIN)[:32]
-
-def sign(params, key):
-    p = dict(params, wts=int(time.time()))
-    p = {k: re.sub(r"[!'()*]", "", str(v)) for k, v in sorted(p.items())}
-    p["w_rid"] = hashlib.md5((urllib.parse.urlencode(p) + key).encode()).hexdigest()
-    return p
-
-def search(keyword, key, order="click", pages=1):
-    out = []
-    for page in range(1, pages + 1):
-        r = s.get(f"{API}/x/web-interface/wbi/search/type", timeout=15, params=sign(
-            {"search_type": "video", "keyword": keyword, "order": order, "page": page}, key)).json()
-        if r.get("code") != 0:
-            print("stopped:", r.get("code"), r.get("message"))
-            break
-        items = (r.get("data") or {}).get("result") or []
-        if not items:      # B站被限流时有时返回空结果而不是报错
-            break
-        out += items
-        time.sleep(2)
-    return out
-
-def view_stat(bvid, key):
-    r = s.get(f"{API}/x/web-interface/wbi/view", timeout=15, params=sign({"bvid": bvid}, key)).json()
-    return r["data"]["stat"] if r.get("code") == 0 else None
-
-key = wbi_key()
-hits = search(KEYWORD, key, ORDER, PAGES)
-rows = []
-for i, v in enumerate(hits):
-    stat = None
-    if i < LIMIT:
-        stat = view_stat(v["bvid"], key)
-        time.sleep(2)
-    rows.append({
-        "bvid": v["bvid"],
-        "title": re.sub(r"<[^>]+>", "", v["title"]),   # 标题里带 <em> 高亮标签，去掉
-        "author": v["author"],
-        "plays": v["play"],
-        "likes": stat["like"] if stat else v.get("like"),
-        "coins": stat["coin"] if stat else None,
-        "favorites": stat["favorite"] if stat else v.get("favorites"),
-        "published": time.strftime("%Y-%m-%d", time.gmtime(v["pubdate"])),
-        "url": f"https://www.bilibili.com/video/{v['bvid']}",
-    })
-
-if rows:
-    with open("bilibili_videos.csv", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
-    print(f"saved {len(rows)} rows")
-    for row in rows:
-        print(row["plays"], row["likes"], row["coins"], row["title"])
-```
-
-几点说明：
-
-- CSV 用 `utf-8-sig` 编码保存，是为了让 Excel 直接打开时中文不乱码。
-- 标题里的 `<em class="keyword">` 是搜索高亮标签，脚本用正则去掉了。
-- 发布时间用 UTC 日期显示；B站页面显示的是北京时间，临近午夜的视频可能差一天。
-- 如果只需要播放、点赞、收藏数，把 `LIMIT` 设成 0，不请求 view 接口，速度快很多；要每条都有投币，把 `LIMIT` 设成 `PAGES * 20`。
-- 想要最新发布的视频，把 `ORDER` 换成 `pubdate`。想要更多结果，增大 `PAGES`。
-
-## 这条路线的限制
-
-- **搜索结果有上限。** 同一个关键词最多翻到大约 50 页，也就是约 1,000 条。想覆盖更多视频，要换不同的关键词，或者换 `order` 各抓一遍后按 BV 号去重。
-- **投币要多一次请求。** 抓 1,000 条视频的投币就是 1,000 次 view 请求。上面的脚本每次请求后停 2 秒，所以 1,000 条大约要半个多小时。
-- **限流不一定报错。** B站有时对过快的请求返回空结果而不是错误码，脚本遇到空页就停下，你需要自己判断是真的没有更多结果，还是被限流了。也可能收到 HTTP 412 之类的拦截。出现这种情况就放慢速度，隔一阵再试；从机房或云服务器的 IP 发请求，比家用宽带更容易被拦。
-- **接口随时可能变。** 这些都是网站自己用的非公开接口，B站改签名方式或字段时，代码就要跟着改。
-- **只能拿公开数据。** 播放、点赞、投币、收藏这些公开数字可以拿，需要登录才能看的内容不行。
-
-## 方法二：用现成的库
-
-社区库 bilibili-api-python 封装了搜索和视频信息接口，免费，但它是异步写法，依赖较多，遇到接口变动要等库更新。具体用法和实测情况见[B站 API 的 Python 用法](bilibili-api-python)。
-
-## 方法三：托管的 Bilibili 爬虫
-
-Data Gleaner 目前不提供托管的 Bilibili 爬虫，本页不再给出它的价格和代码。
+存成 CSV 时用 `utf-8-sig` 编码，Excel 直接打开中文不会乱码。
 
 ## FAQ
 
-**B站视频数据怎么爬？**
-调用带 wbi 签名的搜索接口 `x/web-interface/wbi/search/type`，用 `keyword` 传关键词，拿到视频列表，再对每个 BV 号调用 `x/web-interface/wbi/view` 补全点赞、投币、收藏和分享数。完整代码见上文方法一。
+**B站视频数据有官方 API 吗？**
+没有公开的、有文档的读取接口。B站有面向通过审核的应用的开放平台。
 
-**为什么搜索结果里没有投币数？**
-B站的搜索接口只返回播放、点赞、收藏、弹幕和评论数，不含投币和分享。投币在视频详情（view）接口的 `stat.coin` 里，所以要对每个视频多请求一次。
-
-**怎么按播放量或最新发布排序？**
-搜索接口的 `order` 参数：`click` 是按播放量从高到低，`pubdate` 是按发布时间从新到旧，`totalrank` 是默认的综合排序，`dm` 按弹幕数，`stow` 按收藏数。
-
-**抓 B站数据需要登录或 Cookie 吗？**
-视频搜索和视频详情都不需要。需要登录的主要是评论：未登录时 B站只返回每个视频约 3 到 4 条热门评论，要拿完整评论列表得用自己账号的 SESSDATA Cookie。
-
-**一个关键词最多能抓多少个视频？**
-大约 1,000 个，也就是 50 页、每页 20 条。想要更多，就用不同的关键词或不同的排序方式分别抓，再按 BV 号去重。
+**用社区库 bilibili-api-python 可以吗？**
+它调用的是同一批网站接口，robots.txt 的限制同样适用，装了库并不等于得到许可。
 
 **爬 B站数据合法吗？**
-取决于你所在的地区和用途。请阅读 B站的用户协议，控制请求频率，只收集公开数据，并注意视频版权，评论和弹幕的作者是真实用户，可能属于个人信息。本文不构成法律意见。
+取决于你所在的地区和用途。请先阅读 B站的用户协议并取得许可。本文不构成法律意见。
 
-## Related guides
+## 相关文章
 
-- [B站 API 的 Python 用法：bilibili-api-python 与 wbi 签名](bilibili-api-python): 这里用到的签名代码的详细说明，以及更多接口。
-- [B站弹幕爬取：Python 抓取弹幕和评论](bilibili-danmaku-scraper-zh): 找到视频之后，下载它的弹幕。
-- [Download Bilibili comments and danmaku](scrape-bilibili-comments-danmaku): 英文版，讲评论和弹幕。
+- [B站弹幕文件：解析 XML，转成 ASS 字幕](bilibili-danmaku-scraper-zh)
+- [Bilibili API in Python（英文）](bilibili-api-python)
 
 <!-- jsonld:auto -->
 <script type="application/ld+json">
@@ -165,42 +52,18 @@ B站的搜索接口只返回播放、点赞、收藏、弹幕和评论数，不�
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "B站视频数据怎么爬？",
+      "name": "B站视频数据有官方 API 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "调用带 wbi 签名的搜索接口 x/web-interface/wbi/search/type，用 keyword 传关键词，拿到视频列表，再对每个 BV 号调用 x/web-interface/wbi/view 补全点赞、投币、收藏和分享数。完整代码见上文方法一。"
+        "text": "没有公开的、有文档的读取接口。B站有面向通过审核的应用的开放平台。"
       }
     },
     {
       "@type": "Question",
-      "name": "为什么搜索结果里没有投币数？",
+      "name": "用社区库 bilibili-api-python 可以吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "B站的搜索接口只返回播放、点赞、收藏、弹幕和评论数，不含投币和分享。投币在视频详情（view）接口的 stat.coin 里，所以要对每个视频多请求一次。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "怎么按播放量或最新发布排序？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "搜索接口的 order 参数：click 是按播放量从高到低，pubdate 是按发布时间从新到旧，totalrank 是默认的综合排序，dm 按弹幕数，stow 按收藏数。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "抓 B站数据需要登录或 Cookie 吗？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "视频搜索和视频详情都不需要。需要登录的主要是评论：未登录时 B站只返回每个视频约 3 到 4 条热门评论，要拿完整评论列表得用自己账号的 SESSDATA Cookie。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "一个关键词最多能抓多少个视频？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "大约 1,000 个，也就是 50 页、每页 20 条。想要更多，就用不同的关键词或不同的排序方式分别抓，再按 BV 号去重。"
+        "text": "它调用的是同一批网站接口，robots.txt 的限制同样适用，装了库并不等于得到许可。"
       }
     },
     {
@@ -208,7 +71,7 @@ B站的搜索接口只返回播放、点赞、收藏、弹幕和评论数，不�
       "name": "爬 B站数据合法吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "取决于你所在的地区和用途。请阅读 B站的用户协议，控制请求频率，只收集公开数据，并注意视频版权，评论和弹幕的作者是真实用户，可能属于个人信息。本文不构成法律意见。"
+        "text": "取决于你所在的地区和用途。请先阅读 B站的用户协议并取得许可。本文不构成法律意见。"
       }
     }
   ]

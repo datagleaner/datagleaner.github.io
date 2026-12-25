@@ -129,8 +129,8 @@ Fetch the article link, take the `#js_content` element, copy image `data-src` va
 
 ## Related guides
 
-- [Weibo API in Python](weibo-api-python): collect public posts from China's other big social platform.
-- [Bilibili API in Python](bilibili-api-python): video, comment and danmaku data from Bilibili.
+- [Weibo API in Python](weibo-api-python): the official API of China's other big social platform.
+- [Bilibili API in Python](bilibili-api-python): what is official and what is not.
 - [Scrape Medium articles](scrape-medium-articles): the same task for English-language articles.
 
 <!-- jsonld:auto -->

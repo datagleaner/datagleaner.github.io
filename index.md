@@ -5,13 +5,24 @@ description: Data Gleaner builds web scraping APIs on the Apify Store for compan
 
 # Data Gleaner
 
-Web scraping APIs that return clean JSON and charge only for the results you get. Each one runs on the [Apify Store](https://apify.com/datagleaner), so you can start it from the web console, call it from Python or JavaScript, schedule it, or let an AI agent call it through Apify's MCP server.
+Web scraping APIs that return clean JSON and charge per result (Tender Alerts also charges US$0.005 per run). Each one runs on the [Apify Store](https://apify.com/datagleaner), so you can start it from the web console, call it from Python or JavaScript, schedule it, or let an AI agent call it through Apify's MCP server.
 
-## Scrapers by family
+## Our scrapers
 
-- [Contact and lead scrapers](contact-and-lead-scrapers): emails, phones and social accounts from company websites, company team pages, Shopify agencies and app developers, researchers, YC founders, SEC Form D funding leads, link-in-bio creators, company enrichment by domain and Eventbrite events and organizers.
-- [Job listing scrapers](job-listing-scrapers): company career sites, and remote job boards.
-- [Web content scrapers](web-content-scrapers): guides to sitemaps, websites to Markdown and Telegram channels.
+- [Website Contact Details Scraper](https://apify.com/datagleaner/website-contact-details-scraper): emails, phones and social accounts from company websites.
+- [Cheap Website Email Extractor](https://apify.com/datagleaner/cheap-website-email-extractor): role inboxes such as info@ from company websites.
+- [Team Page Contacts](https://apify.com/datagleaner/team-page-contacts): named people from company team pages. Never for German, Austrian, Swiss or Liechtenstein sites, and never from a legal notice.
+- [Company Domain Finder](https://apify.com/datagleaner/company-domain-finder): company names to official websites.
+- [Company Enrichment by Domain](https://apify.com/datagleaner/company-enrichment-by-domain): name, logo, social profiles and contacts for a domain.
+- [Website Screenshot and PDF](https://apify.com/datagleaner/website-screenshot-pdf): a web page as PNG, JPEG or PDF.
+- [Tender Alerts](https://apify.com/datagleaner/tender-alerts): new public tenders and contract awards.
+- [AI Search Visibility](https://apify.com/datagleaner/ai-search-visibility): whether Gemini answers name your brand. You supply your own Gemini API key.
+
+## Guides by topic
+
+- [Contacts and leads](contact-and-lead-scrapers): ways to get emails and phones from a list of websites, with code.
+- [Job listings](job-listing-scrapers): free job feeds, official job APIs and hosted scrapers. We do not offer a job scraper.
+- [Web content](web-content-scrapers): sitemaps, websites to Markdown and Telegram channels.
 
 ## Popular guides
 

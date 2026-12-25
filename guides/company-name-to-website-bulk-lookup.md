@@ -25,6 +25,8 @@ The [Company Domain Finder](https://apify.com/datagleaner/company-domain-finder)
 
 ```python
 # pip install apify-client
+from datetime import timedelta
+
 from apify_client import ApifyClient
 
 client = ApifyClient("YOUR_APIFY_TOKEN")
@@ -33,10 +35,12 @@ run = client.actor("datagleaner/company-domain-finder").call(
         "companies": ["Stripe", "Spotify", "Gogoro, Taiwan", "Buttondown"],
         "minConfidence": 0.6,
     },
-    timeout_secs=3600,
+    run_timeout=timedelta(hours=1),
     max_total_charge_usd=2,
 )
-for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+if run is None:
+    raise SystemExit("Could not read the run")
+for row in client.dataset(run.default_dataset_id).iterate_items():
     print(row["input"], row.get("domain"), row.get("confidence"), row["found"])
 ```
 

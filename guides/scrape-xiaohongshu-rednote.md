@@ -1,17 +1,19 @@
 ---
-title: "Xiaohongshu Scraper: How to Scrape RedNote Notes and Profiles"
-description: "Xiaohongshu scraper options for RedNote notes, profiles and feeds: what is public without a login, a free Python script, MediaCrawler's risks, and hosted APIs."
+title: "Xiaohongshu Scraper: What RedNote Shows Without a Login"
+description: "Xiaohongshu scraper options for RedNote notes, profiles and feeds: what a guest can see, what needs a login, and what to check before you automate."
 ---
 
-# Xiaohongshu scraper: how to scrape RedNote notes and profiles
+# Xiaohongshu scraper: what RedNote shows without a login
 
-A Xiaohongshu scraper can read, without logging in, what a guest sees on the website: a single note (when the link carries the `xsec_token` parameter Xiaohongshu adds to shared links), a user's profile with their newest notes, and the public discovery feeds. Keyword search and comment threads sit behind a login wall, so any tool that offers them is using a logged-in account, usually yours. Xiaohongshu (小红书, also called RedNote, XHS or Little Red Book) has no public data API, so your choices are a short script of your own, an open-source crawler such as MediaCrawler, or a hosted scraper you call through an API.
+Without logging in, a guest on the Xiaohongshu website sees: a single note (when the link carries the `xsec_token` parameter Xiaohongshu adds to shared links), a user's profile with their newest notes, and the public discovery feeds. Keyword search and comment threads sit behind a login wall, so any tool that offers them is using a logged-in account, usually yours. Automating an account breaks Xiaohongshu's terms, and we do not recommend it. Xiaohongshu (小红书, also called RedNote, XHS or Little Red Book) has no public data API for reading notes.
 
-This guide covers what each route can reach, the free script, the risks of the logged-in tools, and how to choose.
+**About robots.txt:** www.xiaohongshu.com did not answer when we asked for its `robots.txt` on 25 December 2026, so we could not confirm that it allows crawlers. The international host www.rednote.com lets general crawlers read only a list of named paths. For that reason this page has no scraping code. Read both files yourself before you automate anything.
+
+This guide covers what each route can reach, why we do not recommend logged-in tools, and how to choose.
 
 ## What Xiaohongshu shows without a login
 
-Xiaohongshu's web pages are server-rendered: the page HTML contains a JSON object, `window.__INITIAL_STATE__`, with the data the page displays. What that object holds depends on the page and on whether you are logged in.
+What a page shows depends on the page and on whether you are logged in.
 
 | Data | Guest (no login) | Notes |
 |---|---|---|
@@ -23,83 +25,23 @@ Xiaohongshu's web pages are server-rendered: the page HTML contains a JSON objec
 | Comments | No | The comment count is public; the comment text needs a login. |
 | Follower and following lists | No | |
 
-Two practical details: counts are displayed in Chinese units ("1.7万" is 17,000, "亿" is 100 million), and Xiaohongshu redirects to a login page when it decides a visitor has made too many requests. If www.xiaohongshu.com does not load from your network, the international domain www.rednote.com serves the same pages.
+Two practical details: counts are displayed in Chinese units ("1.7万" is 17,000, "亿" is 100 million), and Xiaohongshu redirects to a login page when it decides a visitor has made too many requests.
 
 ## Option 1: by hand (free, a few notes)
 
 For a handful of notes or profiles, open each one in a browser and copy what you need into a spreadsheet. The app and website both show likes, collects and comment counts on the note. Use the Share button and "copy link" to keep a link that still works for other people, because it includes the `xsec_token`.
 
-## Option 2: a free Python script (public notes)
+## Option 2: logged-in crawlers (not recommended)
 
-This script fetches one note and prints its main fields. It reads the same `__INITIAL_STATE__` object the page uses. It needs `pip install requests`.
+[MediaCrawler](https://github.com/NanmiCoder/MediaCrawler) and similar open-source projects drive a browser that is logged in to an account, which is how they reach keyword search and comments. Keyword search and comments need a login, and automating an account breaks Xiaohongshu's terms. We do not recommend it. Xiaohongshu can restrict or ban accounts it sees doing automated collection. MediaCrawler's license also limits it to non-commercial learning use.
 
-```python
-import json
-import re
+Comments and profiles name real people. Storing them can bring you under China's PIPL, and the GDPR if any are in the EU.
 
-import requests
-
-# Paste a full note link, including ?xsec_token=...
-NOTE_URL = "https://www.xiaohongshu.com/explore/<noteId>?xsec_token=<token>&xsec_source=pc_feed"
-
-html = requests.get(
-    NOTE_URL,
-    headers={
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-                      "(KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-        "Accept-Language": "zh-CN,zh;q=0.9",
-    },
-    timeout=25,
-).text
-
-m = re.search(r"__INITIAL_STATE__\s*=\s*(\{.*?\})\s*</script>", html, re.S)
-if not m:
-    raise SystemExit("No page data found: the link may lack xsec_token, or you were sent to a login page.")
-
-# The object is JavaScript, not strict JSON: it contains `undefined`.
-state = json.loads(m.group(1).replace(":undefined", ":null"))
-detail = (state.get("note") or {}).get("noteDetailMap") or {}
-note = next(iter(detail.values()), {}).get("note")
-if not note:
-    raise SystemExit("The page has no note data: the token may be expired, or the note is private or deleted.")
-
-stats = note.get("interactInfo", {})
-print("Title:   ", note.get("title"))
-print("Author:  ", note.get("user", {}).get("nickname"))
-print("Tags:    ", [t["name"] for t in note.get("tagList", [])])
-print("Likes:   ", stats.get("likedCount"))
-print("Collects:", stats.get("collectedCount"))
-print("Comments:", stats.get("commentCount"))
-print("Text:    ", note.get("desc"))
-```
-
-Profile pages (`https://www.xiaohongshu.com/user/profile/<userId>`) work the same way: the profile sits under `state["user"]["userPageData"]`.
-
-Caveats:
-
-- **This is undocumented.** The field names are whatever Xiaohongshu's front end uses this month. When the site changes, the script breaks and you fix it.
-- **Go slowly.** Send one request every few seconds at most. Fast loops get redirected to the login page, and the script then finds no data.
-- **Counts are strings** like "1.7万" that you convert yourself.
-- **No search or comments.** Those are not in the guest page data.
-
-## Option 3: open-source crawlers (MediaCrawler and others)
-
-[MediaCrawler](https://github.com/NanmiCoder/MediaCrawler) is the best-known open-source project for this. It covers Xiaohongshu together with Douyin, Kuaishou, Bilibili, Weibo, Tieba and Zhihu. It drives a real browser with Playwright and keeps a logged-in session (you log in by scanning a QR code with the app), which is how it reaches keyword search, comments and creator pages that a guest cannot. GitHub also has smaller Xiaohongshu-only projects and Python libraries that call the signed web API with your cookie.
-
-What that costs you:
-
-- **Your account carries the risk.** Every request runs as your logged-in user. Xiaohongshu can restrict or ban accounts it sees doing automated collection, and you would be the one breaking its terms of service. Use an account you can afford to lose, and do not use your main one.
-- **You run and repair it.** You need Python, a browser install and the project's dependencies, and the request signing these tools rely on breaks when Xiaohongshu updates its site. Check when a project was last updated before you depend on it.
-- **License.** MediaCrawler's license limits it to non-commercial learning use. Read the license of any project before you use its output in paid work.
-- **Personal data.** Comments and profiles name real people. Storing them puts you under China's PIPL, and the GDPR if any are in the EU.
-
-If you need keyword search or comment text, a logged-in tool is currently the only way to get it, and these are the trade-offs that come with it.
-
-## Option 4: hosted Xiaohongshu scrapers with an API
+## Option 3: hosted Xiaohongshu scrapers with an API
 
 Hosted scrapers run on someone else's servers and return JSON, CSV or Excel through an HTTP API, usually priced per result. The Apify Store lists several Xiaohongshu scrapers from different developers. When comparing them, check:
 
-- **Whether it needs your cookies or login.** Listings that offer keyword search or comments ask for your `web_session` cookie or a logged-in browser, so the account risk above applies to them too.
+- **Whether it needs your cookies or login.** Listings that offer keyword search or comments ask for your `web_session` cookie or a logged-in browser, so the same terms problem applies to them.
 - **Which inputs it accepts:** note links, profile links, feeds, keyword search, comments.
 - **Price per result,** and whether profiles and failed pages count.
 - **The documented limits.** The guest limits in the table above apply to every no-login scraper, because Xiaohongshu sets them.
@@ -111,23 +53,21 @@ Data Gleaner does not offer a Xiaohongshu scraper at present, so this page gives
 | You need | Use |
 |---|---|
 | A few notes, once | Copy them by hand |
-| Public notes or profiles, and you can maintain code | The free script (Option 2) |
-| Keyword search or comment text | A logged-in tool such as MediaCrawler, on an account you can afford to lose |
-| Public notes, profiles or trending feeds on a schedule, as JSON, without maintaining code or using an account | A hosted no-login scraper (Option 4) |
+| Notes or profiles regularly | Check robots.txt and the terms first; if they allow it, a hosted no-login scraper (Option 3) |
 
 ## FAQ
 
 **Is there a Xiaohongshu API?**
-Not for reading public data. Xiaohongshu's open platform serves merchants and advertisers working with their own stores and campaigns. To read notes and profiles you scrape the website, or call a hosted scraper that exposes the result as an API.
+Not for reading public data. Xiaohongshu's open platform serves merchants and advertisers working with their own stores and campaigns.
 
 **Can I scrape Xiaohongshu without logging in?**
-Yes, for single notes (with `xsec_token` in the link), profiles with their newest notes, and the discovery feeds. Keyword search and comments need a login.
+A guest can read single notes (with `xsec_token` in the link), profiles with their newest notes, and the discovery feeds in a browser. Whether you may automate that is a separate question: check the site's robots.txt and terms first. Keyword search and comments need a login.
 
 **Is there a Xiaohongshu scraper on GitHub?**
-Several. MediaCrawler is the most widely used and covers keyword search and comments through a logged-in browser session. Check each project's license (MediaCrawler's is non-commercial) and its last update date, and expect the account you log in with to carry the ban risk.
+Several, and MediaCrawler is the best known. It works through a logged-in browser session. Keyword search and comments need a login, and automating an account breaks Xiaohongshu's terms. We do not recommend it. Its license is also limited to non-commercial learning use.
 
 **Why does my Xiaohongshu note link return nothing?**
-The link is missing its `xsec_token` parameter, or Xiaohongshu redirected you to a login page because of too many requests. Copy the full link again from the Share button and slow down.
+The link is missing its `xsec_token` parameter, or Xiaohongshu sent you to a login page. Copy the full link again from the Share button.
 
 **Is scraping Xiaohongshu legal?**
 It depends on where you are, what you collect and what you do with it, and this is not legal advice. Reading public pages is a different act from logging in and automating an account against the terms of service. If you keep names, bios or locations, data-protection laws such as China's PIPL and the GDPR apply to how you store and use them.
@@ -149,7 +89,7 @@ It depends on where you are, what you collect and what you do with it, and this 
       "name": "Is there a Xiaohongshu API?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not for reading public data. Xiaohongshu's open platform serves merchants and advertisers working with their own stores and campaigns. To read notes and profiles you scrape the website, or call a hosted scraper that exposes the result as an API."
+        "text": "Not for reading public data. Xiaohongshu's open platform serves merchants and advertisers working with their own stores and campaigns."
       }
     },
     {
@@ -157,7 +97,7 @@ It depends on where you are, what you collect and what you do with it, and this 
       "name": "Can I scrape Xiaohongshu without logging in?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, for single notes (with xsec_token in the link), profiles with their newest notes, and the discovery feeds. Keyword search and comments need a login."
+        "text": "A guest can read single notes (with xsec_token in the link), profiles with their newest notes, and the discovery feeds in a browser. Whether you may automate that is a separate question: check the site's robots.txt and terms first. Keyword search and comments need a login."
       }
     },
     {
@@ -165,7 +105,7 @@ It depends on where you are, what you collect and what you do with it, and this 
       "name": "Is there a Xiaohongshu scraper on GitHub?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Several. MediaCrawler is the most widely used and covers keyword search and comments through a logged-in browser session. Check each project's license (MediaCrawler's is non-commercial) and its last update date, and expect the account you log in with to carry the ban risk."
+        "text": "Several, and MediaCrawler is the best known. It works through a logged-in browser session. Keyword search and comments need a login, and automating an account breaks Xiaohongshu's terms. We do not recommend it. Its license is also limited to non-commercial learning use."
       }
     },
     {
@@ -173,7 +113,7 @@ It depends on where you are, what you collect and what you do with it, and this 
       "name": "Why does my Xiaohongshu note link return nothing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The link is missing its xsec_token parameter, or Xiaohongshu redirected you to a login page because of too many requests. Copy the full link again from the Share button and slow down."
+        "text": "The link is missing its xsec_token parameter, or Xiaohongshu sent you to a login page. Copy the full link again from the Share button."
       }
     },
     {

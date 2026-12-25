@@ -12,19 +12,23 @@ The first test on 20 rows works. Then you send 5,000 and something stops: an HTT
 The endpoint `run-sync-get-dataset-items` is convenient for small inputs, but Apify stops waiting after 300 seconds. You then get HTTP 408 and no rows, while the run goes on, is still charged and keeps its rows in the dataset; do not send the list again, open the run instead. For anything that may take longer, start a run and wait for it:
 
 ```python
+from datetime import timedelta
+
 from apify_client import ApifyClient
 
 client = ApifyClient("YOUR_APIFY_TOKEN")
 run = client.actor("datagleaner/company-domain-finder").call(
     run_input={"csvUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=0",
                "csvNameColumn": "Company", "maxCsvNames": 5000},
-    timeout_secs=4 * 3600,
+    run_timeout=timedelta(hours=4),
     max_total_charge_usd=10,
 )
-print(run["status"], run["defaultDatasetId"])
+if run is None:
+    raise SystemExit("Could not read the run")
+print(run.status, run.default_dataset_id)
 ```
 
-`.call()` starts the run and polls until it ends, however long it takes. Read the results afterwards from `run["defaultDatasetId"]`.
+`.call()` starts the run and polls until it ends, however long it takes. Read the results afterwards from `run.default_dataset_id`.
 
 ## 2. Size the run timeout from the speed of the Actor
 
@@ -48,9 +52,11 @@ You can feed one run's output into the next without downloading it. Most of our 
 ```python
 domains_run = client.actor("datagleaner/company-domain-finder").call(
     run_input={"companies": ["Stripe", "Spotify"]}, max_total_charge_usd=2)
+if domains_run is None:
+    raise SystemExit("Could not read the run")
 
 contacts_run = client.actor("datagleaner/website-contact-details-scraper").call(
-    run_input={"datasetId": domains_run["defaultDatasetId"], "maxDatasetItems": 5000},
+    run_input={"datasetId": domains_run.default_dataset_id, "maxDatasetItems": 5000},
     max_total_charge_usd=5)
 ```
 
@@ -59,7 +65,7 @@ This lets you filter or review the middle step: read the first dataset, drop row
 ## Checklist before a big run
 
 1. Run 100 rows first and read the duration and the bill.
-2. Set `timeout_secs` from that rate, with margin.
+2. Set `run_timeout` from that rate, with margin.
 3. Set `max_total_charge_usd` to what you are willing to lose.
 4. Use `.call()` or start-and-poll, never the synchronous endpoint for long jobs.
 5. Keep the run ID: you can resurrect it.

@@ -191,7 +191,7 @@ There are two routes:
 1. **CSV.** In the Apify Console, open the run's Output tab and export the dataset as CSV. For a spreadsheet, the flat columns are the ones to keep: `emailList` (the site's own addresses as plain strings), `phoneList`, `domain` and `status`. In Google Sheets choose File, Import, Upload, and pick "Insert new sheet". Then match rows to your original list with `VLOOKUP` or `XLOOKUP` on the website column. The `website` value is the input as you typed it, so keep your sheet's URL column in the same form you gave the Actor.
 2. **An Apify integration.** In the Integrations tab of the Actor or a saved task, you can attach another Actor that runs when this one finishes, such as a Google Sheets export Actor from the Apify Store, so the dataset is written to a spreadsheet automatically. Follow that Actor's own setup steps; its options are not part of this scraper.
 
-If you only need to try it, a run of a few sites costs a fraction of a cent, which Apify's free plan credit covers.
+If you only need to try it, a run of five sites costs at most $0.025, which Apify's free plan credit covers.
 
 ## FAQ
 

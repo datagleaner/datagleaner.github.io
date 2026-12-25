@@ -144,7 +144,7 @@ The redesigned trends.google.com Explore page compares up to 8, but pytrends and
 ## Related pages
 
 - [Google Hotels, Trends and News scraper APIs](../google-data-scrapers)
-- [How to scrape Google News with Python](google-news-scraper-python)
+- [News in Python: publisher RSS feeds](google-news-scraper-python)
 
 <!-- jsonld:auto -->
 <script type="application/ld+json">

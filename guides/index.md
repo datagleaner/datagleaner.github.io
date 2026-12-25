@@ -17,14 +17,14 @@ Practical answers to data questions. Each guide covers the free and do-it-yourse
 
 ## Chinese platforms
 
-- [Weibo API in Python: official API, m.weibo.cn and options](weibo-api-python)
+- [Weibo API in Python: the official Open Platform](weibo-api-python)
 - [Weibo brand monitoring: a low-cost social listening setup](weibo-brand-monitoring)
-- [微博爬虫 Python 教程](weibo-scraper-zh)
-- [Bilibili API in Python](bilibili-api-python)
-- [Download Bilibili comments and danmaku](scrape-bilibili-comments-danmaku)
-- [B站弹幕爬取：Python 抓取弹幕和评论](bilibili-danmaku-scraper-zh)
-- [B站视频数据爬取：按关键词搜索，播放量、点赞、投币导出 CSV](bilibili-video-data-scraper-zh)
-- [Xiaohongshu (RedNote) scraper: notes and profiles](scrape-xiaohongshu-rednote)
+- [微博数据怎么获取：官方 API 与 Python 示例](weibo-scraper-zh)
+- [Bilibili API in Python: what is official](bilibili-api-python)
+- [Bilibili danmaku files: read the XML and convert to ASS](scrape-bilibili-comments-danmaku)
+- [B站弹幕文件：解析 XML，转成 CSV 和 ASS](bilibili-danmaku-scraper-zh)
+- [B站视频数据：播放量、点赞和投币怎么获取](bilibili-video-data-scraper-zh)
+- [Xiaohongshu (RedNote): what is public without a login](scrape-xiaohongshu-rednote)
 - [WeChat official account articles scraper](wechat-official-account-articles-scraper)
 - [Weibo sentiment analysis in Python](weibo-sentiment-analysis-python)
 - [Find Bilibili influencers (KOL) for brand marketing](find-bilibili-influencers-kol)
@@ -32,12 +32,12 @@ Practical answers to data questions. Each guide covers the free and do-it-yourse
 ## Google data
 
 - [Google Hotels API: hotel prices as JSON](google-hotels-api)
-- [Scrape Google Hotels with Python, no browser or proxy](scrape-google-hotels-python)
+- [Google Hotels prices in Python: official and partner options](scrape-google-hotels-python)
 - [How to track hotel prices on Google Hotels](track-hotel-prices-google-hotels)
 - [Hotel price comparison API: Booking.com vs Agoda vs Expedia as JSON](hotel-price-comparison-api)
 - [Google Trends API: official alpha, free and paid options](google-trends-api)
 - [Pytrends alternative: Google Trends data in Python](pytrends-alternative-google-trends-python)
-- [Google News scraper in Python](google-news-scraper-python)
+- [News in Python: robots.txt and publisher RSS feeds](google-news-scraper-python)
 - [Google Ads Transparency Center API options](google-ads-transparency-center-api)
 - [Free hotel rate shopper for small hotels](free-hotel-rate-shopper)
 - [Hotel rate parity check: which OTA undercuts your direct rate](hotel-rate-parity-check-google-hotels)
