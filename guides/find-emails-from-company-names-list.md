@@ -32,7 +32,7 @@ run = client.actor("datagleaner/website-contact-details-scraper").call(
 if run is None:
     raise SystemExit("Could not read the run")
 for row in client.dataset(run.default_dataset_id).iterate_items():
-    print(row["domain"], row.get("bestEmail"), row.get("deliverable"), row["status"])
+    print(row["domain"], row.get("bestEmail"), row.get("bestEmailDeliverable"), row["status"])
 ```
 
 Each row is one business with `bestEmail` (deliverable addresses first, sales or support inboxes ranked by kind), phones, social links and the page each came from. Or run the two Actors separately and pass the first run's dataset to the second with `datasetId`, which lets you review and filter the websites by confidence before you pay for scraping them.
