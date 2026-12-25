@@ -85,7 +85,7 @@ curl -s -X POST \
   -d '{"websites":["acme.com","example.org"]}' > emails.csv
 ```
 
-For lists over a few thousand sites, start the run asynchronously and download the dataset from `https://api.apify.com/v2/datasets/<datasetId>/items?format=csv` when it finishes.
+That call waits at most 300 seconds. After that Apify answers HTTP 408 with no rows, while the run goes on and is still charged. A run of 200 sites took 111 seconds in our test, so for lists over about 300 sites start the run with `POST /v2/acts/datagleaner~cheap-website-email-extractor/runs` and download the dataset from `https://api.apify.com/v2/datasets/<datasetId>/items?format=csv` when it finishes.
 
 ## Work the list
 

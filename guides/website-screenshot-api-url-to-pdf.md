@@ -27,7 +27,7 @@ curl -s -X POST \
   -d '{"urls":[{"url":"https://example.com"}],"format":"png","device":"desktop","fullPage":true}'
 ```
 
-The call waits for the run and returns the dataset rows as JSON. Change `format` to `pdf` for a URL to PDF API call.
+The call waits for the run and returns the dataset rows as JSON. It waits at most 300 seconds: after that Apify answers HTTP 408 with no rows, while the run goes on, is still charged and keeps its rows in the dataset. For a long list of pages, start the run with `POST /v2/acts/datagleaner~website-screenshot-pdf/runs` and read its dataset when it ends. Change `format` to `pdf` for a URL to PDF API call.
 
 ## Python
 
@@ -41,8 +41,9 @@ payload = {
     "format": "pdf",
     "pdfPaper": "A4",
 }
-rows = requests.post(api, params={"token": TOKEN}, json=payload, timeout=300).json()
-for row in rows:
+resp = requests.post(api, params={"token": TOKEN}, json=payload, timeout=310)
+resp.raise_for_status()
+for row in resp.json():
     if row["status"] == "ok":
         pdf = requests.get(row["fileUrl"], params={"token": TOKEN}).content
         open("page.pdf", "wb").write(pdf)

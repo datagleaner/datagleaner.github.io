@@ -9,7 +9,7 @@ The first test on 20 rows works. Then you send 5,000 and something stops: an HTT
 
 ## 1. Use start-and-wait, not the synchronous endpoint
 
-The endpoint `run-sync-get-dataset-items` is convenient for small inputs, but Apify stops waiting after 300 seconds. For anything that may take longer, start a run and wait for it:
+The endpoint `run-sync-get-dataset-items` is convenient for small inputs, but Apify stops waiting after 300 seconds. You then get HTTP 408 and no rows, while the run goes on, is still charged and keeps its rows in the dataset; do not send the list again, open the run instead. For anything that may take longer, start a run and wait for it:
 
 ```python
 from apify_client import ApifyClient
@@ -36,7 +36,7 @@ If a run hits its timeout, is aborted, or is migrated by the platform, you do no
 
 ## 4. Cap what a run can spend
 
-Pay-per-event Actors charge as results are produced. Set `max_total_charge_usd` (`maxTotalChargeUsd` in the API) and the run stops charging once the cap is reached. Two supporting facts when you estimate a bill:
+Pay-per-event Actors charge as results are produced. Set `max_total_charge_usd` (`maxTotalChargeUsd` in the API) and the run stops charging once the cap is reached. A capped run can still end as `SUCCEEDED`, and the synchronous endpoint then answers 201, with only the rows finished so far: on 25 December 2026 we sent 40 sites with a $0.01 cap and got 10 rows back. A `timeout` that is too short does the same with some Actors. Count the rows, or read `statusMessage` on the run, before you treat a list as complete. Two supporting facts when you estimate a bill:
 
 - Check what the Actor bills for. With ours, rows with no result (name not found, site with no email, domain with no team page) are free, so the bill is hits times price.
 - Test with the empty input (`{}`) and a junk input too. A good Actor finishes both cheaply and does not loop.

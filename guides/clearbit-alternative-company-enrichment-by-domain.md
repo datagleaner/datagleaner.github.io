@@ -115,6 +115,8 @@ curl -X POST "https://api.apify.com/v2/acts/datagleaner~company-enrichment-by-do
   -d '{"domains": ["stripe.com", "linear.app"]}'
 ```
 
+This call waits at most 300 seconds. After that Apify answers HTTP 408 with no rows, while the run goes on, is still charged and keeps its rows in the run's dataset. For a long list, start the run with `POST /v2/acts/datagleaner~company-enrichment-by-domain/runs` and read its dataset when it ends.
+
 Or start from a public example task, which has the input filled in:
 
 - [Enrich a list of company domains (Clearbit alternative)](https://apify.com/datagleaner/company-enrichment-by-domain/enrich-a-list-of-domains-clearbit-alternative)

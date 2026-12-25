@@ -2,7 +2,7 @@
 
 > Data Gleaner publishes web scraping Actors on the Apify Store. Each returns one JSON record per result (downloadable as CSV or Excel) and charges per result, with no subscription; platform usage is included in the price. Live Actors include website contact details, company team pages and company enrichment by domain. The others listed below are in development and cannot be run yet.
 
-How to call a live Actor: run it from the Apify Console, from Python or JavaScript with the `apify-client` package, through the REST API (`POST https://api.apify.com/v2/acts/datagleaner~<actor>/run-sync-get-dataset-items` with the run input as the JSON body and the header `Authorization: Bearer <APIFY_TOKEN>`), or as a tool through Apify's MCP server (below). You need an Apify account and its API token; no account on the scraped site is needed. Every run can be capped with a maximum total charge, and the Actor stops when it is reached. Prices are those stated in each Actor's README.
+How to call a live Actor: run it from the Apify Console, from Python or JavaScript with the `apify-client` package, through the REST API (`POST https://api.apify.com/v2/acts/datagleaner~<actor>/run-sync-get-dataset-items` with the run input as the JSON body and the header `Authorization: Bearer <APIFY_TOKEN>`; it waits at most 300 seconds, so for a long list start the run with `POST /v2/acts/datagleaner~<actor>/runs` and read its dataset when it ends), or as a tool through Apify's MCP server (below). You need an Apify account and its API token; no account on the scraped site is needed. Every run can be capped with a maximum total charge, and the Actor stops when it is reached. Prices are those stated in each Actor's README.
 
 ## Live on the Apify Store
 
