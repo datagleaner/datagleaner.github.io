@@ -14,7 +14,6 @@ Web scraping APIs that return clean JSON and charge per result (Tender Alerts al
 - [Team Page Contacts](https://apify.com/datagleaner/team-page-contacts): named people from company team pages. Never for German, Austrian, Swiss or Liechtenstein sites, and never from a legal notice.
 - [Company Domain Finder](https://apify.com/datagleaner/company-domain-finder): company names to official websites.
 - [Company Enrichment by Domain](https://apify.com/datagleaner/company-enrichment-by-domain): name, logo, social profiles and contacts for a domain.
-- [Website Screenshot and PDF](https://apify.com/datagleaner/website-screenshot-pdf): a web page as PNG, JPEG or PDF.
 - [Tender Alerts](https://apify.com/datagleaner/tender-alerts): new public tenders and contract awards.
 - [AI Search Visibility](https://apify.com/datagleaner/ai-search-visibility): whether Gemini answers name your brand. You supply your own Gemini API key.
 

@@ -75,7 +75,7 @@ Practical answers to data questions. Each guide covers the free and do-it-yourse
 
 ## Screenshots and AI search
 
-- [Website screenshot API and URL to PDF API (Apify, Python, n8n)](website-screenshot-api-url-to-pdf)
+- [Website screenshot and URL to PDF in Python (Playwright)](website-screenshot-api-url-to-pdf)
 - [Check if your brand shows up in AI answers (Gemini)](check-brand-in-ai-answers-gemini)
 
 ## AI agents

@@ -1,6 +1,6 @@
 # Data Gleaner
 
-> Data Gleaner publishes web scraping Actors on the Apify Store. Each returns JSON records (downloadable as CSV or Excel) and charges per result, with no subscription; platform usage is included in the price. Tender Alerts also charges US$0.005 per run. The eight Actors below are all public.
+> Data Gleaner publishes web scraping Actors on the Apify Store. Each returns JSON records (downloadable as CSV or Excel) and charges per result, with no subscription; platform usage is included in the price. Tender Alerts also charges US$0.005 per run. The seven Actors below are all public.
 
 How to call a live Actor: run it from the Apify Console, from Python or JavaScript with the `apify-client` package, through the REST API (`POST https://api.apify.com/v2/acts/datagleaner~<actor>/run-sync-get-dataset-items` with the run input as the JSON body and the header `Authorization: Bearer <APIFY_TOKEN>`; it waits at most 300 seconds, so for a long list start the run with `POST /v2/acts/datagleaner~<actor>/runs` and read its dataset when it ends), or as a tool through Apify's MCP server (below). You need an Apify account and its API token; no account on the scraped site is needed. Every run can be capped with a maximum total charge, and the Actor stops when it is reached. Prices are those stated in each Actor's README.
 
@@ -12,7 +12,6 @@ How to call a live Actor: run it from the Apify Console, from Python or JavaScri
 
 - [Company Domain Finder](https://apify.com/datagleaner/company-domain-finder): Company names to official websites. Input: `companies` (one name per line, with a country or city if you have one). Output: domain, website URL, confidence score and method, plus logo and LinkedIn company page when found. US$0.001 per website found; names not found are free. Looking up emails too costs extra.
 - [Cheap Website Email Extractor](https://apify.com/datagleaner/cheap-website-email-extractor): Role inboxes such as info@ and phone numbers from the home page plus one contact or about page. Input: `websites`. US$0.0009 per site with a role inbox on the Free plan, down to US$0.0006 on Gold; other sites are free.
-- [Website Screenshot and PDF](https://apify.com/datagleaner/website-screenshot-pdf): A web page as PNG, JPEG or PDF. Input: `urls`. US$0.003 per captured page on the Free and Bronze plans; pages that fail are free.
 - [Tender Alerts](https://apify.com/datagleaner/tender-alerts): New public tenders and contract awards from TED, UK Contracts Finder and USAspending (US awards by civilian agencies only). Input: `keywords`, `cpvCodes`, `naicsCodes`, `buyerCountries`. US$0.003 per notice plus US$0.005 per run.
 - [AI Search Visibility](https://apify.com/datagleaner/ai-search-visibility): Whether Gemini answers name your brand and your competitors. Input: `brand`, `prompts` and your own `geminiApiKey`. US$0.005 per analysed answer on the Free and Bronze plans. Gemini only.
 
@@ -39,7 +38,7 @@ How to call a live Actor: run it from the Apify Console, from Python or JavaScri
 - [Get All URLs From a Sitemap in Python (Index and .gz)](https://datagleaner.github.io/guides/get-all-urls-from-sitemap-python)
 - [Extract Phone Numbers From a List of Websites](https://datagleaner.github.io/guides/extract-phone-numbers-from-websites)
 - [Find Social Media Profiles From a List of Company Websites](https://datagleaner.github.io/guides/find-company-social-media-profiles-from-website)
-- [Website Screenshot API and URL to PDF API (Apify, Python, n8n)](https://datagleaner.github.io/guides/website-screenshot-api-url-to-pdf)
+- [Website Screenshot and URL to PDF in Python (Playwright)](https://datagleaner.github.io/guides/website-screenshot-api-url-to-pdf)
 - [Check If Your Brand Shows Up in AI Answers (Gemini)](https://datagleaner.github.io/guides/check-brand-in-ai-answers-gemini)
 - [Google Sheets - Extract Email From a Website URL](https://datagleaner.github.io/guides/google-sheets-extract-email-from-website-url)
 - [Find Emails for a List of Websites in Google Sheets (Apps Script)](https://datagleaner.github.io/guides/find-emails-for-website-list-in-google-sheets)
