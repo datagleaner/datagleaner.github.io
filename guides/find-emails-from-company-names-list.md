@@ -50,7 +50,7 @@ If 40 of every 100 names resolve to a website and 60% of those sites show an ema
 
 On a mixed list, expect losses at every step:
 
-- **Name to website:** about 96% correct on 50 well-known companies, but only about 39% found correctly on 98 small and local businesses in the Actor's own tests.
+- **Name to website:** about 96% correct on 50 well-known companies, but only about a third found correctly on 200 small businesses (65 correct, 19 wrong, 3 unclear, 113 not found) in the Actor's own tests.
 - **Websites with no published email:** in a 124-site sample of small-business sites from 2 November 2026, 22 published only a contact form or a phone number. The Actor never guesses or builds an address a site does not show.
 - **Sites that refuse bots:** a 403, a rate limit, a bot-check page or a robots.txt that disallows crawlers. The scraper does not work around these and reports them (`failureReason`), free of charge.
 

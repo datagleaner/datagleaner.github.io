@@ -1,6 +1,6 @@
 ---
 title: "Company Name to Website: Bulk Lookup for a Spreadsheet (with Accuracy Numbers)"
-description: "How to turn a list of company names into official websites and domains in bulk: free options, a Python script with confidence scores, and measured accuracy on 50 known and 98 small companies."
+description: "How to turn a list of company names into official websites and domains in bulk: free options, a Python script with confidence scores, and measured accuracy on 50 known and 200 small companies."
 ---
 
 # Company name to website: bulk lookup for a spreadsheet
@@ -48,7 +48,7 @@ For a spreadsheet, share the sheet as "Anyone with the link can view" and pass `
 
 ## How accurate is it?
 
-From the Actor's README, measured on Apify's cloud on 2 November 2026 (build 0.7.6, confidence floor 0.5):
+From the Actor's README, measured on Apify's cloud at a confidence floor of 0.5. The 50 known companies ran on 2 November 2026 (build 0.7.6):
 
 | List | Names | Correct website | Wrong website | Not found (free) |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@ From the Actor's README, measured on Apify's cloud on 2 November 2026 (build 0.7
 | Small (Buttondown, Monmouth Coffee, Tim Ho Wan...) | 15 | 13 | 0 | 2 |
 | **All 50** | 50 | **48 (96%)** | 0 | 2 |
 
-Without the open-data step the same 50 names gave 33 correct (66%), so Wikidata is what carries the result. On a harder set of 98 small and local businesses (UK local firms, job-board companies), of the 59 whose real site we know, 23 were found correctly (39%), 5 got a wrong site and 30 were not found. So expect roughly 3 to 4 in 10 on lists of local businesses, and about 8 in 10 of the rows it does return to be right. Raise `minConfidence` to 0.8 when a wrong site costs you more than a miss. The wrong sites in that test were mostly the same company's site in another country (`westelm.com` for West Elm London).
+Without the open-data step the same 50 names gave 33 correct (66%), so Wikidata is what carries the result. Small businesses are much harder. On 27 December 2026 we ran 100 small shops, trades and offices in 13 countries (35 correct, 14 wrong, 1 unclear, 50 not found) and 100 UK care firms by legal name (30 correct, 5 wrong, 2 unclear, 63 not found). So expect about 1 in 3 found on such lists, and about 3 in 4 of the returned websites to be right. Some correct answers for UK firms with common-word names carry a confidence of about 0.5, so a `minConfidence` of 0.6 leaves them out; raise it when a wrong site costs you more than a miss.
 
 ## Practical notes
 
