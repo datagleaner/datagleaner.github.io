@@ -72,7 +72,7 @@ These Actors charge only when they find something: a website with no email costs
 |---|---|---|---|---|
 | Company Contact Details & Website Email Finder | Website URLs or bare domains | Emails, phones (normalized to E.164), LinkedIn, X, Facebook, Instagram, YouTube, TikTok and GitHub links, contact forms, schema.org addresses, company name and description | US$0.005 per website with an email (US$5.00 per 1,000); sites with only phones or socials are free | [website-contact-details-scraper](https://apify.com/datagleaner/website-contact-details-scraper) |
 | Company Leadership & Team Page Scraper | Company domains | Every named person on the company's own team, about and leadership pages, with job title, seniority, LinkedIn link and published email; it never guesses an email; never for German, Austrian, Swiss or Liechtenstein sites, and never from a legal notice | US$0.004 per person | [team-page-contacts](https://apify.com/datagleaner/team-page-contacts) |
-| Company Enrichment by Domain | Company domains or URLs | Company name, description, logo, the official social profiles the site itself claims (LinkedIn company page, X, Facebook, Instagram, YouTube, TikTok, GitHub), general email and phone, address, founding date and tech hints | US$0.002 per enriched company (US$2.00 per 1,000) | [company-enrichment-by-domain](https://apify.com/datagleaner/company-enrichment-by-domain) |
+| Company Enrichment by Domain | Company domains or URLs | Company name, description, logo, the official social profiles the site itself claims (LinkedIn company page, X, Facebook, Instagram, YouTube, TikTok, GitHub), general email and phone, address, founding date and tech hints | US$0.002 per enriched company (US$2.00 per 1,000); US$0.004 from 4 January 2027 | [company-enrichment-by-domain](https://apify.com/datagleaner/company-enrichment-by-domain) |
 
 **Company Contact Details & Website Email Finder** reads the home page and up to `maxPagesPerSite` pages per site (default 8, up to 30): contact, about, impressum or legal notice, team and company profile pages, including Japanese, Chinese, German, French, Spanish and Italian equivalents. It decodes obfuscated forms such as `name [at] domain [dot] com` and Cloudflare-protected addresses, stays on the same domain and respects `robots.txt` by default. Worked example from its README: 1,000 websites, of which about 60% have an email, costs 600 x US$0.005 = US$3.00.
 
@@ -337,7 +337,7 @@ No login. For a normal list, no proxy either; the Actors run without one by defa
               "@type": "Offer",
               "price": "0.002",
               "priceCurrency": "USD",
-              "description": "US$0.002 per enriched company",
+              "description": "US$0.002 per enriched company (US$0.004 from 4 January 2027)",
               "priceSpecification": {
                 "@type": "UnitPriceSpecification",
                 "price": "0.002",
