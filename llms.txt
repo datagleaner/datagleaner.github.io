@@ -1,6 +1,6 @@
 # Data Gleaner
 
-> Data Gleaner publishes web scraping Actors on the Apify Store. Each returns JSON records (downloadable as CSV or Excel) and charges per result, with no subscription; platform usage is included in the price. Tender Alerts also charges US$0.005 per run. The seven Actors below are all public.
+> Data Gleaner publishes web scraping Actors on the Apify Store. Each returns JSON records (downloadable as CSV or Excel) and charges per result, with no subscription; platform usage is included in the price. The four Actors below are all public.
 
 How to call a live Actor: run it from the Apify Console, from Python or JavaScript with the `apify-client` package, through the REST API (`POST https://api.apify.com/v2/acts/datagleaner~<actor>/run-sync-get-dataset-items` with the run input as the JSON body and the header `Authorization: Bearer <APIFY_TOKEN>`; it waits at most 300 seconds, so for a long list start the run with `POST /v2/acts/datagleaner~<actor>/runs` and read its dataset when it ends), or as a tool through Apify's MCP server (below). You need an Apify account and its API token; no account on the scraped site is needed. Every run can be capped with a maximum total charge, and the Actor stops when it is reached. Prices are those stated in each Actor's README.
 
@@ -9,11 +9,7 @@ How to call a live Actor: run it from the Apify Console, from Python or JavaScri
 - [Company Contact Details & Website Email Finder](https://apify.com/datagleaner/website-contact-details-scraper): Public contact details of websites. Input: `websites` (URLs or bare domains, thousands per run). Output: one record per site with emails, phone numbers in E.164, social profile links, contact form pages, schema.org postal addresses and company name, each with the page it was found on. Price: US$5 per 1,000 websites where at least one email is found (US$0.005 each); every other site, including sites with only phones or social profiles, and sites that fail, is free.
 - [Company Leadership & Team Page Scraper](https://apify.com/datagleaner/team-page-contacts): The people a company publishes on its own site. Input: `domains`; optional `seniority` filter and `maxPeoplePerDomain` (default 25). It reads each domain's team, about and leadership pages. It does not cover German, Austrian, Swiss or Liechtenstein companies and never reads a legal notice (Impressum) for names. Output: one record per named person with job title, seniority, LinkedIn link and email when published; it never guesses emails. Price: US$0.004 per person; domains with no named people are free.
 - [Company Enrichment by Domain](https://apify.com/datagleaner/company-enrichment-by-domain): Name, description, logo, official social profiles, general email and phone, address and tech hints per domain. Input: `domains`. US$0.002 per enriched company (US$0.004 from 4 January 2027); misses free.
-
 - [Company Domain Finder](https://apify.com/datagleaner/company-domain-finder): Company names to official websites. Input: `companies` (one name per line, with a country or city if you have one). Output: domain, website URL, confidence score and method, plus logo and LinkedIn company page when found. US$0.001 per website found; names not found are free. Looking up emails too costs extra.
-- [Cheap Website Email Extractor](https://apify.com/datagleaner/cheap-website-email-extractor): Role inboxes such as info@ and phone numbers from the home page plus one contact or about page. Input: `websites`. US$0.0009 per site with a role inbox on the Free plan, down to US$0.0006 on Gold; other sites are free.
-- [Tender Alerts](https://apify.com/datagleaner/tender-alerts): New public tenders and contract awards from TED, UK Contracts Finder and USAspending (US awards by civilian agencies only). Input: `keywords`, `cpvCodes`, `naicsCodes`, `buyerCountries`. US$0.003 per notice plus US$0.005 per run.
-- [AI Search Visibility](https://apify.com/datagleaner/ai-search-visibility): Whether Gemini answers name your brand and your competitors. Input: `brand`, `prompts` and your own `geminiApiKey`. US$0.005 per analysed answer on the Free and Bronze plans. Gemini only.
 
 ## Use with AI agents (MCP)
 
@@ -32,14 +28,13 @@ How to call a live Actor: run it from the Apify Console, from Python or JavaScri
 - [Find a Company's Leadership Team from Its Own Website](https://datagleaner.github.io/guides/find-leadership-team-from-company-website)
 - [Running an Apify Actor on a Big List](https://datagleaner.github.io/guides/run-apify-actor-bulk-list-timeouts-spend-cap)
 - [Convert a Website to Markdown for an LLM (Free and Paid)](https://datagleaner.github.io/guides/convert-website-to-markdown-for-llm)
-- [Extract Business Emails From a List of Websites for Under $1 per 1,000](https://datagleaner.github.io/guides/extract-emails-from-website-list-under-1-dollar-per-1000)
+- [Email Extractors for a Website List at About $1 per 1,000: List Prices Compared](https://datagleaner.github.io/guides/extract-emails-from-website-list-under-1-dollar-per-1000)
 - [How to Extract Emails From a Website for Free (5 Ways)](https://datagleaner.github.io/guides/extract-emails-from-website-free)
 - [How to Find the Sitemap of a Website (7 Ways)](https://datagleaner.github.io/guides/find-sitemap-of-website)
 - [Get All URLs From a Sitemap in Python (Index and .gz)](https://datagleaner.github.io/guides/get-all-urls-from-sitemap-python)
 - [Extract Phone Numbers From a List of Websites](https://datagleaner.github.io/guides/extract-phone-numbers-from-websites)
 - [Find Social Media Profiles From a List of Company Websites](https://datagleaner.github.io/guides/find-company-social-media-profiles-from-website)
 - [Website Screenshot and URL to PDF in Python (Playwright)](https://datagleaner.github.io/guides/website-screenshot-api-url-to-pdf)
-- [Check If Your Brand Shows Up in AI Answers (Gemini)](https://datagleaner.github.io/guides/check-brand-in-ai-answers-gemini)
 - [Google Sheets - Extract Email From a Website URL](https://datagleaner.github.io/guides/google-sheets-extract-email-from-website-url)
 - [Find Emails for a List of Websites in Google Sheets (Apps Script)](https://datagleaner.github.io/guides/find-emails-for-website-list-in-google-sheets)
 - [Export Sitemap URLs to Excel or CSV (Index, .gz, Many Sites)](https://datagleaner.github.io/guides/sitemap-to-csv-excel)
