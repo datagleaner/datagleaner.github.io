@@ -32,11 +32,11 @@ print(run.status, run.default_dataset_id)
 
 ## 2. Size the run timeout from the speed of the Actor
 
-A run has a time limit (the Actor's default is often one hour). Work out your rate before a big run: run 100 rows, note the duration in the run's page, and scale. For our Company Domain Finder, open-data lookups go one name at a time (the Wikimedia API's rule), roughly 2 seconds per name, so about 1,800 names fit the default hour and 10,000 names need about 6 hours. Memory matters for scrapers that parse pages: Apify gives a run CPU in proportion to its memory, so memory sets the speed.
+A run has a time limit (the Actor's default is often one hour). Work out your rate before a big run: run 100 rows, note the duration in the run's page, and scale. For our Company Domain Finder, open-data lookups go one name at a time (the Wikimedia API's rule), roughly 2 seconds per name, so about 1,800 names fit the default hour and 10,000 names need about 6 hours. Our [Website Contact Details Scraper](https://apify.com/datagleaner/website-contact-details-scraper) reads many websites at once: in our own test on 28 December 2026, a list of 10,000 business websites finished in one run in 140 minutes. Its default limit is 6 hours; for more than 10,000 websites we advise a timeout of 2 seconds per website. Memory matters for scrapers that parse pages: Apify gives a run CPU in proportion to its memory, so memory sets the speed.
 
 ## 3. A stopped run can be resurrected
 
-If a run hits its timeout, is aborted, or is migrated by the platform, you do not have to start again. In the Console, open the run's Actions menu and choose Resurrect, or call `POST /v2/actor-runs/RUN_ID/resurrect`, with a longer timeout. For the Company Domain Finder, rows already returned are not pushed or billed again. Check the Actor's README before relying on that for another Actor.
+If a run hits its timeout, is aborted, or is migrated by the platform, you do not have to start again. In the Console, open the run's Actions menu and choose Resurrect, or call `POST /v2/actor-runs/RUN_ID/resurrect`, with a longer timeout. For the Company Domain Finder, rows already returned are not pushed or billed again. Do not resurrect a run of our Website Contact Details Scraper that started before 28 December 2026, 14:30 UTC: it would use the old version, which could charge finished websites of a very long list again. Start a new run with its `REMAINING_INPUT` record as the input. Check the Actor's README before relying on that for another Actor.
 
 ## 4. Cap what a run can spend
 
