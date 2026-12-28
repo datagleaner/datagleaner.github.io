@@ -32,7 +32,7 @@ Create a free Apify account and copy your API token from Settings, Integrations.
 In your sheet open Extensions, Apps Script, delete the starter code and paste this. Save it, then reload the sheet.
 
 ```javascript
-var ACTOR_URL = 'https://api.apify.com/v2/acts/datagleaner~website-contact-details-scraper/run-sync-get-dataset-items';
+var ACTOR_URL = 'https://api.apify.com/v2/acts/datagleaner~website-contact-details-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=0.125';
 var BATCH_SIZE = 25;
 
 function onOpen() {
@@ -63,10 +63,14 @@ function rowFor(site, item) {
   return [email, deliverable, phones, linkedin, item.status];
 }
 
+function siteKey(site) {
+  return String(site).trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[\/?#]/)[0];
+}
+
 function rowsFromItems(sites, items) {
-  var byWebsite = {};
-  items.forEach(function (it) { byWebsite[it.website] = it; });
-  return sites.map(function (s) { return rowFor(s, byWebsite[s]); });
+  var bySite = {};
+  items.forEach(function (it) { bySite[siteKey(it.website)] = it; });
+  return sites.map(function (s) { return rowFor(s, bySite[siteKey(s)]); });
 }
 
 function findEmails() {
@@ -85,10 +89,15 @@ function findEmails() {
     if (site && !r[5]) todo.push({ row: i + 2, site: site });
   });
 
-  for (var i = 0; i < todo.length; i += BATCH_SIZE) {
+  var groups = {};
+  todo.forEach(function (b) { (groups[siteKey(b.site)] = groups[siteKey(b.site)] || []).push(b); });
+  var keys = Object.keys(groups);
+
+  for (var i = 0; i < keys.length; i += BATCH_SIZE) {
     if (Date.now() - started > 4.5 * 60 * 1000) break;  // Apps Script stops a run at 6 minutes; run the menu item again to continue
-    var batch = todo.slice(i, i + BATCH_SIZE);
-    var sites = batch.map(function (b) { return b.site; });
+    var part = keys.slice(i, i + BATCH_SIZE);
+    var batch = [].concat.apply([], part.map(function (k) { return groups[k]; }));
+    var sites = part.map(function (k) { return groups[k][0].site; });
     var resp = UrlFetchApp.fetch(ACTOR_URL, {
       method: 'post',
       contentType: 'application/json',
@@ -101,7 +110,7 @@ function findEmails() {
       batch.forEach(function (b) { sheet.getRange(b.row, 6).setValue('HTTP ' + code); });
       continue;
     }
-    var rows = rowsFromItems(sites, JSON.parse(resp.getContentText()));
+    var rows = rowsFromItems(batch.map(function (b) { return b.site; }), JSON.parse(resp.getContentText()));
     batch.forEach(function (b, k) { sheet.getRange(b.row, 2, 1, 5).setValues([rows[k]]); });
     SpreadsheetApp.flush();
   }
@@ -122,9 +131,9 @@ The field names come from the Actor's input schema. `maxPagesPerSite` is 1 to 30
 
 ## How the script behaves
 
-- **Batching.** It sends 25 domains per call. The `run-sync-get-dataset-items` endpoint holds the connection open until the run ends and Apify stops waiting after 300 seconds, so a small batch keeps each call well under that limit. In our test, 5 sites came back in about 14 seconds.
+- **Batching.** It sends 25 sites per call, each call capped at US$0.125 (`maxTotalChargeUsd`); repeated rows and branch pages of one host are sent once. The `run-sync-get-dataset-items` endpoint holds the connection open until the run ends and Apify stops waiting after 300 seconds, so a small batch keeps each call well under that limit. In our test, 5 sites came back in about 14 seconds.
 - **Resuming.** Rows with a value in column F are skipped. If a run hits the time guard, a network error or an HTTP error (written as `HTTP 408` and so on in F), clear those F cells and run the menu item again.
-- **Matching rows.** The Actor returns one row per website with the `website` value exactly as you gave it, and the script matches on that string, not on order. Do not edit column A while it runs.
+- **Matching rows.** The Actor returns the `website` value exactly as it was sent, and the script matches every row of that host on it, not on order and not on `domain` (a redirect changes the domain). Do not edit column A while it runs.
 - **Token.** It lives in Script Properties (`APIFY_TOKEN`) and is sent in an `Authorization` header, so it is not in a cell, a URL or the sheet's version history. Do not share the Apps Script project with people who should not use your Apify credit.
 
 ## What it costs
