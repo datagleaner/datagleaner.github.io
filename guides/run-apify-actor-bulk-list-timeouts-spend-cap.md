@@ -32,7 +32,7 @@ print(run.status, run.default_dataset_id)
 
 ## 2. Size the run timeout from the speed of the Actor
 
-A run has a time limit (the Actor's default is often one hour). Work out your rate before a big run: run 100 rows, note the duration in the run's page, and scale. For our Company Domain Finder, open-data lookups go one name at a time (the Wikimedia API's rule), roughly 2 seconds per name, so about 1,800 names fit the default hour and 10,000 names need about 6 hours. Our [Website Contact Details Scraper](https://apify.com/datagleaner/website-contact-details-scraper) reads many websites at once: in our own test on 28 December 2026, a list of 10,000 business websites finished in one run in 140 minutes. Its default limit is 6 hours; for more than 10,000 websites we advise a timeout of 2 seconds per website. Memory matters for scrapers that parse pages: Apify gives a run CPU in proportion to its memory, so memory sets the speed.
+A run has a time limit (each Actor has its own default, shown under Run options). Work out your rate before a big run: run 100 rows, note the duration in the run's page, and scale. For our Company Domain Finder, open-data lookups go one name at a time (the Wikimedia API's rule), roughly 2 seconds per name. Its default limit is 3 hours, enough for about 5,000 names; 10,000 names need about 6 hours. Our [Website Contact Details Scraper](https://apify.com/datagleaner/website-contact-details-scraper) (its title on Apify is Email Extractor & Contact Details Scraper) reads many websites at once: in our own test on 28 December 2026, a list of 10,000 business websites finished in one run in 140 minutes. Its default limit is 6 hours; for more than 10,000 websites we advise a timeout of 2 seconds per website. Memory matters for scrapers that parse pages: Apify gives a run CPU in proportion to its memory, so memory sets the speed.
 
 ## 3. A stopped run can be resurrected
 
@@ -68,7 +68,7 @@ This lets you filter or review the middle step: read the first dataset, drop row
 2. Set `run_timeout` from that rate, with margin.
 3. Set `max_total_charge_usd` to what you are willing to lose.
 4. Use `.call()` or start-and-poll, never the synchronous endpoint for long jobs.
-5. Keep the run ID: you can resurrect it.
+5. Keep the run ID: you can resurrect it, with the exception in section 3.
 
 Disclosure: the examples use Actors we publish, and the same four settings apply to any Actor on the platform. Further reading: [company name to website, bulk lookup](company-name-to-website-bulk-lookup), [find emails from a list of company names](find-emails-from-company-names-list).
 

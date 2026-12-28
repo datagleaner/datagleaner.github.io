@@ -131,7 +131,7 @@ The field names come from the Actor's input schema. `maxPagesPerSite` is 1 to 30
 
 ## How the script behaves
 
-- **Batching.** It sends 25 sites per call, each call capped at US$0.125 (`maxTotalChargeUsd`); repeated rows and branch pages of one host are sent once. The `run-sync-get-dataset-items` endpoint holds the connection open until the run ends and Apify stops waiting after 300 seconds, so a small batch keeps each call well under that limit. In our test, 5 sites came back in about 14 seconds.
+- **Batching.** It sends 25 sites per call, each call capped at US$0.125 (`maxTotalChargeUsd`); repeated rows and branch pages of one host are sent once. The `run-sync-get-dataset-items` endpoint holds the connection open until the run ends and Apify stops waiting after 300 seconds, so a small batch keeps each call well under that limit.
 - **Resuming.** Rows with a value in column F are skipped. If a run hits the time guard, a network error or an HTTP error (written as `HTTP 408` and so on in F), clear those F cells and run the menu item again.
 - **Matching rows.** The Actor returns the `website` value exactly as it was sent, and the script matches every row of that host on it, not on order and not on `domain` (a redirect changes the domain). Do not edit column A while it runs.
 - **Token.** It lives in Script Properties (`APIFY_TOKEN`) and is sent in an `Authorization` header, so it is not in a cell, a URL or the sheet's version history. Do not share the Apps Script project with people who should not use your Apify credit.
