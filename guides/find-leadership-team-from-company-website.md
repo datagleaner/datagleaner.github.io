@@ -49,7 +49,7 @@ It costs US$0.004 per person found with a role, and nothing for domains with no 
 
 ## What it does not do
 
-- **It does not guess emails.** An email is returned only when the company's own page publishes it and it is not personal. Free-mail addresses and `first.last@` style addresses are dropped, so the email column is usually empty. Use the company's published inbox, or a phone call, or an introduction.
+- **It does not guess emails.** An email is returned only when the company's own page publishes it. Free-mail addresses and `first.last@` style addresses are dropped, so the email column is usually empty. Use the company's published inbox, or a phone call, or an introduction.
 - **It does not cover German, Austrian, Swiss or Liechtenstein companies**, and never reads a legal notice (Impressum) for names. Those sites return no people.
 - **It only reads the company's own pages.** It does not read LinkedIn or any walled social network, and it obeys robots.txt.
 - **Small companies often have no team page.** A site with no named people returns a free, empty row. Use [contact details](find-emails-from-company-names-list) for those.

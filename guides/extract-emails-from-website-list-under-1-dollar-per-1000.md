@@ -7,7 +7,7 @@ description: "A bulk email extractor for a website list: a worked run on 20 real
 
 If you have a list of company websites (a CSV, a sheet, a lead export) and want the general inbox of each one, you do not need a heavy crawler. The [Cheap Website Email Extractor](https://apify.com/datagleaner/cheap-website-email-extractor) reads each site's homepage plus one contact or about page and returns the company's role inboxes (info@, sales@, enquiries@) and phone numbers. It is priced per site that returns an email: **$0.0009 on the Apify Free plan, down to $0.0006 on Gold, so from $0.60 per 1,000.** Sites with no email, blocked sites and failed sites are free.
 
-It returns role inboxes on the site's own domain only. It never returns named people's addresses, and it does not guess addresses.
+It is built to return role inboxes on the site's own domain and to leave out named people's addresses; a name filter can miss one, so check the list before you write to it. It does not guess addresses.
 
 ## A worked example: 20 real business sites
 
