@@ -21,7 +21,7 @@ Wikidata states the official website of many well-known companies, under a CC0 l
 
 ## Doing all three in one run
 
-The [Company Domain Finder](https://apify.com/datagleaner/company-domain-finder) on the Apify Store combines options 2 and 3 (open data first, then verified guesses) and returns the domain, website URL, a 0 to 0.99 confidence, the method, the logo URL, the LinkedIn company page and up to 3 alternatives. It costs US$1.00 per 1,000 domains found, and names it does not find are free.
+The [Company Domain Finder](https://apify.com/datagleaner/company-domain-finder) on the Apify Store combines options 2 and 3 (open data first, then verified guesses) and returns the domain, website URL, a 0 to 0.99 confidence, the method, the logo URL, the LinkedIn company page and up to 3 alternatives. It costs US$1.00 per 1,000 domains found, and names it does not find are free; from 8 January 2027 a run also has a start fee of US$0.0005 per GB of memory.
 
 ```python
 # pip install apify-client
