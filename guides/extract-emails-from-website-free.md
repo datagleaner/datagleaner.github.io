@@ -149,6 +149,8 @@ Three sites cap this run at three billable results, at most about US$0.015. For 
 - **Verify before you send.** Addresses on old pages go stale, and pattern guesses can be wrong. Bounces hurt your sender reputation.
 - **The law applies to what you do with the addresses.** An email can be personal data. GDPR, CAN-SPAM and local anti-spam laws govern storing and emailing people, whichever method found the address. Some sites' terms also forbid automated collection.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 **How do I extract all email addresses from a website?**

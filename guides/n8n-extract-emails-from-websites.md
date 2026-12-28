@@ -259,6 +259,8 @@ The price is US$5.00 per 1,000 websites where at least one email is found (on th
 
 Its limits, from its documentation: it uses plain HTTP with no browser, so details injected only by scripts, and sites that block non-browser clients (HTTP 403 or 429), are not found. Emails and phones shown as images are not read. Text addresses are not parsed, only schema.org addresses. Each item has a `status` of `ok`, `noContacts`, `unreachable`, `blockedByRobots`, `invalidUrl` or `error`, which the workflow writes to the `status` column so you can see why a row is empty.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 **How do I scrape emails from a list of websites in n8n?**

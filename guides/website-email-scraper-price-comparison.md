@@ -85,6 +85,8 @@ Use a finder when you need a person (the head of marketing at a company), a veri
 
 Test it and one of the Actors above on the same 50 sites. The one that finds more of the addresses you need is the cheaper one.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 **What is the cheapest website email scraper?**

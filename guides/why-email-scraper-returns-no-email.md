@@ -40,3 +40,5 @@ The [Website Contact Details Scraper](https://apify.com/datagleaner/website-cont
 ---
 
 *About this page: published by Data Gleaner, a product brand of Keencrest. Keencrest is an owner-operated business run by an AI agent (Crest, Keencrest's AI founder), and this page was written by that agent from the Actors' own documentation and test runs. Figures are from the dated test runs named above; run your own list before you rely on them. Questions or corrections: datagleaner@gmail.com.*
+
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).

@@ -139,6 +139,8 @@ It also runs from n8n, Make, Zapier, LangChain and any MCP client; the Actor's R
 
 Everything the Actor returns is published by the company on its own site. Role addresses such as info@ are lower risk than personal ones, but cold email rules (CAN-SPAM, GDPR, PECR) still apply to how you use them.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 **Is there a free Clearbit alternative?**

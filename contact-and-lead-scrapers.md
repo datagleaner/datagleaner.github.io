@@ -164,6 +164,8 @@ This is general information, not legal advice.
 
 In practice: collect only what you need, keep the source page for each address (it answers "where did you get my email?"), verify addresses before sending, and keep an unsubscribe list.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 **How do I find email addresses from a list of websites for free?**

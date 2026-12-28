@@ -178,6 +178,8 @@ This run covers one site, so it costs at most US$0.005.
 - **Large results do not belong in the context window.** Ask the agent for a small sample or a summary, and pull the full dataset from Apify Console or the API.
 - **Long field descriptions are cut.** The Apify server truncates input field descriptions over 500 characters when it builds a tool, so an Actor with a terse schema can be easier for an agent to use correctly than one with a long one.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 ### Is there a free web scraping MCP server?

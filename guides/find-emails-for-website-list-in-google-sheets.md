@@ -168,6 +168,8 @@ This script fills in the emails. To track replies and next steps as well, add th
 - **Apps Script quotas.** A run stops at 6 minutes and consumer accounts have a daily URL-fetch quota (see Google's current quotas page), so very long lists take several runs or days. Above a few thousand rows, run the Actor from Python or the Apify Console and import the CSV.
 - **Use the data responsibly.** Check GDPR, CCPA and anti-spam rules for your country and recipients before emailing anyone.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 **How do I find emails from a list of websites in Google Sheets?**

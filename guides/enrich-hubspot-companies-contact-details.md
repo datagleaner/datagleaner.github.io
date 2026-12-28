@@ -262,6 +262,8 @@ with open("hubspot-companies-import.csv", "w", newline="", encoding="utf-8") as 
 
 For no code, paste the domains into **Websites**, click **Start**, export the dataset as CSV or Excel, and reshape the columns to the mapping table.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 **Can HubSpot find a company's email and phone number automatically?**

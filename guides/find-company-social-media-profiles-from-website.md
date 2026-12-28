@@ -241,6 +241,8 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 
 The `socials` object has one list per network (`linkedin`, `twitter`, `facebook`, `instagram`, `youtube`, `tiktok`, `github`, `pinterest`, `threads`, `telegram`, `whatsapp`, `discord`, `reddit`, `snapchat`), and each entry has a `url` and a `foundOn` field. `mentionedSocials` has the same shape for profiles the site links that are not its own.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 **How do I find a company's social media profiles from its website?**

@@ -222,6 +222,8 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 
 Each item has a `status` (`ok`, `noContacts`, `unreachable`, `blockedByRobots`, `invalidUrl` or `error`) and a `phones` list, so sites with no number are easy to filter out. You can also export the dataset as CSV, Excel or JSON from the Apify Console instead of writing code.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 **How do I extract phone numbers from a website?**

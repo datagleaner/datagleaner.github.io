@@ -193,6 +193,8 @@ There are two routes:
 
 If you only need to try it, a run of five sites costs at most $0.025, which Apify's free plan credit covers.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 **How do I extract an email address from a URL in Google Sheets?**

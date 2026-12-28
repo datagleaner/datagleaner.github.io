@@ -270,6 +270,8 @@ with open("leads_enriched.csv", "w", newline="", encoding="utf-8") as f:
 
 Each item has a `status` (`ok`, `noContacts`, `unreachable`, `blockedByRobots`, `invalidUrl` or `error`), so rows that failed are easy to separate from rows that are simply empty. You can also export the dataset as CSV, Excel or JSON from the Apify Console and merge it yourself.
 
+**Acceptable use:** do not use the results to send unsolicited commercial messages where the law forbids it; see [Responsible use](https://apify.com/datagleaner/website-contact-details-scraper#responsible-use).
+
 ## FAQ
 
 **How do I find emails for Google Maps leads?**
