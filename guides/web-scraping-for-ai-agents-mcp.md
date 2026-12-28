@@ -110,6 +110,8 @@ The older parameter `?actors=` still works and means the same thing as `?tools=`
 
 Preloading has two practical effects. The agent's tool list stays short, which leaves more of the model's context for your task. And the agent can only run the scrapers you listed, which is the simplest way to know what it will spend money on.
 
+Data Gleaner also has a ready-made URL that preloads its four tools (website contact details, team page contacts, company enrichment by domain and company name to website), [listed on Glama](https://glama.ai/mcp/connectors/io.github.datagleaner/data-gleaner-mcp).
+
 ## Keep an agent from running up a bill
 
 An agent decides on its own how many times to call a tool and with what limits. With a scraper that bills per result, that decision is a spending decision. Four controls, from simplest to strictest:
