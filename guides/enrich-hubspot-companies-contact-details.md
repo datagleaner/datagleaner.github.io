@@ -221,6 +221,8 @@ This replaces `scan()` above and writes the same import file:
 # pip install apify-client
 import csv
 import os
+import re
+from decimal import Decimal
 
 from apify_client import ApifyClient
 
@@ -230,16 +232,25 @@ client = ApifyClient(os.environ["APIFY_TOKEN"])
 with open("hubspot-companies-export.csv", newline="", encoding="utf-8-sig") as f:
     rows = [r for r in csv.DictReader(f) if r["Company domain name"].strip()]
 
+def key(site):
+    text = re.sub(r"^(https?://)?(www\.)?", "", site.strip().lower())
+    return re.split(r"[/?#]", text)[0]
+
+
+send = {}
+for r in rows:
+    send.setdefault(key(r["Company domain name"]), r["Company domain name"].strip())
+
 run = client.actor("datagleaner/website-contact-details-scraper").call(run_input={
-    "websites": [r["Company domain name"].strip() for r in rows],
+    "websites": list(send.values()),
     "maxPagesPerSite": 8,
     "respectRobotsTxt": True,
     "defaultCountry": "",
-})
+}, max_total_charge_usd=Decimal("5"))
 if run is None:
     raise SystemExit("The Actor run did not start.")
 
-by_site = {item["website"]: item
+by_site = {key(item["website"]): item
            for item in client.dataset(run.default_dataset_id).iterate_items()}
 
 with open("hubspot-companies-import.csv", "w", newline="", encoding="utf-8") as g:
@@ -247,7 +258,7 @@ with open("hubspot-companies-import.csv", "w", newline="", encoding="utf-8") as 
     w.writerow(["Record ID", "Generic email", "Phone number", "LinkedIn company page",
                 "Street address", "City", "State/Region", "Postal code", "Country/Region"])
     for r in rows:
-        item = by_site.get(r["Company domain name"].strip())
+        item = by_site.get(key(r["Company domain name"]))
         if not item or item["status"] != "ok":
             continue
         email = next((e["value"] for e in item["emails"]

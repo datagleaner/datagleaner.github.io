@@ -5,7 +5,7 @@ description: "An n8n workflow that reads websites from a Google Sheet and writes
 
 # n8n workflow to scrape emails from a list of websites
 
-To scrape emails from a list of websites in n8n, read the sites from a Google Sheet, send each one to a scraper that crawls its contact, impressum and team pages, and write the emails, phones, social links and contact-form URLs back to the same row with a Google Sheets "Append or Update Row" step. The simplest scraper step is an HTTP Request node that calls Apify's `run-sync-get-dataset-items` endpoint, because it needs no community node, no self-hosting and no regex Code node, so it works on n8n Cloud. This page gives the importable workflow JSON for that, a free no-code version that only reads the home page, a free Python script that reads several pages, and the limits of each.
+To scrape emails from a list of websites in n8n, read the sites from a Google Sheet, send each one to a scraper that crawls its contact, impressum and team pages, and write the emails, phones, social links and contact-form URLs back to every row of that website with a Google Sheets update step. The simplest scraper step is an HTTP Request node that calls Apify's `run-sync-get-dataset-items` endpoint, because it needs no community node and no self-hosting, so it works on n8n Cloud. This page gives the importable workflow JSON for that, a free no-code version that only reads the home page, a free Python script that reads several pages, and the limits of each.
 
 Disclosure: Data Gleaner, the scraper used in the main workflow, is us. The two free methods on this page need no account beyond n8n and Google.
 
@@ -127,13 +127,13 @@ Here the Sheet is both the input and the output.
 
 ### The sheet
 
-Make a sheet with a header row and these columns: `website`, `emails`, `phones`, `socials`, `contact_form`, `status`. Fill only `website`, one site per row, as a full URL or a bare domain, with no blank rows in between. The workflow writes the other columns. A blank `website` cell sends an empty list, and the Actor then runs its built-in example site instead, so delete empty rows first.
+Make a sheet with a header row and these columns: `website`, `emails`, `phones`, `socials`, `contact_form`, `status`. Fill only `website`, one site per row, as a full URL or a bare domain, with no blank rows in between. The workflow writes the other columns. Blank cells are not sent.
 
 ### The workflow
 
 The Actor is [Website Contact Details Scraper](https://apify.com/datagleaner/website-contact-details-scraper) on the Apify Store. From its documentation, for each website it fetches the home page and the pages most likely to hold contact details (contact, about, impressum / legal notice, team, company profile and footer links, including Japanese, Chinese, German, French, Spanish and Italian names), on the same site only (plus a subdomain when a link clearly names a contact page), up to `maxPagesPerSite` pages (8 by default, 30 at most). It respects `robots.txt` by default. It returns emails (including obfuscated forms and Cloudflare email protection), phone numbers validated with libphonenumber and normalized to E.164, social profiles, contact forms, schema.org addresses and the company name, as one item per website, each value with the page it was found on.
 
-The JSON below has four nodes: Manual Trigger, Google Sheets "Get Row(s)", HTTP Request, and Google Sheets "Append or Update Row" matching on the `website` column. The HTTP Request node sends `{"websites": ["<the row's site>"], "maxPagesPerSite": 8}` and receives that site's result. The Google Sheets step maps the result onto your columns with plain n8n expressions (`.map(...).join(', ')`), not a Code node.
+The JSON below reads the sheet, has a Code node send each website once in groups of 50, calls the Actor with an HTTP Request node capped at US$1 per request (`maxTotalChargeUsd`), and has a second Code node give every row of a website its result before the Google Sheets step writes it back by `row_number`. The match is on the `website` field, not on `domain`, which changes when a site redirects. Social pages, map links and empty cells are not sent.
 
 {% raw %}
 ```json
@@ -142,73 +142,223 @@ The JSON below has four nodes: Manual Trigger, Google Sheets "Get Row(s)", HTTP 
   "nodes": [
     {
       "parameters": {},
+      "id": "b1200000-0000-4000-8000-000000000001",
       "name": "Manual Trigger",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [0, 0]
+      "position": [
+        0,
+        0
+      ]
     },
     {
       "parameters": {
-        "documentId": { "__rl": true, "mode": "list", "value": "" },
-        "sheetName": { "__rl": true, "mode": "list", "value": "" },
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "name"
+        },
         "options": {}
       },
-      "name": "Get websites",
+      "id": "b1200000-0000-4000-8000-000000000002",
+      "name": "Read Sheet",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [220, 0]
+      "position": [
+        220,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Pick your spreadsheet and tab. Needs a column named website (header in row 1) and empty columns email and status.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const cell = (value) => String(value || '').trim().split(/[\\s;]+|,(?=\\s|https?:|www\\.)/)[0].split(/[?#]/)[0].replace(/[,;]+$/, '');\nconst siteKey = (value) => {\n  const m = /^(?:[a-z][a-z0-9+.-]*:\\/\\/)?([^\\/?#\\s@,;]+\\.[^\\/?#\\s@,;]+)(?=$|[\\/?#])(.*)$/i.exec(cell(value));\n  if (!m) return '';\n  const host = m[1].toLowerCase().replace(/:\\d+$/, '').replace(/\\.$/, '').replace(/^www\\./, '');\n  const path = m[2].replace(/\\/+$/, '');\n  if (/(^|\\.)(facebook\\.com|fb\\.com|fb\\.me|instagram\\.com|linkedin\\.com|x\\.com|twitter\\.com|tiktok\\.com|youtube\\.com|youtu\\.be|linktr\\.ee|goo\\.gl|g\\.page)$/.test(host)) return '';\n  if (/^(maps\\.)?google\\.[a-z.]{2,6}$/.test(host)) return '';\n  return /^(sites\\.google\\.com|yell\\.com|yellowpages\\.com|yelp\\.[a-z.]+|tripadvisor\\.[a-z.]+)$/.test(host) ? host + path : host;\n};\nconst depth = (value) => value.replace(/^[a-z]+:\\/\\//i, '').replace(/\\/+$/, '').split('/').length;\nconst best = new Map();\nfor (const { json } of $input.all()) {\n  const key = siteKey(json.website);\n  if (!key) continue;\n  const sent = cell(json.website);\n  if (!best.has(key) || depth(sent) < depth(best.get(key))) best.set(key, sent);\n}\nconst websites = [...best.values()];\nconst bodies = [];\nfor (let i = 0; i < websites.length; i += 50) {\n  bodies.push({ json: { websites: websites.slice(i, i + 50), maxPagesPerSite: 8 } });\n}\nreturn bodies;"
+      },
+      "id": "b1200000-0000-4000-8000-000000000003",
+      "name": "One request per site",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "notes": "Repeated rows and pages of one website are sent once. Social, map and empty cells are not sent. 50 sites per request, so a sheet of any length works. Apify waits at most 300 seconds per request, then answers 408 while the run goes on and is charged.",
+      "notesInFlow": true
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.apify.com/v2/actors/datagleaner~website-contact-details-scraper/run-sync-get-dataset-items",
+        "url": "https://api.apify.com/v2/acts/datagleaner~website-contact-details-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=1",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { websites: [$json.website], maxPagesPerSite: 8 } }}",
+        "jsonBody": "={{ JSON.stringify($json) }}",
         "options": {
-          "batching": { "batch": { "batchSize": 5, "batchInterval": 0 } },
-          "timeout": 310000
+          "timeout": 310000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 30000
+            }
+          }
         }
       },
-      "name": "Scrape contacts",
+      "id": "b1200000-0000-4000-8000-000000000005",
+      "name": "Apify run-sync",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [440, 0]
+      "position": [
+        880,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify token (Authorization: Bearer ...)"
+        }
+      },
+      "notes": "Create a Header Auth credential: Name = Authorization, Value = Bearer YOUR_APIFY_TOKEN. maxTotalChargeUsd=1 caps spend per request; a request that reaches it returns only the sites finished so far, and the others are written as missing.",
+      "notesInFlow": true
     },
     {
       "parameters": {
-        "operation": "appendOrUpdate",
-        "documentId": { "__rl": true, "mode": "list", "value": "" },
-        "sheetName": { "__rl": true, "mode": "list", "value": "" },
+        "jsCode": "const cell = (value) => String(value || '').trim().split(/[\\s;]+|,(?=\\s|https?:|www\\.)/)[0].split(/[?#]/)[0].replace(/[,;]+$/, '');\nconst siteKey = (value) => {\n  const m = /^(?:[a-z][a-z0-9+.-]*:\\/\\/)?([^\\/?#\\s@,;]+\\.[^\\/?#\\s@,;]+)(?=$|[\\/?#])(.*)$/i.exec(cell(value));\n  if (!m) return '';\n  const host = m[1].toLowerCase().replace(/:\\d+$/, '').replace(/\\.$/, '').replace(/^www\\./, '');\n  const path = m[2].replace(/\\/+$/, '');\n  if (/(^|\\.)(facebook\\.com|fb\\.com|fb\\.me|instagram\\.com|linkedin\\.com|x\\.com|twitter\\.com|tiktok\\.com|youtube\\.com|youtu\\.be|linktr\\.ee|goo\\.gl|g\\.page)$/.test(host)) return '';\n  if (/^(maps\\.)?google\\.[a-z.]{2,6}$/.test(host)) return '';\n  return /^(sites\\.google\\.com|yell\\.com|yellowpages\\.com|yelp\\.[a-z.]+|tripadvisor\\.[a-z.]+)$/.test(host) ? host + path : host;\n};\nconst found = new Map();\nfor (const { json } of $input.all()) {\n  const key = siteKey(json.website);\n  if (key) found.set(key, json);\n}\nreturn $('Read Sheet').all()\n  .filter(({ json }) => String(json.website || '').trim())\n  .map(({ json }) => {\n    const key = siteKey(json.website);\n    const hit = found.get(key);\n    return { json: {\n      row_number: json.row_number,\n      emails: (hit?.emailList || []).join(', '),\n      phones: (hit?.phoneList || []).join(', '),\n      socials: Object.values(hit?.socials || {}).flat().map((s) => s.url).join(', '),\n      contact_form: hit?.contactForms?.[0]?.url || '',\n      status: hit?.status || (key ? 'missing' : 'skipped'),\n    } };\n  });"
+      },
+      "id": "b1200000-0000-4000-8000-000000000006",
+      "name": "Join to sheet rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "notes": "Every row of a website gets its result, matched on the website field the Actor echoes, not on domain (a redirect changes domain).",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "name"
+        },
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "website": "={{ $json.website }}",
-            "emails": "={{ $json.emails.map(e => e.value).join(', ') }}",
-            "phones": "={{ $json.phones.map(p => p.value).join(', ') }}",
-            "socials": "={{ Object.values($json.socials).flat().map(s => s.url).join(', ') }}",
-            "contact_form": "={{ ($json.contactForms[0] || {}).url || '' }}",
+            "row_number": "={{ $json.row_number }}",
+            "emails": "={{ $json.emails }}",
+            "phones": "={{ $json.phones }}",
+            "socials": "={{ $json.socials }}",
+            "contact_form": "={{ $json.contact_form }}",
             "status": "={{ $json.status }}"
           },
-          "matchingColumns": ["website"],
-          "schema": []
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
         "options": {}
       },
-      "name": "Write back to the same row",
+      "id": "b1200000-0000-4000-8000-000000000007",
+      "name": "Write back to Sheet",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [660, 0]
+      "position": [
+        1320,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Select the same spreadsheet and tab. Each result is written to the row it came from (row_number).",
+      "notesInFlow": true
     }
   ],
   "connections": {
-    "Manual Trigger": { "main": [[{ "node": "Get websites", "type": "main", "index": 0 }]] },
-    "Get websites": { "main": [[{ "node": "Scrape contacts", "type": "main", "index": 0 }]] },
-    "Scrape contacts": { "main": [[{ "node": "Write back to the same row", "type": "main", "index": 0 }]] }
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Sheet": {
+      "main": [
+        [
+          {
+            "node": "One request per site",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One request per site": {
+      "main": [
+        [
+          {
+            "node": "Apify run-sync",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify run-sync": {
+      "main": [
+        [
+          {
+            "node": "Join to sheet rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Join to sheet rows": {
+      "main": [
+        [
+          {
+            "node": "Write back to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   },
-  "settings": { "executionOrder": "v1" }
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
 }
 ```
 {% endraw %}
@@ -216,15 +366,15 @@ The JSON below has four nodes: Manual Trigger, Google Sheets "Get Row(s)", HTTP 
 To use it:
 
 1. In n8n, create a new workflow, choose the menu in the top right, and import it from a file or paste the JSON onto the canvas.
-2. Open both Google Sheets nodes, select your Google credential, and choose your document and sheet. Check in the second node that the `website` column is the matching column and that the columns on the right match your headers.
+2. Open both Google Sheets nodes, select your Google credential, and choose your document and sheet. The sheet needs a `website` header in row 1 and the columns `emails`, `phones`, `socials`, `contact_form` and `status`. The second node matches on `row_number`.
 3. Copy your API token from Settings > API & Integrations in the Apify Console. Open the HTTP Request node and create a Header Auth credential with the header name `Authorization` and the value `Bearer YOUR_APIFY_TOKEN`. Apify's documentation recommends the header over the `token` URL parameter as the more secure method.
-4. Run it. Start with five rows to check the output before you run the list. If one site times out (HTTP 408), the node stops the run; set the HTTP Request node's On Error setting to continue if you want the rest of the list to finish.
+4. Run it. Start with five rows to check the output before you run the list.
 
-I validated that the JSON parses, and the endpoint, the `websites` and `maxPagesPerSite` fields and the output fields come from the Apify and Actor documentation. I have not imported this file into a live n8n instance, so the field defaults of the Google Sheets nodes may differ slightly by n8n version: check the mapping in step 2 on your first run. The `website` value the Actor returns is the one you sent, so the update step finds the row; confirm that on your first five rows.
+I checked that the JSON parses and ran its two Code nodes on sample lists with results from the live Actor. I have not imported this file into a live n8n instance, so the field defaults of the Google Sheets nodes may differ slightly by n8n version: check the mapping in step 2 on your first run.
 
 ### Why this HTTP Request route
 
-Apify's `run-sync-get-dataset-items` endpoint runs the Actor and returns its dataset items in one response, so there is no polling loop. The documented limit is 300 seconds: past that the response is HTTP 408, so the workflow sends one website per request and sets the node's timeout option to 310,000 ms. Items per batch is set to 5 through the node's Batching option, which controls how many input items go in each batch. If you would rather send a whole list in one run, put all the sites in the `websites` array yourself and start the run with the asynchronous Run Actor endpoint, then read the dataset when it finishes.
+Apify's `run-sync-get-dataset-items` endpoint runs the Actor and returns its dataset items in one response, so there is no polling loop. The documented limit is 300 seconds: past that the response is HTTP 408, while the run goes on and is still charged, so the workflow sends 50 websites per request and sets the node's timeout option to 310,000 ms. For a very long list, start the run with the asynchronous Run Actor endpoint, then read the dataset when it finishes.
 
 ### The Apify node instead
 
@@ -264,13 +414,13 @@ Its limits, from its documentation: it uses plain HTTP with no browser, so detai
 ## FAQ
 
 **How do I scrape emails from a list of websites in n8n?**
-Read the list from a Google Sheet, call a scraper for each site, and write the result back to the same row with "Append or Update Row" matched on the website column. A scraper that crawls the contact, impressum and team pages finds more than a home-page-only request, and an HTTP Request node calling Apify's `run-sync-get-dataset-items` endpoint does this without a community node.
+Read the list from a Google Sheet, call a scraper for each site, and give each row the result of its website, matched on the `website` field the Actor returns, and write it back. A scraper that crawls the contact, impressum and team pages finds more than a home-page-only request, and an HTTP Request node calling Apify's `run-sync-get-dataset-items` endpoint does this without a community node.
 
 **Does this work on n8n Cloud?**
 The HTTP Request version does, because it uses only built-in nodes: Google Sheets, HTTP Request and a Header Auth credential. The Apify node is also available on Cloud as an installable node, according to Apify's documentation, but the HTTP route avoids that step.
 
 **Do I need a Code node or a regex?**
-Not for the Actor workflow. The scraper returns emails, E.164 phones, socials and contact forms as structured fields, and the Google Sheets node maps them with short n8n expressions. The free options on this page use an HTML node selector or a Python regex plus parsing instead.
+No regex for the Actor workflow: the scraper returns emails, E.164 phones, socials and contact forms as structured fields. Its two short Code nodes are in the JSON and need no editing: they send each website once and give every row its result. The free options on this page use an HTML node selector or a Python regex plus parsing instead.
 
 **Why did a row come back empty?**
 Check the `status` column. `noContacts` means the pages it was allowed to read had none, `unreachable` means a timeout or an HTTP error such as 403 or 429, and `blockedByRobots` means the site's robots.txt disallows the pages. Sites that only inject contact details with JavaScript will show `noContacts`, because the Actor does not run a browser.
@@ -298,7 +448,7 @@ It depends on where you and the people you contact are and on what you do with t
       "name": "How do I scrape emails from a list of websites in n8n?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Read the list from a Google Sheet, call a scraper for each site, and write the result back to the same row with \"Append or Update Row\" matched on the website column. A scraper that crawls the contact, impressum and team pages finds more than a home-page-only request, and an HTTP Request node calling Apify's run-sync-get-dataset-items endpoint does this without a community node."
+        "text": "Read the list from a Google Sheet, call a scraper for each site, and give each row the result of its website, matched on the website field the Actor returns, and write it back. A scraper that crawls the contact, impressum and team pages finds more than a home-page-only request, and an HTTP Request node calling Apify's run-sync-get-dataset-items endpoint does this without a community node."
       }
     },
     {
@@ -314,7 +464,7 @@ It depends on where you and the people you contact are and on what you do with t
       "name": "Do I need a Code node or a regex?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not for the Actor workflow. The scraper returns emails, E.164 phones, socials and contact forms as structured fields, and the Google Sheets node maps them with short n8n expressions. The free options on this page use an HTML node selector or a Python regex plus parsing instead."
+        "text": "No regex for the Actor workflow: the scraper returns emails, E.164 phones, socials and contact forms as structured fields. Its two short Code nodes are in the JSON and need no editing: they send each website once and give every row its result. The free options on this page use an HTML node selector or a Python regex plus parsing instead."
       }
     },
     {

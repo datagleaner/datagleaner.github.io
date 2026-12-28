@@ -161,6 +161,7 @@ Run it from Python with the exact input field names from its input schema:
 # pip install apify-client
 import csv
 import os
+from decimal import Decimal
 
 from apify_client import ApifyClient
 
@@ -169,7 +170,7 @@ run = client.actor("datagleaner/website-contact-details-scraper").call(run_input
     "websites": ["appier.com", "stripe.com", "https://www.sakura.ad.jp"],
     "maxPagesPerSite": 8,
     "respectRobotsTxt": True,
-})
+}, max_total_charge_usd=Decimal("0.05"))
 if run is None:
     raise SystemExit("The Actor run did not start.")
 

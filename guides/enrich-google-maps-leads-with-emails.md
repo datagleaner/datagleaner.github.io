@@ -224,6 +224,7 @@ This snippet reads a `leads.csv` with a `website` column, runs the Actor on the 
 # pip install apify-client
 import csv
 import os
+from decimal import Decimal
 
 from apify_client import ApifyClient
 
@@ -245,7 +246,7 @@ run = client.actor("datagleaner/website-contact-details-scraper").call(run_input
     "websites": list(sites.values()),
     "maxPagesPerSite": 8,
     "defaultCountry": "US",  # used only for local-format phone numbers
-})
+}, max_total_charge_usd=Decimal("5"))
 if run is None:
     raise SystemExit("The Actor run did not start.")
 
