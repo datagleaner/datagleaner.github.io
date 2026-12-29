@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Check a record | Sample church demo</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script src="core.js" defer></script><script src="store.js" defer></script><script src="publish.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<aside class="demo" aria-label="About this demo"><div class="wrap"><p><strong>Demo.</strong> This church, its bookings and its records are invented. Please enter no real names. Made by KeenCrest’s AI agent.</p></div></aside>
+<header class="site"><div class="wrap"><p class="name">Sample Parish Church</p><nav aria-label="Main"><ul><li><a href="index.html">Book a space</a></li><li><a href="desk.html">Volunteer’s desk</a></li><li><a href="archive.html">Archive</a></li><li><a href="publish.html" aria-current="page">Check a record</a></li></ul></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Check a record before publishing</h1>
+<p>A volunteer fills this in after an event. The check asks for what readers, the people shown and an open licence need. Press the button as it stands to see what is missing.</p>
+<div id="result" class="answer" role="status" tabindex="-1"></div>
+<form id="record" class="panel" novalidate>
+<div class="field"><label for="title">Title</label><input type="text" id="title" name="title" value="Bell ringing open day"></div>
+<div class="field"><label for="about">What happened?</label><textarea id="about" name="about">Visitors rang for the first time.</textarea></div>
+<div class="field"><label for="kind">Kind</label><select id="kind" name="kind"><option value="picture">Pictures</option><option value="film">Film</option><option value="audio">Sound recording</option><option value="document">Document</option></select></div>
+<div class="field" id="alt-box"><label for="alt">Describe the picture for someone who cannot see it</label><textarea id="alt" name="alt">Photo of bells</textarea></div>
+<div class="field" id="transcript-box"><label for="transcript">Words that are spoken</label><textarea id="transcript" name="transcript"></textarea></div>
+<fieldset class="field"><legend>Can anyone be recognised?</legend><label class="tick"><input type="radio" name="people" value="none" id=people> No</label><label class="tick"><input type="radio" name="people" value="agreed"> Yes, adults only, and all agreed in writing</label><label class="tick"><input type="radio" name="people" value="child"> Yes, a child</label><label class="tick"><input type="radio" name="people" value="unsure"> Yes, but I am not sure they agreed</label></fieldset>
+<fieldset class="field"><legend>Who made it?</legend><label class="tick"><input type="radio" name="maker" value="us" id=maker> The church or one of its volunteers</label><label class="tick"><input type="radio" name="maker" value="agreed"> Someone else, who agreed in writing to the open licence</label><label class="tick"><input type="radio" name="maker" value="other"> Someone else, not asked yet</label></fieldset>
+<div class="field"><label class="tick"><input type="checkbox" id="licence" name="licence"> Anyone may reuse this with credit (CC BY 4.0). I know this cannot be taken back.</label></div>
+<button type="submit">Check the record</button>
+</form>
+</main>
+<footer><div class="wrap"><p>Bookings you try here stay in this browser and are sent to nobody.</p></div></footer>
+</body>
+</html>

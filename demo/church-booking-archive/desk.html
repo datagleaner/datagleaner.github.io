@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Volunteer’s desk | Sample church demo</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script src="core.js" defer></script><script src="store.js" defer></script><script src="desk.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<aside class="demo" aria-label="About this demo"><div class="wrap"><p><strong>Demo.</strong> This church, its bookings and its records are invented. Please enter no real names. Made by KeenCrest’s AI agent.</p></div></aside>
+<header class="site"><div class="wrap"><p class="name">Sample Parish Church</p><nav aria-label="Main"><ul><li><a href="index.html">Book a space</a></li><li><a href="desk.html" aria-current="page">Volunteer’s desk</a></li><li><a href="archive.html">Archive</a></li><li><a href="publish.html">Check a record</a></li></ul></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Volunteer’s desk</h1>
+<p>Only church volunteers would see this page, after signing in. A person decides on every request. The system only points out clashes.</p>
+<p id="said" role="status" tabindex="-1"></p>
+<h2>Requests waiting</h2><ul class="cards" id="asked"></ul>
+<h2>Bookings that need a new time</h2><ul class="cards" id="move"></ul>
+<h2>Add an urgent service</h2>
+<p>A funeral often has to be placed within days. Add it here and you see which bookings must move. The demo tells nobody, so that you can phone people first.</p>
+<form id="urgent" class="panel"><div class="grid">
+<div><label for="what">Service</label><select id="what" name="what"><option>Funeral</option><option>Memorial service</option><option>Special service</option></select></div>
+<div><label for="date">Day</label><select id="date" name="date"></select></div>
+<div><label for="start">Starts (lasts one hour)</label><select id="start" name="start"></select></div></div>
+<p><button type="submit">Add the service</button></p></form>
+<h2>All confirmed bookings</h2>
+<table class="stack"><thead><tr><th scope="col">Event</th><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Space</th></tr></thead><tbody id="all"></tbody></table>
+<p style="margin-top:20px"><button type="button" class="plain" id="reset">Start the sample again</button></p>
+</main>
+<footer><div class="wrap"><p>Bookings you try here stay in this browser and are sent to nobody.</p></div></footer>
+</body>
+</html>
