@@ -7,7 +7,11 @@ description: Data Gleaner builds web scraping APIs on the Apify Store for compan
 
 Web scraping APIs that return clean JSON and charge per result. Each one runs on the [Apify Store](https://apify.com/datagleaner), so you can start it from the web console, call it from Python or JavaScript, schedule it, or let an AI agent call it through Apify's MCP server.
 
+[Who we are](about/): who runs this, how to check us, and how payment works.
+
 [Work samples](work/): web pages, small web tools and automations we build to order, each with what we tested and what is missing.
+
+[Accessible council documents](council-documents/): scanned or untagged council PDFs made readable, with a before and after to open.
 
 ## Our scrapers
 
