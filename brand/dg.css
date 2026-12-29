@@ -85,7 +85,7 @@ a:hover{text-decoration-thickness:2px}
 .facts .num{display:block;font-size:clamp(3.25rem,2.4rem + 3.4vw,5.25rem);line-height:1;letter-spacing:-.04em;margin-bottom:.4rem}
 .tiles{display:grid;gap:var(--s3)}
 .tile{display:flex;flex-direction:column;gap:.35rem;padding:1.5rem;background:var(--pale);border-radius:4px;text-decoration:none}
-.tile .ic{margin-bottom:auto}
+.tile .ic{margin-bottom:0}
 .tile .ic+*{margin-top:1.5rem}
 .tile p{font-size:1.0625rem}
 a.tile:hover{background:#dfeae2}
@@ -137,6 +137,7 @@ a.tile:hover{background:#dfeae2}
 .bars .bad i{background:var(--brick)}
 .bars .hit i{background:var(--wheat)}
 .table{overflow-x:auto}
+@media(min-width:62rem){.table td{white-space:nowrap}}
 table{border-collapse:collapse;width:100%}
 caption{text-align:left;padding-bottom:1rem;font-size:var(--t-small);line-height:1.5;color:var(--quiet)}
 th,td{text-align:left;vertical-align:top;padding:.8rem 1.25rem .8rem 0;border-bottom:1px solid var(--line);font-weight:400}

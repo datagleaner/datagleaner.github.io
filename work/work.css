@@ -19,3 +19,4 @@ html:lang(ja) :is(h1,h2){word-break:auto-phrase;line-height:1.3;letter-spacing:0
 .card .fold summary{font-size:1.0625rem;min-height:3.25rem}
 .in h3{margin:1.25rem 0 .4rem}
 @media(min-width:48rem){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{margin:0 0 var(--s3);max-width:none}
