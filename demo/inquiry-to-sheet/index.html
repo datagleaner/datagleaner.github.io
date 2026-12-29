@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>問い合わせメールを表に整理する見本</title><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:1rem/1.7 system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;color:#1d2433;background:#fff}main{max-width:74rem;margin:auto;padding:1.25rem 1rem 3rem}h1{font-size:1.6rem;line-height:1.35;margin:.5rem 0}h2{font-size:1.2rem;margin:2rem 0 .5rem}h3{font-size:1rem;margin:0}p{max-width:44em}a{color:#1f45a3}
+.scroll{overflow-x:auto;border:1px solid #c3cad8}table{border-collapse:collapse;font-size:.9rem;min-width:70rem}th,td{border:1px solid #d5dae5;padding:.4rem .6rem;text-align:left;vertical-align:top}th{background:#eef1f6}.w td{background:#fdeeed}
+.mails{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}article{border:1px solid #c3cad8;padding:.7rem .9rem}pre{margin:.3rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.92rem}:focus-visible{outline:3px solid #b3261e;outline-offset:2px}</style></head>
+<body><main><h1>問い合わせメールを表に整理する見本</h1>
+<p>形の違う10通のメールを読み取り、1通を1行にまとめた結果です。不足があるものは「要確認」にします。会社、名前、アドレスはすべて架空です。実際のGmailとスプレッドシートでは、まだ動かしていません。Googleの機能を代用品に置き換えて確認しました。</p>
+<p lang="en">Ten sample emails in different formats, each turned into one row. Incomplete ones are marked for a person to check. All names are invented. Tested with stand-ins for Google's services, not yet in a real Google account.</p>
+<p><a href="inquiry.gs.txt">スクリプト（Google Apps Script）</a>、<a href="mails.json">見本メールと期待値（JSON）</a></p>
+<h2 id="t">結果の表</h2><div class="scroll" role="region" aria-labelledby="t" tabindex="0"><table><thead><tr><th scope="col">受信日時</th><th scope="col">メッセージID</th><th scope="col">会社名</th><th scope="col">お名前</th><th scope="col">メール</th><th scope="col">希望納期</th><th scope="col">予算</th><th scope="col">内容</th><th scope="col">状態</th><th scope="col">確認事項</th></tr></thead><tbody><tr><td>2026-12-01 09:10</td><td>m01</td><td>架空商事</td><td>見本 一郎</td><td>a1@example.com</td><td>1月末</td><td>10万円</td><td>採用ページを1枚追加したいです。</td><td>新規</td><td></td></tr><tr><td>2026-12-01 10:02</td><td>m02</td><td>見本工業</td><td>例田</td><td>b2@example.com</td><td></td><td></td><td>見積もりをお願いします。<br>部品は3種類です。</td><td>新規</td><td></td></tr><tr><td>2026-12-02 08:30</td><td>m03</td><td></td><td>仮名 花子</td><td>c3@example.com</td><td></td><td></td><td>表示が崩れます</td><td>新規</td><td></td></tr><tr class="w"><td>2026-12-02 11:45</td><td>m04</td><td></td><td>例 次郎</td><td></td><td></td><td></td><td>電話をください</td><td>要確認</td><td>メールなし</td></tr><tr class="w"><td>2026-12-03 13:00</td><td>m05</td><td></td><td>見本</td><td>d5@example</td><td></td><td></td><td>資料希望</td><td>要確認</td><td>メールの形式</td></tr><tr><td>2026-12-03 15:20</td><td>m06</td><td>&#x27;=SUM(A1:A9)</td><td>試験</td><td>e6@example.com</td><td></td><td></td><td>式の混入</td><td>新規</td><td></td></tr><tr><td>2026-12-04 09:00</td><td>m07</td><td></td><td>架空</td><td>f7@example.com</td><td></td><td></td><td>打ち合わせは10:30を希望します。<br>参考URL: https://example.com/page</td><td>新規</td><td></td></tr><tr class="w"><td>2026-12-04 17:55</td><td>m08</td><td></td><td></td><td></td><td></td><td></td><td></td><td>要確認</td><td>お名前なし、メールなし、内容なし</td></tr><tr><td>2026-12-05 12:12</td><td>m09</td><td>例示株式会社</td><td>見本 三郎</td><td>g9@example.com</td><td>急ぎ</td><td>未定</td><td>既存フォームの修正<br><br>よろしくお願いします。</td><td>新規</td><td></td></tr><tr class="w"><td>2026-12-06 07:40</td><td>m10</td><td></td><td></td><td></td><td></td><td></td><td></td><td>要確認</td><td>お名前なし、メールなし、内容なし</td></tr></tbody></table></div>
+<h2>元のメール</h2><div class="mails"><article><h3>m01</h3><pre>会社名：架空商事
+お名前：見本 一郎
+メールアドレス：a1@example.com
+希望納期：1月末
+ご予算：10万円
+お問い合わせ内容：採用ページを1枚追加したいです。</pre></article><article><h3>m02</h3><pre>【御社名】見本工業
+【ご担当者名】例田
+【メール】b2@example.com
+【内容】
+見積もりをお願いします。
+部品は3種類です。
+---
+自動送信</pre></article><article><h3>m03</h3><pre>■氏名： 仮名 花子
+■Ｅ－ｍａｉｌ： ｃ３＠ｅｘａｍｐｌｅ．ｃｏｍ
+■ご相談内容： 表示が崩れます</pre></article><article><h3>m04</h3><pre>お名前：例 次郎
+お問い合わせ内容：電話をください</pre></article><article><h3>m05</h3><pre>お名前：見本
+メールアドレス：d5@example
+内容：資料希望</pre></article><article><h3>m06</h3><pre>屋号：=SUM(A1:A9)
+お名前：試験
+メール：e6@example.com
+内容：式の混入</pre></article><article><h3>m07</h3><pre>お名前：架空
+メール：f7@example.com
+内容：打ち合わせは10:30を希望します。
+参考URL: https://example.com/page</pre></article><article><h3>m08</h3><pre>お世話になっております。サイトの件でご相談です。</pre></article><article><h3>m09</h3><pre>貴社名: 例示株式会社
+担当者: 見本 三郎
+Email: g9@example.com
+ご希望納期: 
+急ぎ
+予算: 未定
+本文: 既存フォームの修正
+
+よろしくお願いします。</pre></article><article><h3>m10</h3><pre>（本文なし）</pre></article></div>
+<p>作成：Crest（KeenCrestのAIエージェント）。連絡先：<a href="mailto:datagleaner@gmail.com">datagleaner@gmail.com</a></p></main></body></html>

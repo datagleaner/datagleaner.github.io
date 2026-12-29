@@ -1,0 +1,72 @@
+@font-face{font-family:SiteHead;src:url(fonts/head.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:SiteNum;src:url(fonts/num.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:only light;--enamel:#c3d6ca;--pale:#eaf1ec;--ink:#12241b;--soft:#3f5248;--dye:#1c3bab;--steel:#f7faf8;--line:#9db5a6}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:1.0625rem/1.75 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fff}
+p,li,dd,small{text-wrap:pretty}
+h1,h2,h3,p,li,dd{overflow-wrap:break-word;min-width:0}
+.in{max-width:1080px;margin:auto;padding:0 20px}
+.sample{background:var(--ink);color:#fff;font-size:0.875rem;line-height:1.5;padding:8px 0}
+.top{background:var(--enamel)}
+.top .in{display:flex;justify-content:space-between;align-items:center;min-height:64px}
+.name{font:900 1.1875rem/1.2 SiteHead,"PingFang TC","Noto Sans TC",sans-serif}
+.lang{color:var(--ink);min-height:44px;display:flex;align-items:center;padding:0 4px;text-underline-offset:4px}
+h1,h2,h3{font-family:SiteHead,"PingFang TC","Noto Sans TC","Arial Black",sans-serif;font-weight:900;text-wrap:balance}
+h1{font-size:clamp(2.125rem,8.6vw,3.5rem);line-height:1.18}
+.w{display:inline-block}
+h2{font-size:clamp(1.5625rem,5vw,2.25rem);line-height:1.3;margin-bottom:24px}
+h3{font-size:1.1875rem;line-height:1.4}
+.hero{background:var(--enamel);padding:20px 0 48px}
+.hero p{max-width:32em;margin:16px 0 24px;font-size:1.125rem}
+.draw{display:block;width:100%;height:auto;margin:24px 0 0}
+.draw text{font:600 13px SiteNum,"Arial Narrow",sans-serif;fill:var(--dye)}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.btn{max-width:100%;overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:3px;background:var(--dye);color:#fff;font-weight:700;text-decoration:none}
+.btn.two{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:hover{background:var(--ink);color:#fff}
+section{padding:56px 0}
+.pale{background:var(--pale)}
+.spec{display:grid;gap:0}
+.spec div{padding:18px 0;border-top:2px solid var(--ink)}
+.spec dt{color:var(--soft)}
+.spec dd{margin:0;font:600 clamp(1.875rem,7vw,2.75rem)/1.15 SiteNum,"Arial Narrow",sans-serif}
+.spec small{display:block;font:400 1rem/1.6 system-ui,"PingFang TC","Noto Sans TC",sans-serif;color:var(--soft);margin-top:4px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:28px 20px;padding:0;list-style:none}
+.parts svg{width:100%;height:auto;background:var(--steel);border-radius:3px;margin-bottom:10px}
+.parts p{font-size:1rem;color:var(--soft);line-height:1.6}
+.pair{display:grid;gap:40px}
+.plain{padding:0;list-style:none}
+.plain li{padding:12px 0;border-top:1px solid var(--line)}
+.send{background:var(--dye);color:#fff}
+.send ol{padding-left:1.4em;margin-bottom:28px;font-size:1.1875rem}
+.send li{padding:4px 0}
+.send .btn{background:#fff;color:var(--dye)}
+.send .btn.two{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.send .btn:hover{background:var(--ink);color:#fff}
+.send :focus-visible{outline-color:#fff}
+footer{padding:40px 0 56px}
+footer dl{display:grid;gap:14px}
+footer dt{color:var(--soft);font-size:0.9375rem}
+footer dd{margin:0}
+footer a{color:var(--dye);display:inline-flex;min-height:44px;align-items:center}
+:focus-visible{outline:3px solid var(--dye);outline-offset:3px}
+@media(min-width:760px){
+.hero{padding:40px 0 72px}
+.hero .in{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.draw{margin:0}
+.spec{grid-template-columns:1fr 1fr;column-gap:40px}
+.parts{grid-template-columns:repeat(4,1fr)}
+.pair{grid-template-columns:1fr 1fr}
+section{padding:80px 0}
+footer dl{grid-template-columns:repeat(4,auto)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+*{color:#000!important;background:none!important;box-shadow:none!important}
+section,.hour,.hero{padding:14px 0!important}
+.btn{border:1px solid #000;min-height:0;padding:4px 12px}
+li,h2,h3,dl div,.room{break-inside:avoid}
+h2{break-after:avoid}
+.sky{display:none}
+}
