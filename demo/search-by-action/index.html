@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Search by action: working demo with invented places</title>
+<style>
+:root{--ink:#1c2b24;--green:#1d5c3f;--line:#768a7f;--soft:#eef4f0}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,Arial,sans-serif;color:var(--ink);background:#fff}
+main,header{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px}h2{font-size:1.2rem;margin:26px 0 6px}h3{font-size:1.05rem;margin:0}
+.note{background:var(--soft);border-left:5px solid var(--green);padding:10px 14px;margin:0}
+form{border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:8px}fieldset{border:0;padding:0;margin:0 0 14px}legend,label.t{font-weight:600;display:block;margin-bottom:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts label{border:1px solid var(--line);border-radius:6px;padding:9px 13px;min-height:44px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.acts label:has(:checked){background:var(--green);color:#fff;border-color:var(--green)}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;min-height:44px}
+.hint{font-size:.9rem;margin:3px 0 0}button{font:inherit;font-weight:600;margin-top:14px;padding:10px 22px;min-height:44px;background:var(--green);color:#fff;border:0;border-radius:6px;cursor:pointer}
+:focus-visible{outline:3px solid #a33c00;outline-offset:2px}ul.r{list-style:none;padding:0;margin:0}ul.r li{border-top:1px solid #c5d0ca;padding:10px 0}ul.r p{margin:0}
+.err{color:#a11212;font-weight:600;margin:4px 0 0}
+</style>
+</head>
+<body>
+<header><p class="note"><strong>Demo.</strong> Every place and ZIP code below is invented. It shows how the search could behave, not real listings, and it is not a RecycleSpot page. It knows seven kinds of item: mowers, computers, ladders, bicycles, clothing, power tools and furniture.</p></header>
+<main>
+<h1>What would you like to do with it?</h1>
+<form id="f" novalidate>
+<fieldset><legend>Action</legend><div class="acts" id="acts"></div></fieldset>
+<div class="two">
+<div><label class="t" for="item">Item</label><input type="text" id="item" list="items" autocomplete="off" aria-describedby="ih ie"><datalist id="items"></datalist><p class="hint" id="ih">For example: mower, laptop, sofa</p><p class="err" id="ie" hidden></p></div>
+<div><label class="t" for="zip">ZIP code (optional)</label><input type="text" id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-describedby="zh ze"><p class="hint" id="zh">Demo codes: 00001 to 00004</p><p class="err" id="ze" hidden></p></div>
+</div>
+<button type="submit">Search</button>
+</form>
+<div role="status" id="st"></div>
+<div id="out"></div>
+</main>
+<script>
+const ACTIONS=[["repair","Repair"],["borrow","Borrow or share"],["rent","Rent"],["donate","Donate"],["recycle","Recycle"],["dispose","Dispose safely"]];
+const ITEMS={"Lawn mowers":["mower","lawnmower","grass cutter"],"Laptops and computers":["laptop","computer","pc","notebook"],"Ladders":["ladder","step ladder"],"Bicycles":["bike","bicycle","cycle"],"Clothing":["clothes","coat","jeans","shirt","t-shirt"],"Power tools":["drill","saw","sander","power tool"],"Furniture":["sofa","couch","chair","table","desk"]};
+const ZIP={"00001":[0,0],"00002":[6,2],"00003":[12,9],"00004":[3,15]};
+const P=[["Sample Small Engine Repair","00002",["repair"],["Lawn mowers","Power tools"]],["Sample Repair Cafe","00001",["repair"],["Laptops and computers","Clothing","Bicycles","Power tools","Furniture"]],["Sample Bike Workshop","00003",["repair","donate"],["Bicycles"]],["Sample Tool Library","00001",["borrow"],["Lawn mowers","Ladders","Power tools"]],["Sample Hire Center","00004",["rent"],["Lawn mowers","Ladders","Power tools","Furniture"]],["Sample Thrift Store","00002",["donate"],["Clothing","Bicycles","Ladders","Furniture"]],["Sample Scrap Yard","00004",["recycle"],["Lawn mowers","Ladders","Bicycles"]],["Sample Electronics Drop-off","00003",["recycle","dispose"],["Laptops and computers","Power tools"]]];
+const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+[["any","Show all options"],...ACTIONS].forEach(([v,t],i)=>{const l=el("label"),r=el("input");r.type="radio";r.name="a";r.value=v;r.checked=!i;l.append(r,t);$("acts").append(l)});
+Object.keys(ITEMS).forEach(k=>{const o=el("option");o.value=k;$("items").append(o)});
+const norm=s=>s.toLowerCase().trim().replace(/\s+/g," ");
+function findItem(q){q=norm(q);if(!q)return null;for(const k in ITEMS)if(norm(k)===q||ITEMS[k].some(w=>q===w||q===w+"s"))return k;
+ for(const k in ITEMS)if(ITEMS[k].some(w=>(" "+q+" ").includes(" "+w+" ")||(" "+q+" ").includes(" "+w+"s ")))return k;return null}
+const miles=(a,b)=>Math.round(Math.hypot(ZIP[a][0]-ZIP[b][0],ZIP[a][1]-ZIP[b][1]));
+function search(action,q,zip){const item=findItem(q);let r=P.filter(p=>p[3].includes(item)).map(p=>({name:p[0],zip:p[1],acts:p[2],d:zip?miles(zip,p[1]):null}));
+ r.sort((a,b)=>zip?a.d-b.d||a.name.localeCompare(b.name):a.name.localeCompare(b.name));
+ const g=ACTIONS.map(([v,t])=>({v,t,places:r.filter(p=>p.acts.includes(v))})).filter(x=>x.places.length);
+ return{item,wanted:action==="any"?g:g.filter(x=>x.v===action),other:action==="any"?[]:g.filter(x=>x.v!==action)}}
+function err(i,e,m){$(e).textContent=m;$(e).hidden=!m;m?$(i).setAttribute("aria-invalid","true"):$(i).removeAttribute("aria-invalid")}
+function draw(gs,level){gs.forEach(g=>{$("out").append(el(level,g.t+" ("+g.places.length+")"));const u=el("ul");u.className="r";u.setAttribute("role","list");g.places.forEach(p=>{const l=el("li"),n=el("p");n.append(el("strong",p.name));l.append(n,el("p","ZIP "+p.zip+(p.d===null?"":", about "+p.d+(p.d===1?" mile":" miles"))));u.append(l)});$("out").append(u)})}
+$("f").addEventListener("submit",e=>{e.preventDefault();$("out").replaceChildren();$("st").textContent="";
+ const q=$("item").value,z=$("zip").value.trim(),a=document.querySelector("[name=a]:checked").value;
+ const bi=!norm(q)?"Enter an item.":!findItem(q)?"This demo does not know that item. Try mower, laptop or sofa.":"",bz=z&&!ZIP[z]?"Enter a demo ZIP code from 00001 to 00004.":"";
+ err("item","ie",bi);err("zip","ze",bz);if(bi||bz){$(bi?"item":"zip").focus();return}
+ const r=search(a,q,z),n=r.wanted.reduce((s,g)=>s+g.places.length,0),label=(ACTIONS.find(x=>x[0]===a)||[])[1];
+ if(a==="any")$("st").textContent="Options for "+r.item+": "+r.wanted.map(g=>g.t+" "+g.places.length).join(", ")+".";
+ else $("st").textContent=n?label+": "+n+(n===1?" place":" places")+" for "+r.item+".":"No place listed for \""+label+"\" and "+r.item+". Other options are shown below.";
+ draw(r.wanted,"h2");if(r.other.length){$("out").append(el("h2","Other options for "+r.item));draw(r.other,"h3")}});
+</script>
+</body>
+</html>
