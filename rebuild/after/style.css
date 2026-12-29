@@ -1,0 +1,82 @@
+@font-face{font-family:"Familjen Grotesk";src:url(familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#1b2a24;--green:#24463c;--gold:#d9a72f;--tint:#e9ebe0}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;font:400 1.125rem/1.55 "Familjen Grotesk",sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{line-height:1.08;font-weight:600;letter-spacing:-.016em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,1.5rem + 4.2vw,5rem)}
+h2{font-size:clamp(1.7rem,1.35rem + 1.5vw,2.6rem)}
+h3{font-size:1.35rem;line-height:1.2;letter-spacing:-.01em}
+p{max-width:38em;text-wrap:pretty}
+p+p{margin-top:.9em}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.wrap{width:min(100% - 2.5rem,76rem);margin-inline:auto}
+.skip{position:absolute;left:1rem;top:-6rem;z-index:9;background:#fff;padding:.75rem 1rem}
+.skip:focus{top:.5rem}
+.note{background:var(--ink);color:#fff;font-size:1rem}
+.note .wrap{display:flex;flex-wrap:wrap;gap:0 1.5rem;align-items:center;padding:.35rem 0}
+.note a{display:flex;align-items:center;min-height:44px}
+.note :focus-visible{outline-color:#fff;box-shadow:none}
+.bar .wrap{display:flex;align-items:center;gap:.5rem;min-height:4.75rem}
+.brand{display:flex;align-items:center;gap:.7rem;min-height:48px;margin-right:auto;text-decoration:none;font-weight:600;line-height:1.05;letter-spacing:-.01em;color:var(--green)}
+.brand svg{width:44px;height:44px;flex:none}
+.brand span span{display:block}
+.call{display:flex;align-items:center;min-height:48px;padding:0 1.1rem;background:var(--green);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+.call .num{display:none}
+.menu{position:relative}
+.menu summary{display:flex;align-items:center;min-height:48px;padding:0 .8rem;cursor:pointer;list-style:none;font-weight:600}
+.menu summary::-webkit-details-marker{display:none}
+.menu ul{position:absolute;right:0;top:calc(100% + .4rem);z-index:5;width:min(17rem,calc(100vw - 2.5rem));background:var(--green);color:#fff;padding:.5rem 0}
+.menu li a,.links a{display:flex;align-items:center;min-height:48px;text-decoration:none}
+.menu li a{padding:0 1.25rem;font-size:1.2rem}
+.menu li :focus-visible{outline-color:#fff;outline-offset:-4px;box-shadow:none}
+.links{display:none}
+.links ul{display:flex;gap:1.6rem}
+:is(.links,.menu) a:is(:hover,[aria-current]){text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--gold);text-underline-offset:.4em}
+.lead{font-size:clamp(1.2rem,1.1rem + .5vw,1.5rem);line-height:1.4;max-width:28em}
+.scene{background:var(--tint)}
+.scene .say{padding:clamp(1.5rem,5vw,4.5rem) 0 0;display:grid;gap:1.25rem}
+.scene figure img{max-width:87.5rem;margin:0 auto}
+.head{padding:clamp(2rem,5vw,4.5rem) 0 clamp(1.75rem,3vw,3rem);display:grid;gap:1.25rem}
+.block{padding:clamp(2.5rem,6vw,5.5rem) 0}
+.shelf{display:grid;gap:0}
+.shelf li{background:var(--tint)}
+.shelf a{display:flex;flex-direction:column;height:100%;text-decoration:none}
+.shelf .txt{padding:1.5rem 1.25rem 0;display:grid;gap:.35rem;align-content:start}
+.shelf a:hover h2{text-decoration:underline;text-decoration-thickness:3px}
+.shelf img{margin-top:auto}
+.shelf a:focus-visible{outline-offset:-5px;box-shadow:none}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.5rem;align-content:start}
+.facts dt{font-weight:600}
+.two{display:grid;gap:2rem clamp(2rem,6vw,6rem)}
+.pics{display:grid;gap:.75rem}
+.next{display:flex;align-items:center;min-height:6rem;padding:1.25rem 0;font-size:clamp(1.4rem,1.1rem + 1.4vw,2.2rem);font-weight:600;line-height:1.15}
+.offer>li,.steps>li{padding:1.25rem 0;border-top:2px solid var(--green);display:grid;gap:.3rem 2.5rem}
+.offer h2,.steps h2{font-size:1.45rem}
+.steps{counter-reset:s}
+.steps>li{counter-increment:s;grid-template-columns:3rem 1fr}
+.steps>li::before{content:counter(s);font-size:2rem;font-weight:600;line-height:1;color:var(--green);grid-row:span 2}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;font-weight:400;padding:.85rem 1rem .85rem 0;border-top:2px solid var(--green);vertical-align:top}
+td{font-weight:600;padding-right:0}
+.ask{border-top:2px solid var(--green)}
+.ask:last-child{border-bottom:2px solid var(--green)}
+.ask summary{cursor:pointer;min-height:60px;padding:1rem 2.5rem 1rem 0;font-size:1.25rem;font-weight:600;line-height:1.25;list-style:none;position:relative}
+.ask summary::-webkit-details-marker{display:none}
+.ask summary::after{content:"";position:absolute;right:.4rem;top:1.45rem;width:.7rem;height:.7rem;border:solid var(--green);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ask[open] summary::after{transform:translateY(.35rem) rotate(225deg)}
+.ask p{padding-bottom:1.35rem}
+.big{display:flex;align-items:center;min-height:56px;font-size:clamp(1.1rem,.9rem + 1.5vw,2.1rem);font-weight:600;overflow-wrap:anywhere;line-height:1.2}
+.foot{background:var(--green);color:#fff}
+.foot .wrap{padding:clamp(2.5rem,5vw,4.5rem) 0;display:grid;gap:2rem}
+.foot h2+p{margin-top:.75rem}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.foot :focus-visible{outline-color:#fff;box-shadow:none}
+address{font-style:normal}
+@media(min-width:44rem){.shelf{grid-template-columns:repeat(6,1fr)}.shelf li{grid-column:span 3}.shelf.five li:nth-child(n+3){grid-column:span 2}.shelf .txt{padding:2rem 2rem 0}.pics{grid-template-columns:1fr 1fr}.offer>li{grid-template-columns:1fr 1.4fr}.foot .wrap{grid-template-columns:1.6fr 1fr 1fr}}
+@media(min-width:62rem){.scene figure img{aspect-ratio:16/9;object-fit:cover;object-position:bottom}.menu{display:none}.links{display:block;margin-right:1rem}.call .num{display:inline}.call .word{display:none}.two{grid-template-columns:1fr 1.5fr}.scene .say{grid-template-columns:1.5fr 1fr;align-items:end;gap:1.25rem 4rem}}
+@media(max-width:25rem){.brand{font-size:1rem;gap:.5rem}.brand svg{width:36px;height:36px}.call{padding:0 .8rem}.menu summary{padding:0 .5rem}}
