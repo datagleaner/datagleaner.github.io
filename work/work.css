@@ -1,17 +1,21 @@
 html:lang(ja){--head:"DG Hanken","Hiragino Sans","Yu Gothic UI",Meiryo,"Noto Sans JP",sans-serif;--text:var(--head)}
 html:lang(ja) :is(h1,h2){word-break:auto-phrase;line-height:1.3;letter-spacing:0}
-.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem var(--s3)}
-.jump a{display:flex;align-items:center;gap:.8rem;min-height:3.25rem;line-height:1.3;text-decoration:none}
-.jump a:hover{text-decoration:underline}
-.sample h2{margin:var(--s2) 0 var(--s3)}
-.sample .bars{margin-bottom:var(--s3)}
-.sample .fold{grid-column:1/-1}
-.sample .small{margin-top:var(--s2)}
-.sample figure img{border:1px solid var(--line);border-radius:4px}
-.two{display:grid;gap:1rem;align-items:start}
-.pair{grid-template-columns:1fr 1fr;max-width:33rem}
-.wide{grid-template-columns:2.3fr 1fr}
-.small>img{width:100%}
+.gallery{display:grid;gap:var(--s5) var(--s4)}
+.card{display:grid;height:100%;grid-template-rows:auto 1fr auto}
+.card figure{order:-1;aspect-ratio:8/5;overflow:hidden;background:var(--pale);border-radius:4px;padding:clamp(1rem,3vw,2rem) clamp(1rem,3vw,2rem);margin-bottom:1.35rem;display:grid;align-content:safe center}
+.card figure img{border-radius:4px;box-shadow:0 0 0 1px var(--line);width:100%}
+.card .two{display:grid;gap:1rem;align-items:start}
+.card .pair{grid-template-columns:1fr 1fr;max-width:22rem;margin-inline:auto}
+.card .wide{grid-template-columns:2.6fr 1fr}
+.card>div>.ic{display:none}
+.card h2{font-size:clamp(1.45rem,1.3rem + .6vw,1.8rem);line-height:1.18;margin-bottom:1rem}
+.card .bars{margin-bottom:1.25rem}
+.card .bars i{height:1.1rem}
+.card .btns{gap:.6rem .75rem}
+.card .btn{min-height:2.9rem;padding:.5rem 1.1rem;font-size:1rem}
+.card .small{margin-top:.9rem}
+.card figure .small{margin:0}
+.card .fold{margin-top:1.35rem;align-self:end}
+.card .fold summary{font-size:1.0625rem;min-height:3.25rem}
 .in h3{margin:1.25rem 0 .4rem}
-@media(min-width:56rem){.jump{grid-template-columns:repeat(4,minmax(0,1fr))}.sample .wrap{gap:var(--s4) var(--s5)}}
-@media(max-width:26rem){.jump{grid-template-columns:1fr}}
+@media(min-width:48rem){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
