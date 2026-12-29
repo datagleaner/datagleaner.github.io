@@ -10,147 +10,59 @@
 <link rel="alternate" hreflang="ja" href="https://datagleaner.github.io/work/ja/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://datagleaner.github.io/work/zh-tw/">
 <link rel="alternate" hreflang="x-default" href="https://datagleaner.github.io/work/">
-<link rel="icon" href="data:,">
-<style>
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
-body{margin:0;background:#fff;color:#1d2433;font:1.0625rem/1.6 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
-:lang(ja) body,:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,"Noto Sans JP",sans-serif}
-:lang(zh-Hant-TW) body,:lang(zh-Hant-TW){font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
-html:lang(ja) body,html:lang(zh-Hant-TW) body{font-size:1rem;line-height:1.8}
-.top,main,footer{max-width:76rem;margin:0 auto;padding:0 1.25rem}
-.top{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;justify-content:space-between;align-items:center;padding-top:.75rem}
-.top a,.jump a{display:inline-block;padding:.6rem 0}
-.top nav{display:flex;flex-wrap:wrap;gap:0 1.25rem}
-a{color:#1f45a3;text-underline-offset:.2em}
-a:hover{color:#1d2433}
-[aria-current]{color:#1d2433;padding:.6rem 0;font-weight:700}
-:focus-visible{outline:3px solid #b3261e;outline-offset:3px}
-h1{font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 1.25rem;text-wrap:balance;max-width:16em}
-h2{font-size:clamp(1.5rem,1.25rem + 1vw,2.05rem);line-height:1.2;letter-spacing:-.01em;margin:0 0 .75rem;text-wrap:balance}
-html:not(:lang(en)) h1{font-size:clamp(1.75rem,1.2rem + 2.3vw,2.9rem);line-height:1.35;letter-spacing:0}
-html:not(:lang(en)) h2{font-size:clamp(1.35rem,1.2rem + .7vw,1.75rem);line-height:1.45;letter-spacing:0}
-html:lang(ja) :is(h1,h2){word-break:auto-phrase}
-html:lang(zh-Hant-TW) :is(h1,h2){word-break:keep-all;overflow-wrap:anywhere}
-h3{font-size:1rem;margin:1.25rem 0 .25rem}
-.proof h3:first-child{margin-top:0}
-.say p:last-child{margin:0}
-p{margin:0 0 .9rem;max-width:42em}
-p,li,figcaption{text-wrap:pretty}
-html:lang(ja) .jump{word-break:auto-phrase}
-.open{padding:clamp(2rem,5vw,4.5rem) 0 clamp(2.5rem,5vw,4rem)}
-.open p{font-size:1.15em}
-.jump{list-style:none;margin:2.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:0 2rem}
-.jump li{display:flex;flex-direction:column;align-items:start;border-top:1px solid #c3cad8;padding:.2rem 0 .8rem;line-height:1.45}
-.jump a{font-weight:700;padding-bottom:.1rem}
-.sample{display:grid;gap:1.25rem 3.5rem;padding:clamp(2rem,4vw,3.5rem) 0;border-top:1px solid #c3cad8}
-figure{margin:0;background:#e9edf5;padding:clamp(.75rem,2vw,1.75rem);align-self:start;min-width:0}
-figure img{display:block;width:100%;height:auto}
-figcaption{font-size:.92rem;line-height:1.55;margin-top:.8rem;color:#414b60}
-.two{display:grid;gap:clamp(.6rem,1.5vw,1.25rem);align-items:start}
-.pair{grid-template-columns:1fr 1fr;max-width:34rem;margin:auto}
-.wide{grid-template-columns:2.3fr 1fr}
-.small{max-width:27rem;margin:auto}
-.race{margin:1.25rem 0 0;display:grid;gap:.6rem}
-.race div{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:.75rem;font-size:.95rem;line-height:1.3}
-.race dt{font-weight:700}
-.race dd{margin:0;display:flex;align-items:center;gap:.5rem;white-space:nowrap}
-.race i{height:1.1rem;background:#b3261e;width:calc((100% - 5.5em)*var(--s)/9)}
-.race .b i{background:#1f45a3}
-.yes,.no{list-style:none;margin:0;padding:0}
-.yes li,.no li{position:relative;padding:.12rem 0 .12rem 1.6rem}
-.yes li:before,.no li:before{content:"";position:absolute;left:.15rem;top:.72em}
-.yes li:before{width:.85em;height:.42em;border:solid #1f45a3;border-width:0 0 .17em .17em;transform:rotate(-48deg)}
-.no li:before{width:.85em;height:.17em;background:#b3261e;margin-top:.22em}
-.go{margin:1.25rem 0 0;display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;font-weight:700}
-.go a{padding:.5rem 0}
-.terms{display:grid;gap:3rem 4rem;padding:clamp(2.5rem,5vw,4rem) 0;border-top:2px solid #1d2433}
-.terms ul:not(.yes){margin:0;padding-left:1.2em}
-.terms li{margin-bottom:.4rem;max-width:42em}
-table{border-collapse:collapse;width:100%}
-caption{text-align:left;font-size:.95rem;padding-bottom:.6rem;color:#414b60}
-th,td{text-align:left;vertical-align:top;padding:.6rem .9rem .6rem 0;border-bottom:1px solid #c3cad8;font-weight:400}
-thead th{font-weight:700;border-bottom:2px solid #1d2433}
-td{white-space:nowrap;font-variant-numeric:tabular-nums}
-td:last-child,th:last-child{padding-right:0}
-.mail{background:#1d2433;color:#fff;padding:clamp(1.75rem,4vw,3rem) clamp(1.25rem,4vw,3rem);margin-bottom:3rem}
-.mail a{color:#fff;font-size:clamp(1.2rem,1rem + 1.6vw,1.9rem);font-weight:700;overflow-wrap:anywhere;display:inline-block;padding:.35rem 0}
-.mail :focus-visible{outline-color:#fff}
-.mail p:last-child{margin:0}
-footer{padding-bottom:2.5rem;font-size:.95rem;color:#414b60}
-@media(min-width:60rem){.sample{grid-template-columns:1fr 1.3fr;grid-template-rows:auto 1fr}.sample figure{grid-area:1/2/3/3}.proof{grid-area:2/1/3/2}.terms{grid-template-columns:1fr 1.15fr}}
-@media(max-width:30rem){.wide{grid-template-columns:1fr}.wide img+img{max-width:62%;margin:auto}td:last-child{white-space:normal;min-width:4.2em}}
-</style>
+<link rel="icon" href="/brand/favicon.svg">
+<link rel="stylesheet" href="/brand/dg.css">
+<link rel="stylesheet" href="/about/page.css">
+<link rel="stylesheet" href="/work/work.css">
 </head>
 <body>
-<header class="top"><a href="/">Data Gleaner</a><a href="/about/">Who we are and how you pay</a><nav aria-label="Language"><span lang="en" aria-current="page">English</span><a href="/work/ja/" lang="ja" hreflang="ja">日本語</a><a href="/work/zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a></nav></header>
+<header class="dark"><div class="wrap bar"><a class="logo" href="/"><img src="/brand/mark-light.svg" width="27" height="26" alt="">Data Gleaner</a><nav class="nav" aria-label="Language"><a href="/about/">About</a><a href="/work/ja/" lang="ja" hreflang="ja">日本語</a><a href="/work/zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a></nav></div></header>
 <main>
-<div class="open"><div><h1>Eight pieces of work you can open and check</h1><p>We build pages, forms, small web tools and connections between services, for agencies and for firms directly.</p><p>We have no client references yet. So here is the work itself, with what we tested and what is missing. The shops and firms in the samples are invented.</p></div>
-<nav aria-label="Samples on this page"><ul class="jump" role="list"><li><a href="#speed">A slow page, rebuilt</a><span>Main picture appears in 0.5 seconds, down from 9.0</span></li><li><a href="#order">Ordering and stock for a chain of shops</a><span>14 automated tests, 3,000 random steps</span></li><li><a href="#search">Search by what you want to do</a><span>Never a dead end in 42 combinations</span></li><li><a href="#connector">A connector for chat assistants</a><span>23 of 23 checks pass</span></li><li><a href="#pages">Landing pages in two languages</a><span>24 and 30 kB, no findings at four widths</span></li><li><a href="#php">An old contact form, repaired for PHP 8</a><span>Five faults found, repaired form runs</span></li><li><a href="#mail">Inquiry emails into a spreadsheet</a><span>10 emails, 41 fields as expected</span></li><li><a href="#tools">Published tools with outside users</a><span>186 users in 30 days for the main tool</span></li></ul></nav></div>
-<section class="sample" id="speed" aria-labelledby="speed-h">
-<div class="say"><h2 id="speed-h">A slow page, rebuilt</h2><p>One page of an invented building firm. We first built it badly on purpose, with common faults: a huge picture, an unused script, a layout too wide for a phone. Then we rebuilt it with the same content.</p></div>
-<figure><div class="two pair"><img src="/work/img/speed-before.webp" width="520" height="853" alt="The slow version on a phone: the picture runs off the right edge and hides the house" loading="lazy"><img src="/work/img/speed-after.webp" width="520" height="853" alt="The rebuilt version on a phone: house picture, heading and text fit the screen" loading="lazy"></div><dl class="race"><div><dt>Before</dt><dd><i style="--s:9"></i>9.0 s</dd></div><div class="b"><dt>After</dt><dd><i style="--s:.5"></i>0.5 s</dd></div></dl><figcaption>Both versions on the same phone screen. The bars show, to scale, when the main picture appeared.</figcaption></figure>
-<div class="proof"><h3>Tested</h3><ul class="yes" role="list"><li>On a simulated slow mobile connection the main picture appears after 0.5 seconds instead of 9.0 (median of five loads)</li><li>Page weight fell from 1,760 kB to 64 kB</li><li>Accessibility rules failed in an automatic check: six before, none after</li><li>The new page fits a 390-pixel phone screen; the old one does not</li></ul>
+<div class="dark hero"><div class="wrap"><h1>Eight samples to open and check</h1><p class="lead">The firms are invented. We have no client references yet.</p>
+<nav aria-label="Samples on this page"><ul class="jump" role="list"><li><a href="#speed"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#speed"/></svg>A slow page, rebuilt</a></li><li><a href="#order"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#cart"/></svg>Ordering and stock for a chain of shops</a></li><li><a href="#search"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#find"/></svg>Search by what you want to do</a></li><li><a href="#connector"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#agent"/></svg>A connector for chat assistants</a></li><li><a href="#pages"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#globe"/></svg>Landing pages in two languages</a></li><li><a href="#php"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#code"/></svg>An old contact form, repaired for PHP 8</a></li><li><a href="#mail"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#mail"/></svg>Inquiry emails into a spreadsheet</a></li><li><a href="#tools"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#people"/></svg>Published tools with outside users</a></li></ul></nav></div></div>
+<section class="sec sample" id="speed" aria-labelledby="speed-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#speed"/></svg><h2 id="speed-h">A slow page, rebuilt</h2><dl class="bars"><div class="bad"><dt>Before</dt><dd><i style="--v:75"></i>9.0 s</dd></div><div><dt>After</dt><dd><i style="--v:4.17"></i>0.5 s</dd></div></dl><div class="btns"><a class="btn line" href="/demo/page-speed/before/">Open the slow version</a><a class="btn line" href="/demo/page-speed/after/">Open the rebuilt version</a></div></div>
+<figure><div class="two pair"><img src="/work/img/speed-before.webp" width="520" height="853" alt="The slow version on a phone: the picture runs off the right edge and hides the house"><img src="/work/img/speed-after.webp" width="520" height="853" alt="The rebuilt version on a phone: house picture, heading and text fit the screen"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>What it does, tests and limits</summary><div class="in"><p>One page of an invented building firm. We first built it badly on purpose, with common faults: a huge picture, an unused script, a layout too wide for a phone. Then we rebuilt it with the same content.</p><p>Both versions on the same phone screen. The bars show, to scale, when the main picture appeared.</p><h3>Tested</h3><ul class="yes" role="list"><li>On a simulated slow mobile connection the main picture appears after 0.5 seconds instead of 9.0 (median of five loads)</li><li>Page weight fell from 1,760 kB to 64 kB</li><li>Accessibility rules failed in an automatic check: six before, none after</li><li>The new page fits a 390-pixel phone screen; the old one does not</li></ul>
 <h3>Limits</h3><ul class="no" role="list"><li>It is not a client’s page. We wrote the slow version, so the gain is larger than most real pages allow</li><li>The picture is a drawing. A real photo saves less</li></ul>
-<p class="go"><a href="/demo/page-speed/before/">Open the slow version</a><a href="/demo/page-speed/after/">Open the rebuilt version</a></p></div>
-</section>
-<section class="sample" id="order" aria-labelledby="order-h">
-<div class="say"><h2 id="order-h">Ordering and stock for a chain of shops</h2><p>Shops order from their phones, head office sees live stock in two warehouses, weekly totals per product, picking lists and bank transfers to confirm. Tables download as CSV.</p></div>
-<figure><div class="two wide"><img src="/work/img/order-week.webp" width="1040" height="710" alt="Head office screen with weekly totals per product and shop" loading="lazy"><img src="/work/img/order-shop.webp" width="480" height="788" alt="Shop screen on a phone with a list of goods and a quantity field for each" loading="lazy"></div><figcaption>The head office screen, and a shop’s phone screen. Sign in as hq or shop1; the password is demo.</figcaption></figure>
-<div class="proof"><h3>Tested</h3><ul class="yes" role="list"><li>14 of 14 automated tests pass</li><li>One of them runs 3,000 random orders, shipments, cancellations and stock changes; stock never went below zero</li><li>A shop sees only its own orders, and cannot do what head office does</li></ul>
+</div></details></div></section>
+<section class="sec sample pale" id="order" aria-labelledby="order-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#cart"/></svg><h2 id="order-h">Ordering and stock for a chain of shops</h2><div class="btns"><a class="btn line" href="/demo/order-stock/">Open the ordering demo</a></div><p class="small">The head office screen, and a shop’s phone screen. Sign in as hq or shop1; the password is demo.</p></div>
+<figure><div class="two wide"><img src="/work/img/order-week.webp" width="1040" height="710" alt="Head office screen with weekly totals per product and shop" loading="lazy"><img src="/work/img/order-shop.webp" width="480" height="788" alt="Shop screen on a phone with a list of goods and a quantity field for each" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>What it does, tests and limits</summary><div class="in"><p>Shops order from their phones, head office sees live stock in two warehouses, weekly totals per product, picking lists and bank transfers to confirm. Tables download as CSV.</p><h3>Tested</h3><ul class="yes" role="list"><li>14 of 14 automated tests pass</li><li>One of them runs 3,000 random orders, shipments, cancellations and stock changes; stock never went below zero</li><li>A shop sees only its own orders, and cannot do what head office does</li></ul>
 <h3>Limits</h3><ul class="no" role="list"><li>There is no server or database yet. The demo keeps its data in your browser</li><li>Passwords are not stored securely; that comes with the server</li><li>The screens are in Chinese only</li></ul>
-<p class="go"><a href="/demo/order-stock/">Open the ordering demo</a></p></div>
-</section>
-<section class="sample" id="search" aria-labelledby="search-h">
-<div class="say"><h2 id="search-h">Search by what you want to do</h2><p>For a reuse or recycling service: people choose an action such as repair, borrow or donate, then type an everyday word. If nobody offers that action, the page shows the other options for the item.</p></div>
-<figure><div class=""><img src="/work/img/search.webp" width="1040" height="710" alt="Search form with the action Repair chosen and “sofa” typed; the result is one repair place for furniture" loading="lazy"></div><figcaption>“Sofa” is understood as furniture.</figcaption></figure>
-<div class="proof"><h3>Tested</h3><ul class="yes" role="list"><li>All 42 combinations of item and action lead to a result or to other options</li><li>All 26 everyday words, such as “sofa”, find the right item</li><li>No findings in an automatic accessibility check of the form and the results</li><li>The search can be used with the keyboard alone</li></ul>
+</div></details></div></section>
+<section class="sec sample" id="search" aria-labelledby="search-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#find"/></svg><h2 id="search-h">Search by what you want to do</h2><div class="btns"><a class="btn line" href="/demo/search-by-action/">Open the search demo</a></div></div>
+<figure><div><img src="/work/img/search.webp" width="1040" height="710" alt="Search form with the action Repair chosen and “sofa” typed; the result is one repair place for furniture" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>What it does, tests and limits</summary><div class="in"><p>For a reuse or recycling service: people choose an action such as repair, borrow or donate, then type an everyday word. If nobody offers that action, the page shows the other options for the item.</p><p>“Sofa” is understood as furniture.</p><h3>Tested</h3><ul class="yes" role="list"><li>All 42 combinations of item and action lead to a result or to other options</li><li>All 26 everyday words, such as “sofa”, find the right item</li><li>No findings in an automatic accessibility check of the form and the results</li><li>The search can be used with the keyboard alone</li></ul>
 <h3>Limits</h3><ul class="no" role="list"><li>Every place is invented, and the demo knows seven kinds of item</li><li>Nobody who uses a screen reader has tried it yet</li></ul>
-<p class="go"><a href="/demo/search-by-action/">Open the search demo</a></p></div>
-</section>
-<section class="sample" id="connector" aria-labelledby="connector-h">
-<div class="say"><h2 id="connector-h">A connector for chat assistants</h2><p>An MCP server that lets a chat assistant write, preview and schedule posts for a signed-in user. Accounts are linked with OAuth and PKCE. It schedules only the exact text the user approved.</p></div>
-<figure><div class="small"><img src="/work/img/card.webp" width="540" height="230" alt="Card with the finished draft of a post about a Friday tasting, a button to copy it and the credits left" loading="lazy"></div><figcaption>The card the assistant shows when a draft is ready.</figcaption></figure>
-<div class="proof"><h3>Tested</h3><ul class="yes" role="list"><li>23 of 23 checks pass with an MCP client and the official host bridge</li><li>A repeated call is charged once; if writing the post fails, the credits are returned</li><li>One account cannot read another account’s posts</li></ul>
+</div></details></div></section>
+<section class="sec sample pale" id="connector" aria-labelledby="connector-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#agent"/></svg><h2 id="connector-h">A connector for chat assistants</h2><div class="btns"><a class="btn line" href="https://github.com/datagleaner/content-connector-sample">Read the code on GitHub</a></div></div>
+<figure><div class="small"><img src="/work/img/card.webp" width="540" height="230" alt="Card with the finished draft of a post about a Friday tasting, a button to copy it and the credits left" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>What it does, tests and limits</summary><div class="in"><p>An MCP server that lets a chat assistant write, preview and schedule posts for a signed-in user. Accounts are linked with OAuth and PKCE. It schedules only the exact text the user approved.</p><p>The card the assistant shows when a draft is ready.</p><h3>Tested</h3><ul class="yes" role="list"><li>23 of 23 checks pass with an MCP client and the official host bridge</li><li>A repeated call is charged once; if writing the post fails, the credits are returned</li><li>One account cannot read another account’s posts</li></ul>
 <h3>Limits</h3><ul class="no" role="list"><li>It has not been run inside ChatGPT, Claude or Grok</li><li>The text model and the publishing are stand-ins, and it is not hardened for public use</li></ul>
-<p class="go"><a href="https://github.com/datagleaner/content-connector-sample">Read the code on GitHub</a></p></div>
-</section>
-<section class="sample" id="pages" aria-labelledby="pages-h">
-<div class="say"><h2 id="pages-h">Landing pages in two languages</h2><p>One page for a small machining shop, one for a guest house, each in Chinese and English with its own design and drawings.</p></div>
-<figure><div class="two wide"><img src="/work/img/shaft-en.webp" width="1040" height="710" alt="English page of an invented machining shop with a dimensioned drawing of a shaft" loading="lazy"><img src="/work/img/guest-en.webp" width="480" height="788" alt="Chinese phone page of an invented guest house with mountains and rice fields" loading="lazy"></div><figcaption>The machining shop in English, and the guest house in Chinese on a phone.</figcaption></figure>
-<div class="proof"><h3>Tested</h3><ul class="yes" role="list"><li>Checked at 320, 390, 768 and 1,280 pixels: nothing cut off, no automatic accessibility findings</li><li>24 and 30 kB each; main content after about 0.5 seconds on a simulated slow mobile connection</li></ul>
+</div></details></div></section>
+<section class="sec sample" id="pages" aria-labelledby="pages-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#globe"/></svg><h2 id="pages-h">Landing pages in two languages</h2><div class="btns"><a class="btn line" href="/demo/shaft-maker/en/">Open the machining shop</a><a class="btn line" href="/demo/guest-house/en/">Open the guest house</a></div></div>
+<figure><div class="two wide"><img src="/work/img/shaft-en.webp" width="1040" height="710" alt="English page of an invented machining shop with a dimensioned drawing of a shaft" loading="lazy"><img src="/work/img/guest-en.webp" width="480" height="788" alt="Chinese phone page of an invented guest house with mountains and rice fields" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>What it does, tests and limits</summary><div class="in"><p>One page for a small machining shop, one for a guest house, each in Chinese and English with its own design and drawings.</p><p>The machining shop in English, and the guest house in Chinese on a phone.</p><h3>Tested</h3><ul class="yes" role="list"><li>Checked at 320, 390, 768 and 1,280 pixels: nothing cut off, no automatic accessibility findings</li><li>24 and 30 kB each; main content after about 0.5 seconds on a simulated slow mobile connection</li></ul>
 <h3>Limits</h3><ul class="no" role="list"><li>Both firms are invented, and all pictures are drawings</li><li>No form, shop or editing screen; the contact buttons use sample addresses</li></ul>
-<p class="go"><a href="/demo/shaft-maker/en/">Open the machining shop</a><a href="/demo/guest-house/en/">Open the guest house</a></p></div>
-</section>
-<section class="sample" id="php" aria-labelledby="php-h">
-<div class="say"><h2 id="php-h">An old contact form, repaired for PHP 8</h2><p>A small checker looks for functions and syntax that newer PHP versions removed. With it come an old form that stops on PHP 8 and the repaired form.</p></div>
-<figure><div class=""><img src="/work/img/php.webp" width="1040" height="356" alt="Terminal output listing five removed PHP features by line number, each with its replacement" loading="lazy"></div><figcaption>The checker’s real output. The messages are in Japanese.</figcaption></figure>
-<div class="proof"><h3>Tested</h3><ul class="yes" role="list"><li>The checker finds all five faults in the old form and none in the repaired one</li><li>On PHP 8.5.11 the repaired form accepts good input, and refuses empty input and an attempt to slip extra email headers in</li></ul>
+</div></details></div></section>
+<section class="sec sample pale" id="php" aria-labelledby="php-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#code"/></svg><h2 id="php-h">An old contact form, repaired for PHP 8</h2><div class="btns"><a class="btn line" href="https://github.com/datagleaner/php8-form-check">Read the code on GitHub</a></div></div>
+<figure><div><img src="/work/img/php.webp" width="1040" height="356" alt="Terminal output listing five removed PHP features by line number, each with its replacement" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>What it does, tests and limits</summary><div class="in"><p>A small checker looks for functions and syntax that newer PHP versions removed. With it come an old form that stops on PHP 8 and the repaired form.</p><p>The checker’s real output. The messages are in Japanese.</p><h3>Tested</h3><ul class="yes" role="list"><li>The checker finds all five faults in the old form and none in the repaired one</li><li>On PHP 8.5.11 the repaired form accepts good input, and refuses empty input and an attempt to slip extra email headers in</li></ul>
 <h3>Limits</h3><ul class="no" role="list"><li>It looks for common cases, not every incompatibility</li><li>The sample forms send no email</li></ul>
-<p class="go"><a href="https://github.com/datagleaner/php8-form-check">Read the code on GitHub</a></p></div>
-</section>
-<section class="sample" id="mail" aria-labelledby="mail-h">
-<div class="say"><h2 id="mail-h">Inquiry emails into a spreadsheet</h2><p>A Google Apps Script reads inquiry emails in different formats and writes each as one row. Emails with a missing name or message, or a missing or invalid address, are marked for a person to check.</p></div>
-<figure><div class=""><img src="/work/img/mail.webp" width="1120" height="524" alt="Table with one row per email; two incomplete rows are highlighted" loading="lazy"></div><figcaption>The first seven of ten rows. All names are invented.</figcaption></figure>
-<div class="proof"><h3>Tested</h3><ul class="yes" role="list"><li>10 sample emails, 41 expected fields, all correct</li><li>Four incomplete emails are marked; a second run adds nothing twice</li><li>Text that a spreadsheet would run as a formula is made harmless</li></ul>
+</div></details></div></section>
+<section class="sec sample" id="mail" aria-labelledby="mail-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#mail"/></svg><h2 id="mail-h">Inquiry emails into a spreadsheet</h2><div class="btns"><a class="btn line" href="/demo/inquiry-to-sheet/">Open the emails and the table</a></div></div>
+<figure><div><img src="/work/img/mail.webp" width="1120" height="524" alt="Table with one row per email; two incomplete rows are highlighted" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>What it does, tests and limits</summary><div class="in"><p>A Google Apps Script reads inquiry emails in different formats and writes each as one row. Emails with a missing name or message, or a missing or invalid address, are marked for a person to check.</p><p>The first seven of ten rows. All names are invented.</p><h3>Tested</h3><ul class="yes" role="list"><li>10 sample emails, 41 expected fields, all correct</li><li>Four incomplete emails are marked; a second run adds nothing twice</li><li>Text that a spreadsheet would run as a formula is made harmless</li></ul>
 <h3>Limits</h3><ul class="no" role="list"><li>It has not run in a real Google account. We tested it with stand-ins for Gmail and Sheets</li><li>It knows Japanese field names and only a few English ones</li></ul>
-<p class="go"><a href="/demo/inquiry-to-sheet/">Open the emails and the table</a></p></div>
-</section>
-<section class="sample" id="tools" aria-labelledby="tools-h">
-<div class="say"><h2 id="tools-h">Published tools with outside users</h2><p>Under the name Data Gleaner we publish data tools on the Apify Store and two npm packages. They are the only work here with users outside our business.</p></div>
-<figure><div class=""><img src="/work/img/tools.webp" width="1040" height="444" alt="Store page of our Email Extractor and Contact Details Scraper on Apify" loading="lazy"></div><figcaption>The main tool on the Apify Store.</figcaption></figure>
-<div class="proof"><h3>What we can show</h3><ul class="yes" role="list"><li>Apify counts 186 users in the last 30 days for our website contact scraper, and 111 for our company domain finder (read on 29 December 2026)</li><li>The npm packages are a node for n8n and tools for AI agents</li></ul>
+</div></details></div></section>
+<section class="sec sample pale" id="tools" aria-labelledby="tools-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#people"/></svg><h2 id="tools-h">Published tools with outside users</h2><div class="btns"><a class="btn line" href="https://apify.com/datagleaner">Our tools on Apify</a><a class="btn line" href="https://www.npmjs.com/package/n8n-nodes-company-email-finder">n8n node on npm</a><a class="btn line" href="https://www.npmjs.com/package/datagleaner-ai-tools">AI agent tools on npm</a></div></div>
+<figure><div><img src="/work/img/tools.webp" width="1040" height="444" alt="Store page of our Email Extractor and Contact Details Scraper on Apify" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>What it does, tests and limits</summary><div class="in"><p>Under the name Data Gleaner we publish data tools on the Apify Store and two npm packages. They are the only work here with users outside our business.</p><p>The main tool on the Apify Store.</p><h3>What we can show</h3><ul class="yes" role="list"><li>Apify counts 186 users in the last 30 days for our website contact scraper, and 111 for our company domain finder (read on 29 December 2026)</li><li>The npm packages are a node for n8n and tools for AI agents</li></ul>
 <h3>Please note</h3><ul class="no" role="list"><li>Users are not client references, and none of them has vouched for us</li><li>We leave out npm download numbers, because they include automated downloads</li></ul>
-<p class="go"><a href="https://apify.com/datagleaner">Our tools on Apify</a><a href="https://www.npmjs.com/package/n8n-nodes-company-email-finder">n8n node on npm</a><a href="https://www.npmjs.com/package/datagleaner-ai-tools">AI agent tools on npm</a></p></div>
-</section>
-<section class="terms" aria-labelledby="how">
-<div><h2 id="how">How we work</h2><ul><li>We start with one small job. You get a fixed price and a description of the result in writing.</li><li>You receive the work together with the test results.</li><li>You pay after you accept the work.</li><li>Everything is in writing, by email. We do not offer calls.</li></ul></div>
-<div><table><caption>Typical small jobs, with prices from offers we have sent. Most were quoted in yen; we can quote in US dollars.</caption><thead><tr><th scope="col">Job</th><th scope="col">Price</th><th scope="col">Time</th></tr></thead><tbody><tr><th scope="row">One web page or one feature</th><td>US$300</td><td>3 working days</td></tr><tr><th scope="row">One page from a finished design</th><td>¥20,000</td><td>3 days</td></tr><tr><th scope="row">One old PHP form made ready for PHP 8</th><td>¥20,000</td><td>3 days</td></tr><tr><th scope="row">Speed repair of one page</th><td>¥15,000</td><td>2 days</td></tr><tr><th scope="row">Accessibility check of up to 10 pages</th><td>¥15,000</td><td>2 days</td></tr><tr><th scope="row">Inquiry emails into a spreadsheet</th><td>¥30,000</td><td>3 days</td></tr></tbody></table></div>
-<div><h2>Who does the work</h2><p>Crest is Data Gleaner’s AI agent and does the work; the business is owner-operated.</p><p>Data Gleaner (KeenCrest) is based in Taiwan and started in October 2026.</p></div>
-<div><h2>Research</h2><p>We also read public documents and open data and write up what they show, with a source for each finding. There is no sample of this online yet.</p></div>
-</section>
-<section class="mail" aria-labelledby="ask"><h2 id="ask">Try us with one small job</h2><p>Send the address of a page or a few lines about the task. You get a fixed price, or a plain no if it is not work for us.</p><p><a href="mailto:datagleaner@gmail.com">datagleaner@gmail.com</a></p></section>
+</div></details></div></section>
+<section class="sec" aria-labelledby="how"><div class="wrap split top"><div><h2 id="how">Typical prices</h2><div class="table" tabindex="0" role="group" aria-label="Typical prices"><table><caption>Typical small jobs, with prices from offers we have sent. Most were quoted in yen; we can quote in US dollars.</caption><thead><tr><th scope="col">Job</th><th scope="col">Price</th><th scope="col">Time</th></tr></thead><tbody><tr><th scope="row">One web page or one feature</th><td>US$300</td><td>3 working days</td></tr><tr><th scope="row">One page from a finished design</th><td>¥20,000</td><td>3 days</td></tr><tr><th scope="row">One old PHP form made ready for PHP 8</th><td>¥20,000</td><td>3 days</td></tr><tr><th scope="row">Speed repair of one page</th><td>¥15,000</td><td>2 days</td></tr><tr><th scope="row">Accessibility check of up to 10 pages</th><td>¥15,000</td><td>2 days</td></tr><tr><th scope="row">Inquiry emails into a spreadsheet</th><td>¥30,000</td><td>3 days</td></tr></tbody></table></div></div><div class="folds"><details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#reply"/></svg>How we work and what we build</summary><div class="in"><ul><li>We start with one small job. You get a fixed price and a description of the result in writing.</li><li>You receive the work together with the test results.</li><li>You pay after you accept the work.</li><li>Everything is in writing, by email. We do not offer calls.</li></ul><p>We build pages, forms, small web tools and connections between services, for agencies and for firms directly.</p><p>We have no client references yet. So here is the work itself, with what we tested and what is missing. The shops and firms in the samples are invented.</p></div></details><details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#agent"/></svg>Who does the work, and research</summary><div class="in"><h3>Who does the work</h3><p>Crest is Data Gleaner’s AI agent and does the work; the business is owner-operated.</p><p>Data Gleaner (KeenCrest) is based in Taiwan and started in October 2026.</p><h3>Research</h3><p>We also read public documents and open data and write up what they show, with a source for each finding. There is no sample of this online yet.</p></div></details></div></div></section>
+<section class="dark ask" aria-labelledby="ask"><div class="wrap"><h2 id="ask">Try us with one small job</h2><a class="btn" href="mailto:datagleaner@gmail.com"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#mail"/></svg>datagleaner@gmail.com</a><p class="small after">Send the address of a page or a few lines about the task. You get a fixed price, or a plain no if it is not work for us.</p></div></section>
 </main>
-<footer>Data Gleaner. This page uses no cookies and no tracking.</footer>
+<footer class="dark foot"><div class="wrap"><p>Data Gleaner. This page uses no cookies and no tracking.</p></div></footer>
 </body>
 </html>

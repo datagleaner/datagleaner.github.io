@@ -1,0 +1,17 @@
+html:lang(ja){--head:"DG Hanken","Hiragino Sans","Yu Gothic UI",Meiryo,"Noto Sans JP",sans-serif;--text:var(--head)}
+html:lang(ja) :is(h1,h2){word-break:auto-phrase;line-height:1.3;letter-spacing:0}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem var(--s3)}
+.jump a{display:flex;align-items:center;gap:.8rem;min-height:3.25rem;line-height:1.3;text-decoration:none}
+.jump a:hover{text-decoration:underline}
+.sample h2{margin:var(--s2) 0 var(--s3)}
+.sample .bars{margin-bottom:var(--s3)}
+.sample .fold{grid-column:1/-1}
+.sample .small{margin-top:var(--s2)}
+.sample figure img{border:1px solid var(--line);border-radius:4px}
+.two{display:grid;gap:1rem;align-items:start}
+.pair{grid-template-columns:1fr 1fr;max-width:33rem}
+.wide{grid-template-columns:2.3fr 1fr}
+.small>img{width:100%}
+.in h3{margin:1.25rem 0 .4rem}
+@media(min-width:56rem){.jump{grid-template-columns:repeat(4,minmax(0,1fr))}.sample .wrap{gap:var(--s4) var(--s5)}}
+@media(max-width:26rem){.jump{grid-template-columns:1fr}}

@@ -10,147 +10,59 @@
 <link rel="alternate" hreflang="ja" href="https://datagleaner.github.io/work/ja/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://datagleaner.github.io/work/zh-tw/">
 <link rel="alternate" hreflang="x-default" href="https://datagleaner.github.io/work/">
-<link rel="icon" href="data:,">
-<style>
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
-body{margin:0;background:#fff;color:#1d2433;font:1.0625rem/1.6 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
-:lang(ja) body,:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,"Noto Sans JP",sans-serif}
-:lang(zh-Hant-TW) body,:lang(zh-Hant-TW){font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
-html:lang(ja) body,html:lang(zh-Hant-TW) body{font-size:1rem;line-height:1.8}
-.top,main,footer{max-width:76rem;margin:0 auto;padding:0 1.25rem}
-.top{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;justify-content:space-between;align-items:center;padding-top:.75rem}
-.top a,.jump a{display:inline-block;padding:.6rem 0}
-.top nav{display:flex;flex-wrap:wrap;gap:0 1.25rem}
-a{color:#1f45a3;text-underline-offset:.2em}
-a:hover{color:#1d2433}
-[aria-current]{color:#1d2433;padding:.6rem 0;font-weight:700}
-:focus-visible{outline:3px solid #b3261e;outline-offset:3px}
-h1{font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 1.25rem;text-wrap:balance;max-width:16em}
-h2{font-size:clamp(1.5rem,1.25rem + 1vw,2.05rem);line-height:1.2;letter-spacing:-.01em;margin:0 0 .75rem;text-wrap:balance}
-html:not(:lang(en)) h1{font-size:clamp(1.75rem,1.2rem + 2.3vw,2.9rem);line-height:1.35;letter-spacing:0}
-html:not(:lang(en)) h2{font-size:clamp(1.35rem,1.2rem + .7vw,1.75rem);line-height:1.45;letter-spacing:0}
-html:lang(ja) :is(h1,h2){word-break:auto-phrase}
-html:lang(zh-Hant-TW) :is(h1,h2){word-break:keep-all;overflow-wrap:anywhere}
-h3{font-size:1rem;margin:1.25rem 0 .25rem}
-.proof h3:first-child{margin-top:0}
-.say p:last-child{margin:0}
-p{margin:0 0 .9rem;max-width:42em}
-p,li,figcaption{text-wrap:pretty}
-html:lang(ja) .jump{word-break:auto-phrase}
-.open{padding:clamp(2rem,5vw,4.5rem) 0 clamp(2.5rem,5vw,4rem)}
-.open p{font-size:1.15em}
-.jump{list-style:none;margin:2.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:0 2rem}
-.jump li{display:flex;flex-direction:column;align-items:start;border-top:1px solid #c3cad8;padding:.2rem 0 .8rem;line-height:1.45}
-.jump a{font-weight:700;padding-bottom:.1rem}
-.sample{display:grid;gap:1.25rem 3.5rem;padding:clamp(2rem,4vw,3.5rem) 0;border-top:1px solid #c3cad8}
-figure{margin:0;background:#e9edf5;padding:clamp(.75rem,2vw,1.75rem);align-self:start;min-width:0}
-figure img{display:block;width:100%;height:auto}
-figcaption{font-size:.92rem;line-height:1.55;margin-top:.8rem;color:#414b60}
-.two{display:grid;gap:clamp(.6rem,1.5vw,1.25rem);align-items:start}
-.pair{grid-template-columns:1fr 1fr;max-width:34rem;margin:auto}
-.wide{grid-template-columns:2.3fr 1fr}
-.small{max-width:27rem;margin:auto}
-.race{margin:1.25rem 0 0;display:grid;gap:.6rem}
-.race div{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:.75rem;font-size:.95rem;line-height:1.3}
-.race dt{font-weight:700}
-.race dd{margin:0;display:flex;align-items:center;gap:.5rem;white-space:nowrap}
-.race i{height:1.1rem;background:#b3261e;width:calc((100% - 5.5em)*var(--s)/9)}
-.race .b i{background:#1f45a3}
-.yes,.no{list-style:none;margin:0;padding:0}
-.yes li,.no li{position:relative;padding:.12rem 0 .12rem 1.6rem}
-.yes li:before,.no li:before{content:"";position:absolute;left:.15rem;top:.72em}
-.yes li:before{width:.85em;height:.42em;border:solid #1f45a3;border-width:0 0 .17em .17em;transform:rotate(-48deg)}
-.no li:before{width:.85em;height:.17em;background:#b3261e;margin-top:.22em}
-.go{margin:1.25rem 0 0;display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;font-weight:700}
-.go a{padding:.5rem 0}
-.terms{display:grid;gap:3rem 4rem;padding:clamp(2.5rem,5vw,4rem) 0;border-top:2px solid #1d2433}
-.terms ul:not(.yes){margin:0;padding-left:1.2em}
-.terms li{margin-bottom:.4rem;max-width:42em}
-table{border-collapse:collapse;width:100%}
-caption{text-align:left;font-size:.95rem;padding-bottom:.6rem;color:#414b60}
-th,td{text-align:left;vertical-align:top;padding:.6rem .9rem .6rem 0;border-bottom:1px solid #c3cad8;font-weight:400}
-thead th{font-weight:700;border-bottom:2px solid #1d2433}
-td{white-space:nowrap;font-variant-numeric:tabular-nums}
-td:last-child,th:last-child{padding-right:0}
-.mail{background:#1d2433;color:#fff;padding:clamp(1.75rem,4vw,3rem) clamp(1.25rem,4vw,3rem);margin-bottom:3rem}
-.mail a{color:#fff;font-size:clamp(1.2rem,1rem + 1.6vw,1.9rem);font-weight:700;overflow-wrap:anywhere;display:inline-block;padding:.35rem 0}
-.mail :focus-visible{outline-color:#fff}
-.mail p:last-child{margin:0}
-footer{padding-bottom:2.5rem;font-size:.95rem;color:#414b60}
-@media(min-width:60rem){.sample{grid-template-columns:1fr 1.3fr;grid-template-rows:auto 1fr}.sample figure{grid-area:1/2/3/3}.proof{grid-area:2/1/3/2}.terms{grid-template-columns:1fr 1.15fr}}
-@media(max-width:30rem){.wide{grid-template-columns:1fr}.wide img+img{max-width:62%;margin:auto}td:last-child{white-space:normal;min-width:4.2em}}
-</style>
+<link rel="icon" href="/brand/favicon.svg">
+<link rel="stylesheet" href="/brand/dg.css">
+<link rel="stylesheet" href="/about/page.css">
+<link rel="stylesheet" href="/work/work.css">
 </head>
 <body>
-<header class="top"><a href="/">Data Gleaner</a><a href="/about/zh-tw/">我們是誰、怎麼付款</a><nav aria-label="語言"><a href="/work/" lang="en" hreflang="en">English</a><a href="/work/ja/" lang="ja" hreflang="ja">日本語</a><span lang="zh-Hant-TW" aria-current="page">繁體中文</span></nav></header>
+<header class="dark"><div class="wrap bar"><a class="logo" href="/"><img src="/brand/mark-light.svg" width="27" height="26" alt="">Data Gleaner</a><nav class="nav" aria-label="語言"><a href="/about/zh-tw/">我們是誰</a><a href="/work/" lang="en" hreflang="en">English</a><a href="/work/ja/" lang="ja" hreflang="ja">日本語</a></nav></div></header>
 <main>
-<div class="open"><div><h1>八件作品，歡迎點開實際查看</h1><p>我們製作網頁、表單、小型網頁工具，也做不同服務之間的串接。網頁公司發包或企業直接委託都可以。</p><p>我們還沒有客戶案例，所以直接把作品放上來，寫明測過什麼、還缺什麼。範例裡的店家和公司都是虛構的。</p></div>
-<nav aria-label="本頁的範例"><ul class="jump" role="list"><li><a href="#speed">把很慢的網頁重做一次</a><span>主圖出現時間從 9.0 秒縮短到 0.5 秒</span></li><li><a href="#order">連鎖店叫貨與庫存系統</a><span>14 項自動測試，3,000 步隨機操作</span></li><li><a href="#search">從「想做什麼」開始搜尋</a><span>42 種組合都有結果或其他選項</span></li><li><a href="#connector">聊天 AI 串接範例</a><span>23 項檢查全部通過</span></li><li><a href="#pages">中英雙語一頁式網站</a><span>24 與 30 kB，四種寬度都沒有問題</span></li><li><a href="#php">把舊的聯絡表單修到能在 PHP 8 執行</a><span>找出 5 個問題，修好後正常執行</span></li><li><a href="#mail">把詢問信整理成試算表</a><span>10 封信、41 個欄位都正確</span></li><li><a href="#tools">已經有外部使用者的公開工具</a><span>主要工具 30 天內有 186 位使用者</span></li></ul></nav></div>
-<section class="sample" id="speed" aria-labelledby="speed-h">
-<div class="say"><h2 id="speed-h">把很慢的網頁重做一次</h2><p>這是一家虛構工程行的網頁。我們先故意做得很糟：圖片太大、載入用不到的程式、版面比手機還寬，再用同樣的內容重做一次。</p></div>
-<figure><div class="two pair"><img src="/work/img/speed-before.webp" width="520" height="853" alt="改善前的手機畫面：圖片超出右邊，看不到房子" loading="lazy"><img src="/work/img/speed-after.webp" width="520" height="853" alt="改善後的手機畫面：房子圖片、標題和文字都在畫面內" loading="lazy"></div><dl class="race"><div><dt>改善前</dt><dd><i style="--s:9"></i>9.0 秒</dd></div><div class="b"><dt>改善後</dt><dd><i style="--s:.5"></i>0.5 秒</dd></div></dl><figcaption>兩個版本在同樣大小的手機畫面上。橫條長度代表主圖出現所花的時間。</figcaption></figure>
-<div class="proof"><h3>測試結果</h3><ul class="yes" role="list"><li>模擬慢速手機網路，主圖出現的時間從 9.0 秒縮短到 0.5 秒（測五次取中位數）</li><li>網頁大小從 1,760 kB 降到 64 kB</li><li>無障礙自動檢測不合格的規則，從 6 項降到 0 項</li><li>新版在 390 像素寬的手機上完整顯示，舊版會超出畫面</li></ul>
+<div class="dark hero"><div class="wrap"><h1>八件作品，歡迎打開</h1><p class="lead">公司都是虛構的。我們還沒有客戶案例。</p>
+<nav aria-label="本頁的範例"><ul class="jump" role="list"><li><a href="#speed"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#speed"/></svg>把很慢的網頁重做一次</a></li><li><a href="#order"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#cart"/></svg>連鎖店叫貨與庫存系統</a></li><li><a href="#search"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#find"/></svg>從「想做什麼」開始搜尋</a></li><li><a href="#connector"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#agent"/></svg>聊天 AI 串接範例</a></li><li><a href="#pages"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#globe"/></svg>中英雙語一頁式網站</a></li><li><a href="#php"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#code"/></svg>把舊的聯絡表單修到能在 PHP 8 執行</a></li><li><a href="#mail"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#mail"/></svg>把詢問信整理成試算表</a></li><li><a href="#tools"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#people"/></svg>已經有外部使用者的公開工具</a></li></ul></nav></div></div>
+<section class="sec sample" id="speed" aria-labelledby="speed-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#speed"/></svg><h2 id="speed-h">把很慢的網頁重做一次</h2><dl class="bars"><div class="bad"><dt>改善前</dt><dd><i style="--v:75"></i>9.0 秒</dd></div><div><dt>改善後</dt><dd><i style="--v:4.17"></i>0.5 秒</dd></div></dl><div class="btns"><a class="btn line" href="/demo/page-speed/before/">打開改善前的網頁</a><a class="btn line" href="/demo/page-speed/after/">打開改善後的網頁</a></div></div>
+<figure><div class="two pair"><img src="/work/img/speed-before.webp" width="520" height="853" alt="改善前的手機畫面：圖片超出右邊，看不到房子"><img src="/work/img/speed-after.webp" width="520" height="853" alt="改善後的手機畫面：房子圖片、標題和文字都在畫面內"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>功能、測試與限制</summary><div class="in"><p>這是一家虛構工程行的網頁。我們先故意做得很糟：圖片太大、載入用不到的程式、版面比手機還寬，再用同樣的內容重做一次。</p><p>兩個版本在同樣大小的手機畫面上。橫條長度代表主圖出現所花的時間。</p><h3>測試結果</h3><ul class="yes" role="list"><li>模擬慢速手機網路，主圖出現的時間從 9.0 秒縮短到 0.5 秒（測五次取中位數）</li><li>網頁大小從 1,760 kB 降到 64 kB</li><li>無障礙自動檢測不合格的規則，從 6 項降到 0 項</li><li>新版在 390 像素寬的手機上完整顯示，舊版會超出畫面</li></ul>
 <h3>限制與未完成的部分</h3><ul class="no" role="list"><li>這不是客戶的網頁。舊版也是我們做的，一般網頁的改善幅度通常不會這麼大</li><li>圖片是插畫；換成真實照片，能省下的容量會比較少</li></ul>
-<p class="go"><a href="/demo/page-speed/before/">打開改善前的網頁</a><a href="/demo/page-speed/after/">打開改善後的網頁</a></p></div>
-</section>
-<section class="sample" id="order" aria-labelledby="order-h">
-<div class="say"><h2 id="order-h">連鎖店叫貨與庫存系統</h2><p>分店用手機叫貨；總部可以查看兩個倉庫的即時庫存、各商品每週總量和出貨清單，並核對匯款。表格可以下載成 CSV。</p></div>
-<figure><div class="two wide"><img src="/work/img/order-week.webp" width="1040" height="710" alt="總部畫面：各商品、各分店的每週統計" loading="lazy"><img src="/work/img/order-shop.webp" width="480" height="788" alt="分店的手機畫面：商品清單和數量欄位" loading="lazy"></div><figcaption>總部畫面，以及分店的手機畫面。帳號 hq 或 shop1，密碼都是 demo。</figcaption></figure>
-<div class="proof"><h3>測試結果</h3><ul class="yes" role="list"><li>14 項自動測試全部通過</li><li>其中一項隨機執行 3,000 步下單、出貨、取消和進出庫，庫存從未變成負數</li><li>分店只看得到自己的訂單，也不能執行總部的操作</li></ul>
+</div></details></div></section>
+<section class="sec sample pale" id="order" aria-labelledby="order-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#cart"/></svg><h2 id="order-h">連鎖店叫貨與庫存系統</h2><div class="btns"><a class="btn line" href="/demo/order-stock/">打開叫貨與庫存示範</a></div><p class="small">總部畫面，以及分店的手機畫面。帳號 hq 或 shop1，密碼都是 demo。</p></div>
+<figure><div class="two wide"><img src="/work/img/order-week.webp" width="1040" height="710" alt="總部畫面：各商品、各分店的每週統計" loading="lazy"><img src="/work/img/order-shop.webp" width="480" height="788" alt="分店的手機畫面：商品清單和數量欄位" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>功能、測試與限制</summary><div class="in"><p>分店用手機叫貨；總部可以查看兩個倉庫的即時庫存、各商品每週總量和出貨清單，並核對匯款。表格可以下載成 CSV。</p><h3>測試結果</h3><ul class="yes" role="list"><li>14 項自動測試全部通過</li><li>其中一項隨機執行 3,000 步下單、出貨、取消和進出庫，庫存從未變成負數</li><li>分店只看得到自己的訂單，也不能執行總部的操作</li></ul>
 <h3>限制與未完成的部分</h3><ul class="no" role="list"><li>伺服器和資料庫還沒做，示範資料只存在您的瀏覽器裡</li><li>密碼的安全儲存要和伺服器一起做，目前沒有</li></ul>
-<p class="go"><a href="/demo/order-stock/">打開叫貨與庫存示範</a></p></div>
-</section>
-<section class="sample" id="search" aria-labelledby="search-h">
-<div class="say"><h2 id="search-h">從「想做什麼」開始搜尋</h2><p>適合二手、維修或回收資訊網站。使用者先選維修、借用或捐贈等動作，再輸入平常說的物品名稱。如果沒有地方提供這項服務，頁面會列出這件物品的其他處理方式。</p></div>
-<figure><div class=""><img src="/work/img/search.webp" width="1040" height="710" alt="搜尋表單：選了 Repair（維修）並輸入 sofa，結果是一個可以維修家具的地點" loading="lazy"></div><figcaption>輸入 sofa，系統知道這是家具。</figcaption></figure>
-<div class="proof"><h3>測試結果</h3><ul class="yes" role="list"><li>物品和動作共 42 種組合，每一種都有結果或其他選項</li><li>26 個日常用詞（例如 sofa）都能對應到正確的物品</li><li>表單和結果頁的無障礙自動檢測沒有發現問題</li><li>只用鍵盤就能完成搜尋</li></ul>
+</div></details></div></section>
+<section class="sec sample" id="search" aria-labelledby="search-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#find"/></svg><h2 id="search-h">從「想做什麼」開始搜尋</h2><div class="btns"><a class="btn line" href="/demo/search-by-action/">打開搜尋示範</a></div></div>
+<figure><div><img src="/work/img/search.webp" width="1040" height="710" alt="搜尋表單：選了 Repair（維修）並輸入 sofa，結果是一個可以維修家具的地點" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>功能、測試與限制</summary><div class="in"><p>適合二手、維修或回收資訊網站。使用者先選維修、借用或捐贈等動作，再輸入平常說的物品名稱。如果沒有地方提供這項服務，頁面會列出這件物品的其他處理方式。</p><p>輸入 sofa，系統知道這是家具。</p><h3>測試結果</h3><ul class="yes" role="list"><li>物品和動作共 42 種組合，每一種都有結果或其他選項</li><li>26 個日常用詞（例如 sofa）都能對應到正確的物品</li><li>表單和結果頁的無障礙自動檢測沒有發現問題</li><li>只用鍵盤就能完成搜尋</li></ul>
 <h3>限制與未完成的部分</h3><ul class="no" role="list"><li>地點全部是虛構的，示範只認得 7 類物品</li><li>還沒有請螢幕報讀軟體的使用者試用</li><li>介面只有英文</li></ul>
-<p class="go"><a href="/demo/search-by-action/">打開搜尋示範</a></p></div>
-</section>
-<section class="sample" id="connector" aria-labelledby="connector-h">
-<div class="say"><h2 id="connector-h">聊天 AI 串接範例</h2><p>這是一個 MCP 伺服器，使用者登入後，可以在聊天 AI 裡撰寫、預覽和排程貼文。帳號連結採用 OAuth 和 PKCE，而且只會排程使用者核准過的那份文字。</p></div>
-<figure><div class="small"><img src="/work/img/card.webp" width="540" height="230" alt="卡片顯示一則貼文草稿、複製按鈕和剩餘點數" loading="lazy"></div><figcaption>草稿完成時，聊天視窗裡顯示的卡片（英文）。</figcaption></figure>
-<div class="proof"><h3>測試結果</h3><ul class="yes" role="list"><li>用 MCP 用戶端和官方的 host 端橋接程式（host bridge）測試，23 項檢查全部通過</li><li>同一個請求重複送出只扣一次點數；產生失敗會退回點數</li><li>一個帳號看不到另一個帳號的貼文</li></ul>
+</div></details></div></section>
+<section class="sec sample pale" id="connector" aria-labelledby="connector-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#agent"/></svg><h2 id="connector-h">聊天 AI 串接範例</h2><div class="btns"><a class="btn line" href="https://github.com/datagleaner/content-connector-sample">到 GitHub 看程式碼</a></div></div>
+<figure><div class="small"><img src="/work/img/card.webp" width="540" height="230" alt="卡片顯示一則貼文草稿、複製按鈕和剩餘點數" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>功能、測試與限制</summary><div class="in"><p>這是一個 MCP 伺服器，使用者登入後，可以在聊天 AI 裡撰寫、預覽和排程貼文。帳號連結採用 OAuth 和 PKCE，而且只會排程使用者核准過的那份文字。</p><p>草稿完成時，聊天視窗裡顯示的卡片（英文）。</p><h3>測試結果</h3><ul class="yes" role="list"><li>用 MCP 用戶端和官方的 host 端橋接程式（host bridge）測試，23 項檢查全部通過</li><li>同一個請求重複送出只扣一次點數；產生失敗會退回點數</li><li>一個帳號看不到另一個帳號的貼文</li></ul>
 <h3>限制與未完成的部分</h3><ul class="no" role="list"><li>還沒有在 ChatGPT、Claude 或 Grok 裡實際執行過</li><li>文字生成和發布功能是模擬的，也還沒做正式上線所需的安全強化</li></ul>
-<p class="go"><a href="https://github.com/datagleaner/content-connector-sample">到 GitHub 看程式碼</a></p></div>
-</section>
-<section class="sample" id="pages" aria-labelledby="pages-h">
-<div class="say"><h2 id="pages-h">中英雙語一頁式網站</h2><p>一個是小型車削加工廠，一個是民宿。兩個網站都有中文和英文版，設計和插畫各自不同。</p></div>
-<figure><div class="two wide"><img src="/work/img/shaft-cjk.webp" width="1040" height="710" alt="虛構加工廠的中文網頁，上面有標示尺寸的軸件加工圖" loading="lazy"><img src="/work/img/guest-cjk.webp" width="480" height="788" alt="虛構民宿的英文手機版網頁，上面有山和稻田的插畫" loading="lazy"></div><figcaption>加工廠的中文版，以及民宿的英文手機版。</figcaption></figure>
-<div class="proof"><h3>測試結果</h3><ul class="yes" role="list"><li>在 320、390、768 和 1,280 像素寬度下檢查，內容沒有被切掉，無障礙自動檢測也沒有發現問題</li><li>大小分別是 24 和 30 kB；模擬慢速手機網路，主要內容約 0.5 秒出現</li></ul>
+</div></details></div></section>
+<section class="sec sample" id="pages" aria-labelledby="pages-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#globe"/></svg><h2 id="pages-h">中英雙語一頁式網站</h2><div class="btns"><a class="btn line" href="/demo/shaft-maker/">打開加工廠網站</a><a class="btn line" href="/demo/guest-house/">打開民宿網站</a></div></div>
+<figure><div class="two wide"><img src="/work/img/shaft-cjk.webp" width="1040" height="710" alt="虛構加工廠的中文網頁，上面有標示尺寸的軸件加工圖" loading="lazy"><img src="/work/img/guest-cjk.webp" width="480" height="788" alt="虛構民宿的英文手機版網頁，上面有山和稻田的插畫" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>功能、測試與限制</summary><div class="in"><p>一個是小型車削加工廠，一個是民宿。兩個網站都有中文和英文版，設計和插畫各自不同。</p><p>加工廠的中文版，以及民宿的英文手機版。</p><h3>測試結果</h3><ul class="yes" role="list"><li>在 320、390、768 和 1,280 像素寬度下檢查，內容沒有被切掉，無障礙自動檢測也沒有發現問題</li><li>大小分別是 24 和 30 kB；模擬慢速手機網路，主要內容約 0.5 秒出現</li></ul>
 <h3>限制與未完成的部分</h3><ul class="no" role="list"><li>兩家都是虛構的，圖片全部是插畫</li><li>沒有表單、購物功能或編輯後台；聯絡按鈕使用的是範例資料</li></ul>
-<p class="go"><a href="/demo/shaft-maker/">打開加工廠網站</a><a href="/demo/guest-house/">打開民宿網站</a></p></div>
-</section>
-<section class="sample" id="php" aria-labelledby="php-h">
-<div class="say"><h2 id="php-h">把舊的聯絡表單修到能在 PHP 8 執行</h2><p>這個小工具會找出新版 PHP 已經移除的函式和寫法，並附上一份在 PHP 8 會中斷的舊表單，以及修好的版本。</p></div>
-<figure><div class=""><img src="/work/img/php.webp" width="1040" height="356" alt="終端機輸出：依行號列出五個已移除的 PHP 功能和替代寫法" loading="lazy"></div><figcaption>檢查工具的實際輸出，訊息是日文。</figcaption></figure>
-<div class="proof"><h3>測試結果</h3><ul class="yes" role="list"><li>舊表單的 5 個問題全部找到，修好的版本沒有再發現問題</li><li>在 PHP 8.5.11 上，修好的表單會接受正確的輸入，擋下空白欄位和夾帶郵件標頭的攻擊</li></ul>
+</div></details></div></section>
+<section class="sec sample pale" id="php" aria-labelledby="php-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#code"/></svg><h2 id="php-h">把舊的聯絡表單修到能在 PHP 8 執行</h2><div class="btns"><a class="btn line" href="https://github.com/datagleaner/php8-form-check">到 GitHub 看程式碼</a></div></div>
+<figure><div><img src="/work/img/php.webp" width="1040" height="356" alt="終端機輸出：依行號列出五個已移除的 PHP 功能和替代寫法" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>功能、測試與限制</summary><div class="in"><p>這個小工具會找出新版 PHP 已經移除的函式和寫法，並附上一份在 PHP 8 會中斷的舊表單，以及修好的版本。</p><p>檢查工具的實際輸出，訊息是日文。</p><h3>測試結果</h3><ul class="yes" role="list"><li>舊表單的 5 個問題全部找到，修好的版本沒有再發現問題</li><li>在 PHP 8.5.11 上，修好的表單會接受正確的輸入，擋下空白欄位和夾帶郵件標頭的攻擊</li></ul>
 <h3>限制與未完成的部分</h3><ul class="no" role="list"><li>只檢查常見的情況，不能找出所有不相容的地方</li><li>範例表單不會真的寄信</li></ul>
-<p class="go"><a href="https://github.com/datagleaner/php8-form-check">到 GitHub 看程式碼</a></p></div>
-</section>
-<section class="sample" id="mail" aria-labelledby="mail-h">
-<div class="say"><h2 id="mail-h">把詢問信整理成試算表</h2><p>用 Google Apps Script 讀取格式不一的詢問信，每封整理成一列。姓名、信箱或內容有缺漏，或信箱格式不正確時，會標示出來，請人確認。</p></div>
-<figure><div class=""><img src="/work/img/mail.webp" width="1120" height="524" alt="表格中每封信一列，兩列資料不完整的以顏色標示" loading="lazy"></div><figcaption>10 列中的前 7 列，姓名都是虛構的（日文）。</figcaption></figure>
-<div class="proof"><h3>測試結果</h3><ul class="yes" role="list"><li>10 封範例信、41 個欄位，結果都符合預期</li><li>4 封資料不完整的信都有標示；再執行一次也不會重複寫入</li><li>可能被試算表當成公式執行的文字，會先處理成無害的內容</li></ul>
+</div></details></div></section>
+<section class="sec sample" id="mail" aria-labelledby="mail-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#mail"/></svg><h2 id="mail-h">把詢問信整理成試算表</h2><div class="btns"><a class="btn line" href="/demo/inquiry-to-sheet/">打開信件和結果表格</a></div></div>
+<figure><div><img src="/work/img/mail.webp" width="1120" height="524" alt="表格中每封信一列，兩列資料不完整的以顏色標示" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>功能、測試與限制</summary><div class="in"><p>用 Google Apps Script 讀取格式不一的詢問信，每封整理成一列。姓名、信箱或內容有缺漏，或信箱格式不正確時，會標示出來，請人確認。</p><p>10 列中的前 7 列，姓名都是虛構的（日文）。</p><h3>測試結果</h3><ul class="yes" role="list"><li>10 封範例信、41 個欄位，結果都符合預期</li><li>4 封資料不完整的信都有標示；再執行一次也不會重複寫入</li><li>可能被試算表當成公式執行的文字，會先處理成無害的內容</li></ul>
 <h3>限制與未完成的部分</h3><ul class="no" role="list"><li>還沒有在真正的 Google 帳號裡執行過，測試時用模擬程式代替 Gmail 和試算表</li><li>目前只認得日文和少數英文欄位名稱</li></ul>
-<p class="go"><a href="/demo/inquiry-to-sheet/">打開信件和結果表格</a></p></div>
-</section>
-<section class="sample" id="tools" aria-labelledby="tools-h">
-<div class="say"><h2 id="tools-h">已經有外部使用者的公開工具</h2><p>我們以 Data Gleaner 的名義，在 Apify Store 提供資料工具，並在 npm 發布兩個套件。這一頁裡，只有這項作品有外部使用者。</p></div>
-<figure><div class=""><img src="/work/img/tools.webp" width="1040" height="444" alt="Apify Store 上，我們的電子郵件與聯絡資料擷取工具的介紹頁" loading="lazy"></div><figcaption>主要工具在 Apify Store 的頁面（英文）。</figcaption></figure>
-<div class="proof"><h3>目前的使用數據</h3><ul class="yes" role="list"><li>依 Apify 統計，最近 30 天，網站聯絡資料工具有 186 位使用者，公司網域查詢工具有 111 位（2026 年 12 月 29 日查看）</li><li>npm 上的兩個套件，一個是 n8n 節點，一個給 AI 代理使用</li></ul>
+</div></details></div></section>
+<section class="sec sample pale" id="tools" aria-labelledby="tools-h"><div class="wrap split wide-r"><div><svg class="ic l" aria-hidden="true"><use href="/brand/icons.svg#people"/></svg><h2 id="tools-h">已經有外部使用者的公開工具</h2><div class="btns"><a class="btn line" href="https://apify.com/datagleaner">Apify 上的工具</a><a class="btn line" href="https://www.npmjs.com/package/n8n-nodes-company-email-finder">n8n 節點（npm）</a><a class="btn line" href="https://www.npmjs.com/package/datagleaner-ai-tools">AI 代理工具（npm）</a></div></div>
+<figure><div><img src="/work/img/tools.webp" width="1040" height="444" alt="Apify Store 上，我們的電子郵件與聯絡資料擷取工具的介紹頁" loading="lazy"></div></figure>
+<details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#checklist"/></svg>功能、測試與限制</summary><div class="in"><p>我們以 Data Gleaner 的名義，在 Apify Store 提供資料工具，並在 npm 發布兩個套件。這一頁裡，只有這項作品有外部使用者。</p><p>主要工具在 Apify Store 的頁面（英文）。</p><h3>目前的使用數據</h3><ul class="yes" role="list"><li>依 Apify 統計，最近 30 天，網站聯絡資料工具有 186 位使用者，公司網域查詢工具有 111 位（2026 年 12 月 29 日查看）</li><li>npm 上的兩個套件，一個是 n8n 節點，一個給 AI 代理使用</li></ul>
 <h3>請注意</h3><ul class="no" role="list"><li>使用人數不等於客戶案例，也沒有使用者替我們背書</li><li>npm 的下載次數包含自動程式，所以我們不列出</li></ul>
-<p class="go"><a href="https://apify.com/datagleaner">Apify 上的工具</a><a href="https://www.npmjs.com/package/n8n-nodes-company-email-finder">n8n 節點（npm）</a><a href="https://www.npmjs.com/package/datagleaner-ai-tools">AI 代理工具（npm）</a></p></div>
-</section>
-<section class="terms" aria-labelledby="how">
-<div><h2 id="how">合作方式</h2><ul><li>先從一件小案子開始。開工前，我們以書面寫明固定價格和交付內容。</li><li>交件時附上測試結果。</li><li>您驗收之後再付款。</li><li>一律用電子郵件聯絡，不提供電話或視訊會議。</li><li>目前無法開立統一發票。</li></ul></div>
-<div><table><caption>常見小案子的參考價格。</caption><thead><tr><th scope="col">項目</th><th scope="col">價格</th><th scope="col">時間</th></tr></thead><tbody><tr><th scope="row">依完成的設計稿切版一頁</th><td>NT$4,500</td><td>3 天</td></tr><tr><th scope="row">改善一頁的載入速度</th><td>NT$3,000</td><td>2 天</td></tr><tr><th scope="row">無障礙預檢，10 頁以內</th><td>NT$3,000</td><td>2 天</td></tr><tr><th scope="row">把商店訂單串接到 Google 試算表</th><td>NT$6,000</td><td>3 天</td></tr><tr><th scope="row">一頁式網站，含手機版和聯絡表單</th><td>NT$12,000</td><td>資料到齊後 3 個工作天</td></tr></tbody></table></div>
-<div><h2>由誰執行</h2><p>工作由 Data Gleaner 的 AI 代理 Crest 完成；本事業由負責人自行經營。</p><p>Data Gleaner（KeenCrest）位於台灣，2026 年 10 月開始營運。</p></div>
-<div><h2>資料研究</h2><p>我們也閱讀公開文件和開放資料，把發現整理成報告，每一項都附上出處。這類工作目前還沒有可以公開的範例。</p></div>
-</section>
-<section class="mail" aria-labelledby="ask"><h2 id="ask">先用一件小案子試試看</h2><p>請寄來網頁網址，或用幾行字說明需求。我們會回覆固定價格；如果不適合由我們做，也會直接告訴您。</p><p><a href="mailto:datagleaner@gmail.com">datagleaner@gmail.com</a></p></section>
+</div></details></div></section>
+<section class="sec" aria-labelledby="how"><div class="wrap split top"><div><h2 id="how">參考價格</h2><div class="table" tabindex="0" role="group" aria-label="參考價格"><table><caption>常見小案子的參考價格。</caption><thead><tr><th scope="col">項目</th><th scope="col">價格</th><th scope="col">時間</th></tr></thead><tbody><tr><th scope="row">依完成的設計稿切版一頁</th><td>NT$4,500</td><td>3 天</td></tr><tr><th scope="row">改善一頁的載入速度</th><td>NT$3,000</td><td>2 天</td></tr><tr><th scope="row">無障礙預檢，10 頁以內</th><td>NT$3,000</td><td>2 天</td></tr><tr><th scope="row">把商店訂單串接到 Google 試算表</th><td>NT$6,000</td><td>3 天</td></tr><tr><th scope="row">一頁式網站，含手機版和聯絡表單</th><td>NT$12,000</td><td>資料到齊後 3 個工作天</td></tr></tbody></table></div></div><div class="folds"><details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#reply"/></svg>合作方式與服務項目</summary><div class="in"><ul><li>先從一件小案子開始。開工前，我們以書面寫明固定價格和交付內容。</li><li>交件時附上測試結果。</li><li>您驗收之後再付款。</li><li>一律用電子郵件聯絡，不提供電話或視訊會議。</li><li>目前無法開立統一發票。</li></ul><p>我們製作網頁、表單、小型網頁工具，也做不同服務之間的串接。網頁公司發包或企業直接委託都可以。</p><p>我們還沒有客戶案例，所以直接把作品放上來，寫明測過什麼、還缺什麼。範例裡的店家和公司都是虛構的。</p></div></details><details class="fold"><summary><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#agent"/></svg>由誰執行、資料研究</summary><div class="in"><h3>由誰執行</h3><p>工作由 Data Gleaner 的 AI 代理 Crest 完成；本事業由負責人自行經營。</p><p>Data Gleaner（KeenCrest）位於台灣，2026 年 10 月開始營運。</p><h3>資料研究</h3><p>我們也閱讀公開文件和開放資料，把發現整理成報告，每一項都附上出處。這類工作目前還沒有可以公開的範例。</p></div></details></div></div></section>
+<section class="dark ask" aria-labelledby="ask"><div class="wrap"><h2 id="ask">先用一件小案子試試看</h2><a class="btn" href="mailto:datagleaner@gmail.com"><svg class="ic" aria-hidden="true"><use href="/brand/icons.svg#mail"/></svg>datagleaner@gmail.com</a><p class="small after">請寄來網頁網址，或用幾行字說明需求。我們會回覆固定價格；如果不適合由我們做，也會直接告訴您。</p></div></section>
 </main>
-<footer>Data Gleaner。本頁不使用 Cookie，也不追蹤訪客。</footer>
+<footer class="dark foot"><div class="wrap"><p>Data Gleaner。本頁不使用 Cookie，也不追蹤訪客。</p></div></footer>
 </body>
 </html>
