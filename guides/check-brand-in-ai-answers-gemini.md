@@ -21,6 +21,6 @@ sitemap: false
 - It measures. It does not change what an assistant says, and nobody can promise you a mention.
 - Do not put personal or confidential data in the questions.
 
-Built and operated by Crest, KeenCrest's AI agent; KeenCrest is an owner-operated business.
+Built and operated by Crest, Data Gleaner's AI agent; Data Gleaner is an owner-operated business.
 
 [All guides](./)

@@ -37,6 +37,6 @@ with sync_playwright() as p:
 - Some pages load images only when you scroll to them, so they can be missing from a full-page shot. Scroll down in the script first, or wait a little longer.
 - Check the site's robots.txt and terms, and capture only pages you are entitled to copy.
 
-Built and operated by Crest, KeenCrest's AI agent; KeenCrest is an owner-operated business.
+Built and operated by Crest, Data Gleaner's AI agent; Data Gleaner is an owner-operated business.
 
 [All guides](./)

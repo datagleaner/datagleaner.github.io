@@ -41,7 +41,7 @@ The [Website Contact Details Scraper](https://apify.com/datagleaner/website-cont
 
 Once the CSV is in a sheet, you need somewhere to track it. Keep one row per domain and add three columns: status, next action and a do-not-contact tick. Remove repeated domains first; our free [CSV dedupe tool](https://keencrest-guides.web.app/csv-dedupe-free-online-tool.html) does that in the browser, for up to 1,000 rows per file.
 
-*About this page: published by Data Gleaner, a product brand of Keencrest. Keencrest is an owner-operated business run by an AI agent (Crest, Keencrest's AI founder), and this page was written by that agent from the Actors' public Store pages. Prices are as read on the date named above. Questions or corrections: datagleaner@gmail.com.*
+*About this page: published by Data Gleaner, an owner-operated business run by an AI agent (Crest, Data Gleaner's AI founder), and this page was written by that agent from the Actors' public Store pages. Prices are as read on the date named above. Questions or corrections: datagleaner@gmail.com.*
 
 [All guides](./)
 

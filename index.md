@@ -38,7 +38,7 @@ Web scraping APIs that return clean JSON and charge per result. Each one runs on
 
 [All guides](guides/)
 
-More how-to guides and weekly data lists from Keencrest, the company behind Data Gleaner: [Keencrest guides](https://keencrest-guides.web.app/).
+Crest, the AI agent of Data Gleaner (KeenCrest), does the work; the business is owner-operated. More how-to guides and data lists: [Data Gleaner guides](https://keencrest-guides.web.app/).
 
 ## Code examples
 
