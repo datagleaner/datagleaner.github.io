@@ -17,6 +17,7 @@ const stamp = ms => { const d = tp(ms); return `${day(ms)} ${pad(d.getUTCHours()
 function nextCutoff(ms, dow, hhmm) {
   const [h, m] = hhmm.split(':').map(Number), d = tp(ms);
   let t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h, m) - TZ;
+  if (dow === 7) return ms >= t ? t + DAY : t;
   t += ((dow - d.getUTCDay() + 7) % 7) * DAY;
   return ms >= t ? t + 7 * DAY : t;
 }
@@ -85,6 +86,18 @@ function placeOrder(s, actor, cart, now, note = '') {
   };
   s.orders.push(order);
   return order;
+}
+
+function repeatLast(s, actor) {
+  need(actor.role === 'store', '請用分店帳號叫貨');
+  const o = s.orders.filter(x => x.storeId === actor.storeId && !x.cancelled).at(-1), cart = {}, short = [];
+  need(o, '還沒有可以帶入的訂單');
+  for (const l of o.lines) {
+    const p = s.products.find(x => x.id === l.pid && x.active), qty = p ? Math.min(l.qty, available(s, l.pid)) : 0;
+    if (qty < l.qty) short.push(`「${l.name}」${qty ? `改為 ${qty}` : '目前不能叫'}`);
+    if (qty) cart[l.pid] = qty;
+  }
+  return { id: o.id, cart, short };
 }
 
 const ordersFor = (s, actor) => s.orders.filter(o => actor.role === 'admin' || o.storeId === actor.storeId);
@@ -167,7 +180,7 @@ function saveStore(s, actor, st) {
 }
 function saveSettings(s, actor, x) {
   admin(actor);
-  const dow = int(x.cutoffDow, '截止日'); need(dow <= 6, '截止日不對');
+  const dow = int(x.cutoffDow, '截止日'); need(dow <= 7, '截止日不對');
   need(/^([01]\d|2[0-3]):[0-5]\d$/.test(x.cutoffTime), '截止時間不對');
   Object.assign(s.settings, { cutoffDow: dow, cutoffTime: x.cutoffTime, shipFee: int(x.shipFee, '運費'), freeOver: int(x.freeOver, '免運門檻'), bank: text(x.bank, '匯款資訊') });
 }
@@ -241,7 +254,7 @@ function seed(now) {
   return s;
 }
 
-root.OS = { Err, login, quote, placeOrder, ordersFor, status, reportPayment, confirmPayment, rejectPayment, ship, cancel, adjust,
+root.OS = { Err, login, quote, placeOrder, repeatLast, ordersFor, status, reportPayment, confirmPayment, rejectPayment, ship, cancel, adjust,
   saveProduct, saveStore, saveSettings, batches, weekly, pickList, exportOrders, exportStock, exportWeekly, csv, seed,
   onHand, reserved, freeAt, available, nextCutoff, stamp, day, nameOf };
 if (typeof module !== 'undefined') module.exports = root.OS;

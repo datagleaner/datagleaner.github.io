@@ -21,32 +21,33 @@ label{display:block;font-size:14px;color:var(--mute)}.grid{display:grid;gap:10px
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-size:14px;color:var(--mute);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .total{font-size:20px;font-weight:700}#msg{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:480px;padding:12px 16px;border-radius:8px;color:#fff;background:var(--go)}#msg.e{background:var(--warn)}#msg:empty{display:none}
 </style></head><body>
-<div class="note">示範版：店家、商品、帳號都是虛構的。資料只存在您這個瀏覽器，換一台裝置看不到。正式版會放在您自己的主機和資料庫。由 Data Gleaner（KeenCrest）的 AI「Crest」製作。</div>
+<div class="note">示範版：店家、商品、帳號都是虛構的。資料只存在您這個瀏覽器，換一台裝置看不到。正式版會放在您自己的主機和資料庫。由 Data Gleaner 的 AI「Crest」製作。</div>
 <div id="app"></div><div id="msg" role="status"></div>
 <script src="core.js"></script>
+<script src="trades.js"></script>
 <script>
 'use strict';
-const KEY='order-stock-demo-1',O=OS,$=q=>document.querySelector(q);
+const TRADE=TRADES.names.find(x=>x===new URLSearchParams(location.search).get('t'))||'',KEY='order-stock-demo-'+(TRADE||1),O=OS,$=q=>document.querySelector(q);
 const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nt=n=>'NT$'+Number(n).toLocaleString('en-US');
 let s,me=null,tab='',cart={},batch=null,timer;
 try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
-if(!s||!s.orders)s=O.seed(Date.now());
+const fresh=()=>TRADE?TRADES.fill(O,TRADE,Date.now()):O.seed(Date.now());
+if(!s||!s.orders)s=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
 function say(t,e){const m=$('#msg');m.textContent=t;m.className=e?'e':'';clearTimeout(timer);timer=setTimeout(()=>m.textContent='',e?6000:2500)}
 function run(f,ok){try{f();save();draw();if(ok)say(ok)}catch(e){if(!(e instanceof O.Err))throw e;say(e.message,1)}}
 const dows=['日','一','二','三','四','五','六'];
-const tabs=()=>me.role==='admin'?[['orders','訂單'],['week','每週統計'],['pick','出貨清單'],['stock','庫存'],['setup','商品與分店']]:[['buy','叫貨'],['orders','我的訂單']];
+const tabs=()=>me.role==='admin'?[['orders','訂單'],['week','叫貨統計'],['pick','出貨清單'],['stock','庫存'],['setup','商品與分店']]:[['buy','叫貨'],['orders','我的訂單']];
 const opts=(l,v)=>l.map(x=>`<option value="${h(x.id)}"${x.id===v?' selected':''}>${h(x.name)}</option>`).join('');
 
 function draw(){
   const y=scrollY;
-  if(!me){$('#app').innerHTML=`<main><div class="card" style="max-width:420px;margin:24px auto"><h1>分店叫貨與庫存</h1><form data-f="login"><p><label>帳號<input name="user" autocomplete="username" value="shop1"></label></p><p><label>密碼<input name="pass" type="password" autocomplete="current-password" value="demo"></label></p><button class="btn">登入</button></form><p class="mute">試用帳號：分店 shop1、shop2、shop3，總部 hq。密碼都是 demo。</p></div></main>`;return}
+  if(!me){$('#app').innerHTML=`<main><div class="card" style="max-width:420px;margin:24px auto"><h1>分店叫貨與庫存</h1><form data-f="login"><p><label>帳號<input name="user" autocomplete="username" value="shop1"></label></p><p><label>密碼<input name="pass" type="password" autocomplete="current-password" value="demo"></label></p><button class="btn">登入</button></form><p class="mute">試用帳號：分店 shop1 到 shop${s.stores.length}，總部 hq。密碼都是 demo。</p></div></main>`;return}
   const who=me.role==='admin'?'總部':O.nameOf(s.stores,me.storeId);
   $('#app').innerHTML=`<header><b>分店叫貨與庫存</b><span>${h(who)}</span><span class="sp"></span><button class="btn alt" data-a="out">登出</button></header><nav>${tabs().map(([k,n])=>`<button data-tab="${k}"${k===tab?' aria-current="page"':''}>${n}</button>`).join('')}</nav><main>${view[tab]()}</main>`;
   scrollTo(0,y);
 }
-const cutoffText=()=>`每週${dows[s.settings.cutoffDow]} ${s.settings.cutoffTime}`;
 function sumBox(){
   let q;try{q=O.quote(s,me.storeId,cart)}catch(e){return `<p>${h(e.message)}</p>`}
   const gap=q.freeOver-q.goods;
@@ -55,7 +56,7 @@ function sumBox(){
 const view={
   buy(){
     const next=O.nextCutoff(Date.now(),s.settings.cutoffDow,s.settings.cutoffTime);
-    return `<h1>叫貨</h1><p>這一批的截止時間是 <b>${O.stamp(next)}</b>，之後的訂單算下一批。</p><form data-f="buy" class="card">${s.products.filter(p=>p.active).map(p=>{const a=O.available(s,p.id);return `<div class="item"><div>${h(p.name)}<br><span class="mute">${nt(p.price)}／${h(p.unit)}，可叫 ${a}${p.extraShip?`，每${h(p.unit)}特殊運費 ${nt(p.extraShip)}`:''}</span></div><input type="number" inputmode="numeric" min="0" step="1" max="${a}" data-pid="${p.id}" aria-label="${h(p.name)}數量" value="${h(cart[p.id]||'')}" placeholder="0"></div>`}).join('')}<p><label>備註<input name="note" maxlength="200"></label></p><div id="sum">${sumBox()}</div><p><button class="btn">送出訂單</button></p></form>`;
+    return `<h1>叫貨</h1><p>這一批的截止時間是 <b>${O.stamp(next)}</b>，之後的訂單算下一批。</p>${O.ordersFor(s,me).some(o=>!o.cancelled)?'<p><button class="btn alt" data-a="last">帶入上次訂單的數量</button></p>':''}<form data-f="buy" class="card">${s.products.filter(p=>p.active).map(p=>{const a=O.available(s,p.id);return `<div class="item"><div>${h(p.name)}<br><span class="mute">${nt(p.price)}／${h(p.unit)}，可叫 ${a}${p.extraShip?`，每${h(p.unit)}特殊運費 ${nt(p.extraShip)}`:''}</span></div><input type="number" inputmode="numeric" min="0" step="1" max="${a}" data-pid="${p.id}" aria-label="${h(p.name)}數量" value="${h(cart[p.id]||'')}" placeholder="0"></div>`}).join('')}<p><label>備註<input name="note" maxlength="200"></label></p><div id="sum">${sumBox()}</div><p><button class="btn">送出訂單</button></p></form>`;
   },
   orders(){
     const list=O.ordersFor(s,me).slice().reverse(),adm=me.role==='admin';
@@ -68,9 +69,9 @@ const view={
       <div class="row" style="margin-top:10px">${adm&&p.status==='待對帳'&&!o.cancelled?`<button class="btn" data-a="ok" data-id="${o.id}">確認入帳</button><button class="btn alt" data-a="no" data-id="${o.id}">退回重填</button>`:''}${st==='待出貨'&&(adm||canPay)?`<button class="btn bad" data-a="cancel" data-id="${o.id}">取消訂單</button>`:''}</div></section>`}).join('')||'<p>還沒有訂單。</p>'}`;
   },
   week(){
-    const bs=O.batches(s);if(!bs.length)return '<h1>每週統計</h1><p>還沒有訂單。</p>';
+    const bs=O.batches(s);if(!bs.length)return '<h1>叫貨統計</h1><p>還沒有訂單。</p>';
     if(!bs.includes(batch))batch=bs[0];const r=O.weekly(s,batch);
-    return `<div class="row"><h1>每週統計</h1><span class="sp"></span><button class="btn alt" data-a="csv-week">下載 CSV</button></div><p><label>截止批次<select data-batch>${bs.map(b=>`<option value="${b}"${b===batch?' selected':''}>${O.stamp(b)} 截止</option>`).join('')}</select></label></p><div class="card scroll"><table><tr><th>商品</th>${s.stores.map(x=>`<th class="n">${h(x.name)}</th>`).join('')}<th class="n">合計</th><th class="n">金額</th></tr>${r.map(x=>`<tr><td>${h(x.name)}</td>${s.stores.map(t=>`<td class="n">${x.by[t.id]||0}</td>`).join('')}<td class="n"><b>${x.total}</b> ${h(x.unit)}</td><td class="n">${nt(x.sum)}</td></tr>`).join('')}</table></div>`;
+    return `<div class="row"><h1>叫貨統計</h1><span class="sp"></span><button class="btn alt" data-a="csv-week">下載 CSV</button></div><p><label>截止批次<select data-batch>${bs.map(b=>`<option value="${b}"${b===batch?' selected':''}>${O.stamp(b)} 截止</option>`).join('')}</select></label></p><div class="card scroll"><table><tr><th>商品</th><th class="n">合計</th><th class="n">金額</th>${s.stores.map(x=>`<th class="n">${h(x.name)}</th>`).join('')}</tr>${r.map(x=>`<tr><td>${h(x.name)}</td><td class="n"><b>${x.total}</b> ${h(x.unit)}</td><td class="n">${nt(x.sum)}</td>${s.stores.map(t=>`<td class="n">${x.by[t.id]||0}</td>`).join('')}</tr>`).join('')}</table></div>`;
   },
   pick(){return '<h1>出貨清單</h1>'+s.warehouses.map(w=>{const l=O.pickList(s,w.id);return `<section class="card"><h2>${h(w.name)}</h2>${l.map(x=>`<div class="item" style="grid-template-columns:1fr auto"><div><b>${x.order.id} ${h(O.nameOf(s.stores,x.order.storeId))}</b><br>${x.lines.map(i=>`${h(i.name)} × ${i.qty}`).join('、')}${x.order.pay.status!=='已確認'?`<br><span class="mute">款項：${x.order.pay.status}</span>`:''}</div><button class="btn" data-a="ship" data-id="${x.order.id}" data-w="${w.id}">已出貨</button></div>`).join('')||'<p class="mute">沒有待出貨的訂單。</p>'}</section>`}).join('')},
   stock(){return `<div class="row"><h1>庫存</h1><span class="sp"></span><button class="btn alt" data-a="csv-stock">下載 CSV</button></div><div class="card scroll"><table><tr><th>商品</th><th>倉庫</th><th class="n">現有</th><th class="n">訂單保留</th><th class="n">可叫貨</th></tr>${s.products.flatMap(p=>s.warehouses.map(w=>`<tr><td>${h(p.name)}</td><td>${h(w.name)}</td><td class="n">${O.onHand(s,p.id,w.id)}</td><td class="n">${O.reserved(s,p.id,w.id)}</td><td class="n"><b>${O.freeAt(s,p.id,w.id)}</b></td></tr>`)).join('')}</table></div>
@@ -80,7 +81,7 @@ const view={
     const x=s.settings,on=a=>`<label>狀態<select name="active"><option value="1"${a?' selected':''}>使用中</option><option value=""${a?'':' selected'}>停用</option></select></label>`;
     const pf=p=>`<form data-f="product" data-id="${p.id||''}" class="grid" style="padding:10px 0"><label>品名<input name="name" value="${h(p.name)}" required></label><label>單位<input name="unit" value="${h(p.unit)}" required></label><label>價格<input name="price" type="number" value="${h(p.price)}" required></label><label>每單位特殊運費<input name="extraShip" type="number" value="${h(p.extraShip||0)}"></label>${on(p.active!==false)}<button class="btn alt">${p.id?'儲存':'新增商品'}</button></form>`;
     const sf=t=>`<form data-f="store" data-id="${t.id||''}" class="grid" style="padding:10px 0"><label>店名<input name="name" value="${h(t.name)}" required></label><label>帳號<input name="user" value="${h(t.user)}" autocomplete="off" required></label><label>${t.id?'新密碼（不改就空白）':'密碼'}<input name="pass" type="password" autocomplete="new-password"></label><label>專屬運費<input name="shipFee" type="number" value="${h(t.shipFee)}" placeholder="${x.shipFee}"></label><label>專屬免運門檻<input name="freeOver" type="number" value="${h(t.freeOver)}" placeholder="${x.freeOver}"></label>${on(t.active!==false)}<button class="btn alt">${t.id?'儲存':'新增分店'}</button></form>`;
-    return `<h1>商品與分店</h1><form data-f="settings" class="card"><h2>截止時間、運費、匯款</h2><div class="grid"><label>每週截止日<select name="cutoffDow">${dows.map((d,i)=>`<option value="${i}"${i===x.cutoffDow?' selected':''}>星期${d}</option>`).join('')}</select></label><label>截止時間<input name="cutoffTime" type="time" value="${x.cutoffTime}" required></label><label>一般運費<input name="shipFee" type="number" value="${x.shipFee}" required></label><label>免運門檻（0 為不免運）<input name="freeOver" type="number" value="${x.freeOver}" required></label></div><p><label>匯款資訊<input name="bank" value="${h(x.bank)}" required></label></p><button class="btn">儲存</button><p class="mute">新的截止時間只影響之後的訂單。</p></form><section class="card"><h2>商品</h2>${s.products.map(pf).join('')}${pf({})}</section><section class="card"><h2>分店帳號</h2>${s.stores.map(sf).join('')}${sf({})}</section><p><button class="btn bad" data-a="reset">示範資料重來</button></p>`;
+    return `<h1>商品與分店</h1><form data-f="settings" class="card"><h2>截止時間、運費、匯款</h2><div class="grid"><label>截止日<select name="cutoffDow">${dows.map((d,i)=>`<option value="${i}"${i===x.cutoffDow?' selected':''}>每週${d}</option>`).join('')}<option value="7"${x.cutoffDow===7?' selected':''}>每天</option></select></label><label>截止時間<input name="cutoffTime" type="time" value="${x.cutoffTime}" required></label><label>一般運費<input name="shipFee" type="number" value="${x.shipFee}" required></label><label>免運門檻（0 為不免運）<input name="freeOver" type="number" value="${x.freeOver}" required></label></div><p><label>匯款資訊<input name="bank" value="${h(x.bank)}" required></label></p><button class="btn">儲存</button><p class="mute">新的截止時間只影響之後的訂單。</p></form><section class="card"><h2>商品</h2>${s.products.map(pf).join('')}${pf({})}</section><section class="card"><h2>分店帳號</h2>${s.stores.map(sf).join('')}${sf({})}</section><p><button class="btn bad" data-a="reset">示範資料重來</button></p>`;
   }
 };
 function down(name,body){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -100,14 +101,15 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const {a,id,w,tab:t}=b.dataset,d=O.day(Date.now());
   if(t){tab=t;draw();scrollTo(0,0)}
   if(a==='out'){me=null;cart={};draw()}
+  if(a==='last')run(()=>{const r=O.repeatLast(s,me);cart=r.cart;say(`已帶入訂單 ${r.id}${r.short.length?`。庫存不足：${r.short.join('、')}`:''}`)});
   if(a==='ok')run(()=>O.confirmPayment(s,me,id),'已確認入帳');
   if(a==='no')run(()=>O.rejectPayment(s,me,id),'已退回');
   if(a==='cancel'&&confirm(`取消訂單 ${id}？`))run(()=>O.cancel(s,me,id),'已取消');
   if(a==='ship')run(()=>O.ship(s,me,id,w,Date.now()),'已出貨，庫存已扣');
   if(a==='csv-orders')down(`訂單-${d}.csv`,O.exportOrders(s,me));
   if(a==='csv-stock')down(`庫存-${d}.csv`,O.exportStock(s,me));
-  if(a==='csv-week')down(`每週統計-${O.day(batch)}.csv`,O.exportWeekly(s,me,batch));
-  if(a==='reset'&&confirm('清掉您在示範版輸入的資料？')){s=O.seed(Date.now());save();draw()}
+  if(a==='csv-week')down(`叫貨統計-${O.day(batch)}.csv`,O.exportWeekly(s,me,batch));
+  if(a==='reset'&&confirm('清掉您在示範版輸入的資料？')){s=fresh();cart={};save();draw()}
 });
 draw();
 </script></body></html>
