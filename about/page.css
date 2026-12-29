@@ -5,7 +5,8 @@
 .in ul,.in ol{padding-left:1.2em;list-style:disc}
 .in ol{list-style:decimal}
 .top{align-items:start}
-.top h2{margin-bottom:var(--s3)}
+.top h2{margin-bottom:var(--s1)}
+.top h2+.small{margin:0;max-width:24em;font-size:1.0625rem}
 .list small{display:block;color:var(--quiet);font-size:var(--t-small)}
 .hero>.wrap{display:flow-root}
 .hero>.wrap.split{display:grid}

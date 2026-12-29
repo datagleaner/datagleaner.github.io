@@ -96,10 +96,6 @@ a.tile:hover{background:#dfeae2}
 .list .ic{margin-top:.02em}
 .yes .ic{color:#1d7a50}
 .no .ic{color:var(--brick)}
-.no.off li{position:relative}
-.no.off .ic{color:var(--quiet)}
-.no.off li:before{content:"";position:absolute;left:.8rem;top:.4rem;width:2px;height:2.15rem;background:var(--brick);box-shadow:0 0 0 2px var(--ground,var(--white));transform:rotate(45deg)}
-.pale{--ground:var(--pale)}
 .dark .yes .ic{color:var(--wheat)}
 .fold{border-top:1px solid var(--line)}
 .fold:last-of-type{border-bottom:1px solid var(--line)}
